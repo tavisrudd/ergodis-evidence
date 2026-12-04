@@ -1,0 +1,130 @@
+{
+  "cpu_controls_after": {
+    "boost": "1",
+    "cpu": 3,
+    "governor": "powersave",
+    "no_turbo": null
+  },
+  "encoding": "nonnegative integer potentials on reachable vertices; source distance zero; each edge bounds its destination by source plus weight; maximize the sum; reachability is computed inside the timer without computing any costs",
+  "ergodis": {
+    "compiler": "rustc 1.95.0 (59807616e 2026-04-14) (built from a source tarball)",
+    "features": "-",
+    "profile": "release",
+    "recipe": "nix develop -c cargo build --release -p ergodis-rules --example datalog_process",
+    "sha256": "a74a34eec22afe439821c1faff1da99f95b6d3b67e42651ab0873167df20f655",
+    "source_dirty": false,
+    "source_revision": "7e7a8af"
+  },
+  "host": {
+    "cpu_model": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+    "host_id": "f461a508-9aa5-42b4-b445-770aa2f14576",
+    "logical_cpus": 24,
+    "machine": "x86_64",
+    "physical_cores": 12,
+    "processor": "",
+    "release": "7.2.4",
+    "system": "Linux",
+    "total_memory_bytes": 28871450624,
+    "version": "#1-NixOS SMP PREEMPT_DYNAMIC Mon Sep  7 15:37:28 UTC 2026"
+  },
+  "protocol": "one capability probe per input, CPU 3, process-start timing, no ranking or stable timing interval; Z3 optimizer limit 300 seconds and process limit 305 seconds",
+  "results": {
+    "4096": {
+      "arms": {
+        "ergodis": {
+          "cpu_s": 0.049519,
+          "exit": 0,
+          "major_faults": 0,
+          "minor_faults": 1413,
+          "output_canonical_sha256": "ff99e98ccb6ffe8d42b738d5502bd3fddf506881c898adc857f9d7de62944cee",
+          "output_tuples": 3828,
+          "peak_rss_kib": 6148,
+          "status": "ok",
+          "stderr": "",
+          "system_s": 0.004794,
+          "timed_out": false,
+          "user_s": 0.044725,
+          "wall_ns": 50198759
+        },
+        "z3": {
+          "cpu_s": 0.002675,
+          "exit": -9,
+          "major_faults": 0,
+          "minor_faults": 214,
+          "peak_rss_kib": -1,
+          "status": "timeout",
+          "stderr": "",
+          "system_s": 0.0,
+          "timed_out": true,
+          "user_s": 0.002675,
+          "wall_ns": 305003997141
+        }
+      },
+      "input_sha256": {
+        "link.facts": "dcdeff0960316878b3a373ba1e22fa940f4d0df1ebe0c405443aff7f8fbce89d",
+        "source.facts": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "links": 12288,
+      "nodes": 4096,
+      "reachable": 3828
+    },
+    "64": {
+      "arms": {
+        "ergodis": {
+          "cpu_s": 0.0028719999999999996,
+          "exit": 0,
+          "major_faults": 84,
+          "minor_faults": 373,
+          "output_canonical_sha256": "227bffcfc6fcaad49fe97934ed6f4d1cf85603370320f25f5dbc0ef14c5f8475",
+          "output_tuples": 61,
+          "peak_rss_kib": 3120,
+          "status": "ok",
+          "stderr": "",
+          "system_s": 0.0015769999999999998,
+          "timed_out": false,
+          "user_s": 0.001295,
+          "wall_ns": 4197025
+        },
+        "z3": {
+          "cpu_s": 0.15151599999999998,
+          "exit": 0,
+          "major_faults": 180,
+          "minor_faults": 5662,
+          "output_canonical_sha256": "227bffcfc6fcaad49fe97934ed6f4d1cf85603370320f25f5dbc0ef14c5f8475",
+          "output_tuples": 61,
+          "peak_rss_kib": 28260,
+          "status": "ok",
+          "stderr": "",
+          "system_s": 0.020442,
+          "timed_out": false,
+          "user_s": 0.131074,
+          "wall_ns": 155786953
+        }
+      },
+      "input_sha256": {
+        "link.facts": "d2f5f73f7ed1cd8647656e4a6c1accd544e82219817b021aa2181fcae124336d",
+        "source.facts": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "links": 192,
+      "nodes": 64,
+      "reachable": 61
+    }
+  },
+  "schema": "ergodis-z3-route-probe-v1",
+  "z3_build": {
+    "binary_sha256": "86df1c49a393f3e513792749c6d243766230606431e786995bd63fad7b85053e",
+    "compiler": "g++ (GCC) 15.2.0",
+    "flags": [
+      "-std=c++17",
+      "-O3",
+      "-Wall",
+      "-Wextra",
+      "-Werror"
+    ],
+    "flake_lock_sha256": "74e82887c605bf915315abfe5fe722cb45dcda293f6808de48375b75a68862d5",
+    "library_sha256": "7d8507589c3f5cd194c156d70bfcdc935a713784f7df36553c8f0b8d22347fc8",
+    "recipe": "scripts/build-z3-datalog.sh <build-directory>",
+    "source_sha256": "60eb38c967e40a29f657332f0208e572b300d804a235051df4bed6dbdb3e7b60",
+    "z3_package": "z3-solver==4.16.0.0"
+  }
+}

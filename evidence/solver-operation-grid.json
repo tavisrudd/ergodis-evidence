@@ -1,0 +1,2680 @@
+{
+  "comparison": "precedence surface budget grid against CP-SAT, Z3 and the single-budget scheduler",
+  "control": {
+    "name": "OR-Tools 9.14.6206 CP-SAT, unit intervals and cumulative capacities",
+    "sha256": "1d5357619e06748e4ce958817754f79491047397c18dd7a68c6e2ebfa372cfa6",
+    "source": "scripts/precedence_grid_cpsat.py"
+  },
+  "cpu_controls_after_driver": {
+    "boost": "1",
+    "cpu": 3,
+    "governor": "powersave",
+    "no_turbo": null
+  },
+  "cpu_controls_before_driver": {
+    "boost": "1",
+    "cpu": 3,
+    "governor": "powersave",
+    "no_turbo": null
+  },
+  "ergodis": {
+    "compiler": "rustc 1.95.0 (59807616e 2026-04-14) (built from a source tarball)",
+    "features": "-",
+    "path": "precedence-grid-operation-9e6d9c6",
+    "profile": "release",
+    "recipe": "nix develop -c cargo build --release --example precedence_grid_bench",
+    "sha256": "853fe1977557d9807d286be6816ee1faf9a72df873599d6bb11308cb58cda1d1",
+    "source_dirty": true,
+    "source_revision": "9e6d9c6"
+  },
+  "host": {
+    "active_thread_siblings": [
+      3,
+      15
+    ],
+    "boost": "1",
+    "canonical_host_ready": false,
+    "cpu": 3,
+    "cpu_model": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+    "energy_performance_preference": "balance_performance",
+    "governor": "powersave",
+    "intel_no_turbo": null,
+    "isolated_cpus": "",
+    "loadavg_before": "8.06 8.19 6.43 2/5407 2496319",
+    "lscpu_json": {
+      "lscpu": [
+        {
+          "data": "x86_64",
+          "field": "Architecture:"
+        },
+        {
+          "data": "32-bit, 64-bit",
+          "field": "CPU op-mode(s):"
+        },
+        {
+          "data": "48 bits physical, 48 bits virtual",
+          "field": "Address sizes:"
+        },
+        {
+          "data": "Little Endian",
+          "field": "Byte Order:"
+        },
+        {
+          "data": "24",
+          "field": "CPU(s):"
+        },
+        {
+          "data": "0-23",
+          "field": "On-line CPU(s) list:"
+        },
+        {
+          "data": "AuthenticAMD",
+          "field": "Vendor ID:"
+        },
+        {
+          "data": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+          "field": "Model name:"
+        },
+        {
+          "data": "26",
+          "field": "CPU family:"
+        },
+        {
+          "data": "36",
+          "field": "Model:"
+        },
+        {
+          "data": "2",
+          "field": "Thread(s) per core:"
+        },
+        {
+          "data": "12",
+          "field": "Core(s) per socket:"
+        },
+        {
+          "data": "1",
+          "field": "Socket(s):"
+        },
+        {
+          "data": "0",
+          "field": "Stepping:"
+        },
+        {
+          "data": "0xb204037",
+          "field": "Microcode version:"
+        },
+        {
+          "data": "enabled",
+          "field": "Frequency boost:"
+        },
+        {
+          "data": "66%",
+          "field": "CPU(s) scaling MHz:"
+        },
+        {
+          "data": "5157.8950",
+          "field": "CPU max MHz:"
+        },
+        {
+          "data": "605.2640",
+          "field": "CPU min MHz:"
+        },
+        {
+          "data": "3992.49",
+          "field": "BogoMIPS:"
+        },
+        {
+          "data": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good amd_lbr_v2 nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpuid_fault cpb cat_l3 cdp_l3 hw_pstate ssbd mba perfmon_v2 ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a avx512f avx512dq adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk avx_vnni avx512_bf16 clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif x2avic v_spec_ctrl vnmi avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid bus_lock_detect movdiri movdir64b overflow_recov succor smca fsrm avx512_vp2intersect flush_l1d amd_lbr_pmc_freeze",
+          "field": "Flags:"
+        },
+        {
+          "data": "AMD-V",
+          "field": "Virtualization:"
+        },
+        {
+          "data": "576 KiB (12 instances)",
+          "field": "L1d cache:"
+        },
+        {
+          "data": "384 KiB (12 instances)",
+          "field": "L1i cache:"
+        },
+        {
+          "data": "12 MiB (12 instances)",
+          "field": "L2 cache:"
+        },
+        {
+          "data": "24 MiB (2 instances)",
+          "field": "L3 cache:"
+        },
+        {
+          "data": "1",
+          "field": "NUMA node(s):"
+        },
+        {
+          "data": "0-23",
+          "field": "NUMA node0 CPU(s):"
+        },
+        {
+          "data": "Not affected",
+          "field": "Vulnerability Gather data sampling:"
+        },
+        {
+          "data": "Not affected",
+          "field": "Vulnerability Ghostwrite:"
+        },
+        {
+          "data": "Not affected",
+          "field": "Vulnerability Indirect target selection:"
+        },
+        {
+          "data": "Not affected",
+          "field": "Vulnerability Itlb multihit:"
+        },
+        {
+          "data": "Not affected",
+          "field": "Vulnerability L1tf:"
+        },
+        {
+          "data": "Not affected",
+          "field": "Vulnerability Mds:"
+        },
+        {
+          "data": "Not affected",
+          "field": "Vulnerability Meltdown:"
+        },
+        {
+          "data": "Not affected",
+          "field": "Vulnerability Mmio stale data:"
+        },
+        {
+          "data": "Not affected",
+          "field": "Vulnerability Old microcode:"
+        },
+        {
+          "data": "Not affected",
+          "field": "Vulnerability Reg file data sampling:"
+        },
+        {
+          "data": "Not affected",
+          "field": "Vulnerability Retbleed:"
+        },
+        {
+          "data": "Mitigation; IBPB on VMEXIT only",
+          "field": "Vulnerability Spec rstack overflow:"
+        },
+        {
+          "data": "Mitigation; Speculative Store Bypass disabled via prctl",
+          "field": "Vulnerability Spec store bypass:"
+        },
+        {
+          "data": "Mitigation; usercopy/swapgs barriers and __user pointer sanitization",
+          "field": "Vulnerability Spectre v1:"
+        },
+        {
+          "data": "Mitigation; Enhanced / Automatic IBRS; IBPB conditional; STIBP always-on; PBRSB-eIBRS Not affected; BHI Not affected",
+          "field": "Vulnerability Spectre v2:"
+        },
+        {
+          "data": "Not affected",
+          "field": "Vulnerability Srbds:"
+        },
+        {
+          "data": "Not affected",
+          "field": "Vulnerability Tsa:"
+        },
+        {
+          "data": "Not affected",
+          "field": "Vulnerability Tsx async abort:"
+        },
+        {
+          "data": "Mitigation; IBPB on VMEXIT",
+          "field": "Vulnerability Vmscape:"
+        }
+      ]
+    },
+    "nohz_full_cpus": "",
+    "online_cpus": "0-23",
+    "physical_core_isolated": false,
+    "platform": "Linux-7.2.4-x86_64-with-glibc2.42",
+    "rustc_vv": "rustc 1.99.0 (b940084d7 2026-09-28)\nbinary: rustc\ncommit-hash: b940084d7eb6a299eb4bfeb8e34901bc051e7ac4\ncommit-date: 2026-09-28\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.0\nLLVM version: 23.1.1\n",
+    "rustflags": "",
+    "scaling_driver": "amd-pstate-epp",
+    "stable_frequency_policy": false,
+    "thread_siblings": "3,15"
+  },
+  "instances": {
+    "path": "evidence/precedence-grid-instances.json",
+    "sha256": "cd17ff7928260542619bc4677f3a56cee8e24b910c98eadf27da84834ba34a21"
+  },
+  "load_1m": [
+    7.865,
+    5.59,
+    13.04
+  ],
+  "parameters": {
+    "arms": [
+      "surface",
+      "cpsat-separate-8",
+      "cpsat-hinted-8"
+    ],
+    "bounded_rounds": 3,
+    "cell_limit_s": 5.0,
+    "cpu": 3,
+    "cpus_multi_worker": "0-7",
+    "large_capacity": 4194304,
+    "rounds": 7,
+    "sample_timeout_s": 140.0,
+    "state_capacity": 524288,
+    "workers": 8
+  },
+  "protocol": "fresh process per sample; arms in an order rotated each round; every sample under choom -n 1000; single-threaded arms pinned to one CPU, multi-worker CP-SAT to a fixed CPU set; operation clocks after imports and input loading include preparation, model construction, solving and witness extraction; parent process clocks are diagnostic only; original schedules replayed outside operation clocks; process high-water RSS; one-minute load average before each sample; medians with the range over rounds; exact agreement checked on every budget of every sample",
+  "rebuild_verification": {
+    "final_driver_sha256": "853fe1977557d9807d286be6816ee1faf9a72df873599d6bb11308cb58cda1d1",
+    "matches_measured_binary": true,
+    "scope": "Final Rust driver source rebuilt to the identical measured binary; source and UI integration still recorded separately."
+  },
+  "results": {
+    "layered-10x5-22": {
+      "arms": {
+        "cpsat-hinted-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            3313.575949,
+            3065.989228,
+            3593.472107
+          ],
+          "internal_ms": [
+            3070.513473,
+            2834.597492,
+            3367.780863
+          ],
+          "mode": "hinted",
+          "peak_rss_mib": [
+            221.546875,
+            209.34765625,
+            223.25390625
+          ],
+          "samples": 7,
+          "solve_ms": [
+            3069.292829,
+            2833.391326,
+            3366.495741
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0,
+          "witnesses_replayed": [
+            16,
+            16
+          ]
+        },
+        "cpsat-separate-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            3494.598774,
+            3340.206116,
+            3592.017354
+          ],
+          "internal_ms": [
+            3239.564683,
+            3046.111657,
+            3312.29571
+          ],
+          "mode": "separate",
+          "peak_rss_mib": [
+            213.6875,
+            201.19140625,
+            226.1484375
+          ],
+          "samples": 7,
+          "solve_ms": [
+            3239.524008,
+            3046.073878,
+            3312.252708
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0,
+          "witnesses_replayed": [
+            16,
+            16
+          ]
+        },
+        "surface": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "external_ms": [
+            46.93637,
+            42.469114,
+            63.242317
+          ],
+          "internal_ms": [
+            43.285033,
+            39.430898,
+            59.891468
+          ],
+          "mode": "searched",
+          "open_cells": 0,
+          "peak_rss_mib": [
+            9.38671875,
+            9.29296875,
+            9.4375
+          ],
+          "samples": 7,
+          "states": 1,
+          "timeouts": 0,
+          "witnesses_replayed": [
+            16,
+            16
+          ]
+        }
+      },
+      "family": "layered",
+      "optimum": [
+        31,
+        31,
+        31,
+        31,
+        31,
+        16,
+        16,
+        16,
+        31,
+        16,
+        11,
+        11,
+        31,
+        16,
+        11,
+        8
+      ],
+      "tasks": 50
+    },
+    "layered-12x5-21": {
+      "arms": {
+        "cpsat-hinted-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            6479.713553,
+            5911.115917,
+            6939.847586
+          ],
+          "internal_ms": [
+            6233.80059,
+            5684.014797,
+            6688.049478
+          ],
+          "mode": "hinted",
+          "peak_rss_mib": [
+            323.62109375,
+            297.69921875,
+            326.66015625
+          ],
+          "samples": 7,
+          "solve_ms": [
+            6232.353604,
+            5682.324509,
+            6686.618814
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0,
+          "witnesses_replayed": [
+            16,
+            16
+          ]
+        },
+        "cpsat-separate-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            7063.597191,
+            6292.104428,
+            7552.541866
+          ],
+          "internal_ms": [
+            6845.395602,
+            6073.560089,
+            7160.772355
+          ],
+          "mode": "separate",
+          "peak_rss_mib": [
+            323.23828125,
+            306.8515625,
+            325.43359375
+          ],
+          "samples": 7,
+          "solve_ms": [
+            6845.355769,
+            6073.522598,
+            7160.727993
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0,
+          "witnesses_replayed": [
+            16,
+            16
+          ]
+        },
+        "surface": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "external_ms": [
+            3.646578,
+            2.966383,
+            7.418291
+          ],
+          "internal_ms": [
+            0.265815,
+            0.25789,
+            0.387512
+          ],
+          "mode": "searched",
+          "open_cells": 0,
+          "peak_rss_mib": [
+            2.45703125,
+            2.3828125,
+            2.515625
+          ],
+          "samples": 7,
+          "states": 1,
+          "timeouts": 0,
+          "witnesses_replayed": [
+            16,
+            16
+          ]
+        }
+      },
+      "family": "layered",
+      "optimum": [
+        47,
+        41,
+        41,
+        41,
+        47,
+        24,
+        21,
+        21,
+        47,
+        24,
+        16,
+        14,
+        47,
+        24,
+        16,
+        12
+      ],
+      "tasks": 60
+    },
+    "layered-8x5-21": {
+      "arms": {
+        "cpsat-hinted-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            2076.496233,
+            1991.807844,
+            2192.199779
+          ],
+          "internal_ms": [
+            1846.313209,
+            1794.886902,
+            1965.7905
+          ],
+          "mode": "hinted",
+          "peak_rss_mib": [
+            140.5625,
+            138.9921875,
+            143.078125
+          ],
+          "samples": 7,
+          "solve_ms": [
+            1845.233578,
+            1793.879185,
+            1964.740704
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0,
+          "witnesses_replayed": [
+            16,
+            16
+          ]
+        },
+        "cpsat-separate-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            2114.62577,
+            2037.811809,
+            2318.142048
+          ],
+          "internal_ms": [
+            1915.227476,
+            1833.695722,
+            2102.041119
+          ],
+          "mode": "separate",
+          "peak_rss_mib": [
+            142.05078125,
+            141.14453125,
+            144.79296875
+          ],
+          "samples": 7,
+          "solve_ms": [
+            1915.193969,
+            1833.659894,
+            2102.003601
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0,
+          "witnesses_replayed": [
+            16,
+            16
+          ]
+        },
+        "surface": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "external_ms": [
+            12.089287,
+            11.610986,
+            13.16546
+          ],
+          "internal_ms": [
+            8.893787,
+            8.60522,
+            9.360907
+          ],
+          "mode": "searched",
+          "open_cells": 3,
+          "peak_rss_mib": [
+            24.6328125,
+            24.5390625,
+            24.640625
+          ],
+          "samples": 7,
+          "states": 4212,
+          "timeouts": 0,
+          "witnesses_replayed": [
+            16,
+            16
+          ]
+        }
+      },
+      "family": "layered",
+      "optimum": [
+        28,
+        25,
+        25,
+        25,
+        28,
+        14,
+        13,
+        13,
+        28,
+        14,
+        10,
+        9,
+        28,
+        14,
+        10,
+        8
+      ],
+      "tasks": 40
+    },
+    "random-30-13": {
+      "arms": {
+        "cpsat-hinted-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            984.398581,
+            937.395168,
+            1101.722463
+          ],
+          "internal_ms": [
+            765.592396,
+            721.364681,
+            838.537793
+          ],
+          "mode": "hinted",
+          "peak_rss_mib": [
+            101.22265625,
+            100.4375,
+            101.7421875
+          ],
+          "samples": 7,
+          "solve_ms": [
+            764.598405,
+            720.381431,
+            837.555755
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0,
+          "witnesses_replayed": [
+            16,
+            16
+          ]
+        },
+        "cpsat-separate-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            1031.557413,
+            935.357967,
+            1061.547693
+          ],
+          "internal_ms": [
+            763.866404,
+            712.123738,
+            818.228754
+          ],
+          "mode": "separate",
+          "peak_rss_mib": [
+            101.421875,
+            100.46484375,
+            102.25390625
+          ],
+          "samples": 7,
+          "solve_ms": [
+            763.828147,
+            712.084827,
+            818.195211
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0,
+          "witnesses_replayed": [
+            16,
+            16
+          ]
+        },
+        "surface": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "external_ms": [
+            9.562491,
+            8.798921,
+            14.361465
+          ],
+          "internal_ms": [
+            5.863937,
+            5.566583,
+            9.798942
+          ],
+          "mode": "searched",
+          "open_cells": 2,
+          "peak_rss_mib": [
+            24.37109375,
+            24.2578125,
+            24.47265625
+          ],
+          "samples": 7,
+          "states": 1207,
+          "timeouts": 0,
+          "witnesses_replayed": [
+            16,
+            16
+          ]
+        }
+      },
+      "family": "random",
+      "optimum": [
+        21,
+        21,
+        21,
+        21,
+        20,
+        11,
+        11,
+        11,
+        20,
+        11,
+        11,
+        11,
+        20,
+        11,
+        11,
+        11
+      ],
+      "tasks": 30
+    },
+    "random-40-3": {
+      "arms": {
+        "cpsat-hinted-8": {
+          "budgets_proved": [
+            14,
+            15
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            1,
+            2
+          ],
+          "external_ms": [
+            9512.23023,
+            8111.26688,
+            11660.974388
+          ],
+          "internal_ms": [
+            9277.936673,
+            7893.747338,
+            11391.280007
+          ],
+          "mode": "hinted",
+          "peak_rss_mib": [
+            183.63671875,
+            183.18359375,
+            197.90234375
+          ],
+          "samples": 3,
+          "solve_ms": [
+            9276.814754,
+            7892.650936,
+            11390.063192
+          ],
+          "time_is_lower_bound": true,
+          "timeouts": 0,
+          "witnesses_replayed": [
+            16,
+            16
+          ]
+        },
+        "cpsat-separate-8": {
+          "budgets_proved": [
+            15,
+            15
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            1,
+            1
+          ],
+          "external_ms": [
+            10713.278183,
+            10156.880753,
+            11190.539942
+          ],
+          "internal_ms": [
+            10514.697508,
+            9915.924251,
+            10892.930533
+          ],
+          "mode": "separate",
+          "peak_rss_mib": [
+            190.05078125,
+            186.7109375,
+            191.21484375
+          ],
+          "samples": 3,
+          "solve_ms": [
+            10514.66193,
+            9915.884266,
+            10892.88696
+          ],
+          "time_is_lower_bound": true,
+          "timeouts": 0,
+          "witnesses_replayed": [
+            16,
+            16
+          ]
+        },
+        "surface": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "external_ms": [
+            233.347879,
+            230.250262,
+            276.917477
+          ],
+          "internal_ms": [
+            230.044109,
+            226.908281,
+            273.423132
+          ],
+          "mode": "searched",
+          "open_cells": 3,
+          "peak_rss_mib": [
+            31.00390625,
+            30.80078125,
+            31.03515625
+          ],
+          "samples": 7,
+          "states": 78832,
+          "timeouts": 0,
+          "witnesses_replayed": [
+            16,
+            16
+          ]
+        }
+      },
+      "family": "random",
+      "optimum": [
+        29,
+        28,
+        28,
+        28,
+        28,
+        15,
+        14,
+        14,
+        28,
+        14,
+        10,
+        10,
+        28,
+        14,
+        10,
+        8
+      ],
+      "tasks": 40
+    },
+    "random-48-11": {
+      "arms": {
+        "cpsat-hinted-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            3197.673693,
+            3098.429036,
+            3359.065051
+          ],
+          "internal_ms": [
+            2975.330074,
+            2866.005346,
+            3146.251027
+          ],
+          "mode": "hinted",
+          "peak_rss_mib": [
+            184.63671875,
+            182.09765625,
+            190.59765625
+          ],
+          "samples": 7,
+          "solve_ms": [
+            2973.773514,
+            2864.55038,
+            3144.716861
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0,
+          "witnesses_replayed": [
+            16,
+            16
+          ]
+        },
+        "cpsat-separate-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            3565.339773,
+            3234.222756,
+            3730.255395
+          ],
+          "internal_ms": [
+            3340.462624,
+            3040.93304,
+            3456.234289
+          ],
+          "mode": "separate",
+          "peak_rss_mib": [
+            189.76171875,
+            183.46875,
+            196.31640625
+          ],
+          "samples": 7,
+          "solve_ms": [
+            3340.426516,
+            3040.900232,
+            3456.193574
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0,
+          "witnesses_replayed": [
+            16,
+            16
+          ]
+        },
+        "surface": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "external_ms": [
+            13.907701,
+            13.013927,
+            16.736257
+          ],
+          "internal_ms": [
+            10.842445,
+            10.39464,
+            11.260272
+          ],
+          "mode": "searched",
+          "open_cells": 0,
+          "peak_rss_mib": [
+            4.7734375,
+            4.53515625,
+            4.828125
+          ],
+          "samples": 7,
+          "states": 1,
+          "timeouts": 0,
+          "witnesses_replayed": [
+            16,
+            16
+          ]
+        }
+      },
+      "family": "random",
+      "optimum": [
+        34,
+        29,
+        29,
+        29,
+        34,
+        17,
+        15,
+        15,
+        34,
+        17,
+        13,
+        11,
+        34,
+        17,
+        13,
+        11
+      ],
+      "tasks": 48
+    },
+    "random-56-12": {
+      "arms": {
+        "cpsat-hinted-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            6879.295836,
+            5862.378166,
+            13286.607419
+          ],
+          "internal_ms": [
+            6592.234568,
+            5648.208247,
+            12944.72864
+          ],
+          "mode": "hinted",
+          "peak_rss_mib": [
+            260.171875,
+            231.48046875,
+            261.7734375
+          ],
+          "samples": 7,
+          "solve_ms": [
+            6590.583794,
+            5646.57754,
+            12941.069287
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0,
+          "witnesses_replayed": [
+            16,
+            16
+          ]
+        },
+        "cpsat-separate-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            7924.584774,
+            6030.730573,
+            9752.29954
+          ],
+          "internal_ms": [
+            7389.295562,
+            5825.638966,
+            9317.849191
+          ],
+          "mode": "separate",
+          "peak_rss_mib": [
+            258.72265625,
+            248.19921875,
+            262.21875
+          ],
+          "samples": 7,
+          "solve_ms": [
+            7389.246491,
+            5825.601703,
+            9317.798626
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0,
+          "witnesses_replayed": [
+            16,
+            16
+          ]
+        },
+        "surface": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "external_ms": [
+            533.697752,
+            496.966368,
+            812.880365
+          ],
+          "internal_ms": [
+            528.722479,
+            488.670063,
+            808.753192
+          ],
+          "mode": "searched",
+          "open_cells": 2,
+          "peak_rss_mib": [
+            47.828125,
+            47.75390625,
+            47.96484375
+          ],
+          "samples": 7,
+          "states": 257801,
+          "timeouts": 0,
+          "witnesses_replayed": [
+            16,
+            16
+          ]
+        }
+      },
+      "family": "random",
+      "optimum": [
+        39,
+        39,
+        39,
+        39,
+        38,
+        20,
+        20,
+        20,
+        38,
+        19,
+        14,
+        13,
+        38,
+        19,
+        13,
+        11
+      ],
+      "tasks": 56
+    },
+    "random-60-11": {
+      "arms": {
+        "cpsat-hinted-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            6760.150974,
+            6139.629617,
+            7215.732244
+          ],
+          "internal_ms": [
+            6421.258018,
+            5913.625131,
+            6914.086159
+          ],
+          "mode": "hinted",
+          "peak_rss_mib": [
+            322.1328125,
+            282.40625,
+            325.1328125
+          ],
+          "samples": 7,
+          "solve_ms": [
+            6419.215504,
+            5911.970041,
+            6912.403817
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0,
+          "witnesses_replayed": [
+            16,
+            16
+          ]
+        },
+        "cpsat-separate-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            7010.983244,
+            6681.813491,
+            7580.714267
+          ],
+          "internal_ms": [
+            6706.145959,
+            6409.001105,
+            7261.676638
+          ],
+          "mode": "separate",
+          "peak_rss_mib": [
+            322.6640625,
+            286.296875,
+            323.79296875
+          ],
+          "samples": 7,
+          "solve_ms": [
+            6706.095211,
+            6408.956663,
+            7261.633396
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0,
+          "witnesses_replayed": [
+            16,
+            16
+          ]
+        },
+        "surface": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "external_ms": [
+            363.623435,
+            277.325467,
+            442.153984
+          ],
+          "internal_ms": [
+            360.192638,
+            272.662996,
+            437.423388
+          ],
+          "mode": "searched",
+          "open_cells": 0,
+          "peak_rss_mib": [
+            9.45703125,
+            9.39453125,
+            9.5390625
+          ],
+          "samples": 7,
+          "states": 1,
+          "timeouts": 0,
+          "witnesses_replayed": [
+            16,
+            16
+          ]
+        }
+      },
+      "family": "random",
+      "optimum": [
+        42,
+        40,
+        40,
+        40,
+        42,
+        21,
+        20,
+        20,
+        42,
+        21,
+        14,
+        14,
+        42,
+        21,
+        14,
+        11
+      ],
+      "tasks": 60
+    },
+    "rollout-1x12": {
+      "arms": {
+        "cpsat-hinted-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            749.8826,
+            715.426638,
+            1039.200389
+          ],
+          "internal_ms": [
+            536.754276,
+            502.563438,
+            761.62948
+          ],
+          "mode": "hinted",
+          "peak_rss_mib": [
+            101.78515625,
+            100.42578125,
+            102.77734375
+          ],
+          "samples": 7,
+          "solve_ms": [
+            535.958037,
+            501.767355,
+            760.363956
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0,
+          "witnesses_replayed": [
+            16,
+            16
+          ]
+        },
+        "cpsat-separate-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            769.002464,
+            686.338879,
+            941.47789
+          ],
+          "internal_ms": [
+            541.840735,
+            494.366499,
+            644.291305
+          ],
+          "mode": "separate",
+          "peak_rss_mib": [
+            101.06640625,
+            100.6015625,
+            101.9140625
+          ],
+          "samples": 7,
+          "solve_ms": [
+            541.810429,
+            494.337162,
+            644.241865
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0,
+          "witnesses_replayed": [
+            16,
+            16
+          ]
+        },
+        "surface": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "external_ms": [
+            3.553134,
+            2.686431,
+            5.316808
+          ],
+          "internal_ms": [
+            0.174004,
+            0.164747,
+            0.262399
+          ],
+          "mode": "searched",
+          "open_cells": 0,
+          "peak_rss_mib": [
+            2.51953125,
+            2.4296875,
+            2.53515625
+          ],
+          "samples": 7,
+          "states": 1,
+          "timeouts": 0,
+          "witnesses_replayed": [
+            16,
+            16
+          ]
+        }
+      },
+      "family": "rollout",
+      "optimum": [
+        19,
+        15,
+        15,
+        15,
+        19,
+        11,
+        9,
+        9,
+        19,
+        11,
+        8,
+        7,
+        19,
+        11,
+        8,
+        7
+      ],
+      "tasks": 31
+    },
+    "rollout-1x18": {
+      "arms": {
+        "cpsat-hinted-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            962.183548,
+            873.266551,
+            1118.06399
+          ],
+          "internal_ms": [
+            699.807154,
+            641.12954,
+            805.537009
+          ],
+          "mode": "hinted",
+          "peak_rss_mib": [
+            114.234375,
+            112.2734375,
+            118.03125
+          ],
+          "samples": 7,
+          "solve_ms": [
+            698.320777,
+            640.136061,
+            804.493216
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0,
+          "witnesses_replayed": [
+            16,
+            16
+          ]
+        },
+        "cpsat-separate-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            1008.29075,
+            968.333939,
+            1057.583703
+          ],
+          "internal_ms": [
+            762.483049,
+            703.606058,
+            789.075134
+          ],
+          "mode": "separate",
+          "peak_rss_mib": [
+            115.12109375,
+            113.46875,
+            116.28515625
+          ],
+          "samples": 7,
+          "solve_ms": [
+            762.447221,
+            703.567746,
+            789.037625
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0,
+          "witnesses_replayed": [
+            16,
+            16
+          ]
+        },
+        "surface": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "external_ms": [
+            3.311515,
+            2.919775,
+            7.057308
+          ],
+          "internal_ms": [
+            0.189863,
+            0.184814,
+            0.270483
+          ],
+          "mode": "searched",
+          "open_cells": 0,
+          "peak_rss_mib": [
+            2.51171875,
+            2.453125,
+            2.52734375
+          ],
+          "samples": 7,
+          "states": 1,
+          "timeouts": 0,
+          "witnesses_replayed": [
+            16,
+            16
+          ]
+        }
+      },
+      "family": "rollout",
+      "optimum": [
+        26,
+        21,
+        21,
+        21,
+        26,
+        14,
+        12,
+        12,
+        26,
+        14,
+        10,
+        9,
+        26,
+        14,
+        10,
+        8
+      ],
+      "tasks": 43
+    },
+    "rollout-1x2": {
+      "arms": {
+        "cpsat-hinted-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            303.098779,
+            290.730574,
+            376.400215
+          ],
+          "internal_ms": [
+            86.057622,
+            76.221542,
+            101.904642
+          ],
+          "mode": "hinted",
+          "peak_rss_mib": [
+            77.26953125,
+            76.828125,
+            78.29296875
+          ],
+          "samples": 7,
+          "solve_ms": [
+            85.590344,
+            75.804886,
+            101.427214
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0,
+          "witnesses_replayed": [
+            16,
+            16
+          ]
+        },
+        "cpsat-separate-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            343.425711,
+            294.99322,
+            797.817291
+          ],
+          "internal_ms": [
+            93.131902,
+            83.825406,
+            118.464971
+          ],
+          "mode": "separate",
+          "peak_rss_mib": [
+            77.3203125,
+            76.8828125,
+            78.09765625
+          ],
+          "samples": 7,
+          "solve_ms": [
+            93.095642,
+            83.802172,
+            118.434494
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0,
+          "witnesses_replayed": [
+            16,
+            16
+          ]
+        },
+        "surface": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "external_ms": [
+            3.7441,
+            3.093048,
+            10.734222
+          ],
+          "internal_ms": [
+            0.151762,
+            0.144068,
+            0.257609
+          ],
+          "mode": "searched",
+          "open_cells": 0,
+          "peak_rss_mib": [
+            2.515625,
+            2.33203125,
+            2.609375
+          ],
+          "samples": 7,
+          "states": 1,
+          "timeouts": 0,
+          "witnesses_replayed": [
+            16,
+            16
+          ]
+        }
+      },
+      "family": "rollout",
+      "optimum": [
+        9,
+        5,
+        5,
+        5,
+        9,
+        5,
+        4,
+        4,
+        9,
+        5,
+        4,
+        4,
+        9,
+        5,
+        4,
+        4
+      ],
+      "tasks": 11
+    },
+    "rollout-1x6": {
+      "arms": {
+        "cpsat-hinted-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            462.280948,
+            430.339426,
+            485.732564
+          ],
+          "internal_ms": [
+            220.069665,
+            195.932843,
+            236.409673
+          ],
+          "mode": "hinted",
+          "peak_rss_mib": [
+            87.26171875,
+            86.99609375,
+            88.49609375
+          ],
+          "samples": 7,
+          "solve_ms": [
+            219.478901,
+            195.332038,
+            235.789387
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0,
+          "witnesses_replayed": [
+            16,
+            16
+          ]
+        },
+        "cpsat-separate-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            476.446479,
+            441.431676,
+            495.593872
+          ],
+          "internal_ms": [
+            224.624074,
+            214.540332,
+            245.106933
+          ],
+          "mode": "separate",
+          "peak_rss_mib": [
+            87.27734375,
+            86.44921875,
+            87.99609375
+          ],
+          "samples": 7,
+          "solve_ms": [
+            224.586673,
+            214.513674,
+            245.069042
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0,
+          "witnesses_replayed": [
+            16,
+            16
+          ]
+        },
+        "surface": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "external_ms": [
+            3.107314,
+            2.649883,
+            6.599716
+          ],
+          "internal_ms": [
+            0.164827,
+            0.15581,
+            0.244936
+          ],
+          "mode": "searched",
+          "open_cells": 0,
+          "peak_rss_mib": [
+            2.5078125,
+            2.4765625,
+            2.55859375
+          ],
+          "samples": 7,
+          "states": 1,
+          "timeouts": 0,
+          "witnesses_replayed": [
+            16,
+            16
+          ]
+        }
+      },
+      "family": "rollout",
+      "optimum": [
+        13,
+        9,
+        9,
+        9,
+        13,
+        7,
+        6,
+        6,
+        13,
+        7,
+        5,
+        5,
+        13,
+        7,
+        5,
+        5
+      ],
+      "tasks": 19
+    },
+    "rollout-2x10": {
+      "arms": {
+        "cpsat-hinted-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            1402.436947,
+            1301.533262,
+            1772.441467
+          ],
+          "internal_ms": [
+            1178.621425,
+            1089.189461,
+            1476.929896
+          ],
+          "mode": "hinted",
+          "peak_rss_mib": [
+            130.05078125,
+            127.3984375,
+            131.56640625
+          ],
+          "samples": 7,
+          "solve_ms": [
+            1177.473409,
+            1088.085814,
+            1475.790463
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0,
+          "witnesses_replayed": [
+            16,
+            16
+          ]
+        },
+        "cpsat-separate-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            2083.160511,
+            1526.279885,
+            2662.36986
+          ],
+          "internal_ms": [
+            1797.018777,
+            1314.119899,
+            2351.549029
+          ],
+          "mode": "separate",
+          "peak_rss_mib": [
+            132.8203125,
+            128.6796875,
+            137.6796875
+          ],
+          "samples": 7,
+          "solve_ms": [
+            1796.984461,
+            1314.083603,
+            2351.500428
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0,
+          "witnesses_replayed": [
+            16,
+            16
+          ]
+        },
+        "surface": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "external_ms": [
+            23.406793,
+            22.330651,
+            30.393
+          ],
+          "internal_ms": [
+            19.844743,
+            19.015479,
+            26.561657
+          ],
+          "mode": "searched",
+          "open_cells": 2,
+          "peak_rss_mib": [
+            25.00390625,
+            24.97265625,
+            25.078125
+          ],
+          "samples": 7,
+          "states": 7006,
+          "timeouts": 0,
+          "witnesses_replayed": [
+            16,
+            16
+          ]
+        }
+      },
+      "family": "rollout",
+      "optimum": [
+        32,
+        21,
+        21,
+        21,
+        32,
+        16,
+        11,
+        11,
+        32,
+        16,
+        11,
+        9,
+        32,
+        16,
+        11,
+        8
+      ],
+      "tasks": 52
+    },
+    "rollout-2x12": {
+      "arms": {
+        "cpsat-hinted-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            1751.718725,
+            1666.760289,
+            1984.978458
+          ],
+          "internal_ms": [
+            1514.193315,
+            1469.907218,
+            1756.078079
+          ],
+          "mode": "hinted",
+          "peak_rss_mib": [
+            153.0078125,
+            150.125,
+            154.9296875
+          ],
+          "samples": 7,
+          "solve_ms": [
+            1512.988524,
+            1468.692627,
+            1754.804967
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0,
+          "witnesses_replayed": [
+            16,
+            16
+          ]
+        },
+        "cpsat-separate-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            1809.312071,
+            1701.598335,
+            1885.85442
+          ],
+          "internal_ms": [
+            1580.172776,
+            1494.858991,
+            1681.329417
+          ],
+          "mode": "separate",
+          "peak_rss_mib": [
+            152.73828125,
+            150.11328125,
+            155.05078125
+          ],
+          "samples": 7,
+          "solve_ms": [
+            1580.134073,
+            1494.828352,
+            1681.294334
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0,
+          "witnesses_replayed": [
+            16,
+            16
+          ]
+        },
+        "surface": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "external_ms": [
+            350.018662,
+            345.666501,
+            382.61236
+          ],
+          "internal_ms": [
+            346.81055,
+            342.192243,
+            379.154973
+          ],
+          "mode": "searched",
+          "open_cells": 1,
+          "peak_rss_mib": [
+            34.88671875,
+            34.73046875,
+            34.95703125
+          ],
+          "samples": 7,
+          "states": 126228,
+          "timeouts": 0,
+          "witnesses_replayed": [
+            16,
+            16
+          ]
+        }
+      },
+      "family": "rollout",
+      "optimum": [
+        36,
+        25,
+        25,
+        25,
+        36,
+        18,
+        13,
+        13,
+        36,
+        18,
+        13,
+        10,
+        36,
+        18,
+        13,
+        10
+      ],
+      "tasks": 60
+    },
+    "rollout-2x8": {
+      "arms": {
+        "cpsat-hinted-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            1927.625237,
+            1221.977678,
+            2107.466913
+          ],
+          "internal_ms": [
+            1657.061509,
+            953.568242,
+            1891.288996
+          ],
+          "mode": "hinted",
+          "peak_rss_mib": [
+            120.55078125,
+            118.4765625,
+            123.37109375
+          ],
+          "samples": 7,
+          "solve_ms": [
+            1656.022955,
+            952.569556,
+            1890.225391
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0,
+          "witnesses_replayed": [
+            16,
+            16
+          ]
+        },
+        "cpsat-separate-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            1318.884858,
+            1267.237234,
+            1619.690809
+          ],
+          "internal_ms": [
+            1078.236213,
+            1004.475342,
+            1300.886007
+          ],
+          "mode": "separate",
+          "peak_rss_mib": [
+            118.30859375,
+            117.03515625,
+            120.15234375
+          ],
+          "samples": 7,
+          "solve_ms": [
+            1078.200706,
+            1004.429114,
+            1300.842236
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0,
+          "witnesses_replayed": [
+            16,
+            16
+          ]
+        },
+        "surface": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "external_ms": [
+            13.56887,
+            12.928848,
+            19.03779
+          ],
+          "internal_ms": [
+            10.459221,
+            9.802528,
+            14.141666
+          ],
+          "mode": "searched",
+          "open_cells": 1,
+          "peak_rss_mib": [
+            24.37890625,
+            24.2421875,
+            24.4609375
+          ],
+          "samples": 7,
+          "states": 742,
+          "timeouts": 0,
+          "witnesses_replayed": [
+            16,
+            16
+          ]
+        }
+      },
+      "family": "rollout",
+      "optimum": [
+        28,
+        17,
+        17,
+        17,
+        28,
+        14,
+        10,
+        10,
+        28,
+        14,
+        10,
+        8,
+        28,
+        14,
+        10,
+        7
+      ],
+      "tasks": 44
+    },
+    "rollout-3x12": {
+      "arms": {
+        "cpsat-hinted-8": {
+          "budgets_proved": [
+            15,
+            15
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            1,
+            1
+          ],
+          "external_ms": [
+            11303.426387,
+            10219.297211,
+            12093.205041
+          ],
+          "internal_ms": [
+            11006.602325,
+            9967.117367,
+            11778.215411
+          ],
+          "mode": "hinted",
+          "peak_rss_mib": [
+            274.03515625,
+            271.05078125,
+            275.0390625
+          ],
+          "samples": 3,
+          "solve_ms": [
+            11004.715054,
+            9965.35019,
+            11776.019831
+          ],
+          "time_is_lower_bound": true,
+          "timeouts": 0,
+          "witnesses_replayed": [
+            16,
+            16
+          ]
+        },
+        "cpsat-separate-8": {
+          "budgets_proved": [
+            15,
+            15
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            1,
+            1
+          ],
+          "external_ms": [
+            11093.890837,
+            10944.160474,
+            13147.233127
+          ],
+          "internal_ms": [
+            10772.35358,
+            10711.761385,
+            12621.850877
+          ],
+          "mode": "separate",
+          "peak_rss_mib": [
+            275.35546875,
+            268.34375,
+            277.1640625
+          ],
+          "samples": 3,
+          "solve_ms": [
+            10772.314106,
+            10711.721881,
+            12621.800182
+          ],
+          "time_is_lower_bound": true,
+          "timeouts": 0,
+          "witnesses_replayed": [
+            16,
+            16
+          ]
+        },
+        "surface": {
+          "budgets_proved": [
+            15,
+            15
+          ],
+          "external_ms": [
+            3.775068,
+            3.456034,
+            5.502414
+          ],
+          "internal_ms": [
+            0.668826,
+            0.615085,
+            0.740679
+          ],
+          "mode": "bounds",
+          "peak_rss_mib": [
+            2.57421875,
+            2.4609375,
+            2.63671875
+          ],
+          "samples": 7,
+          "timeouts": 0,
+          "witnesses_replayed": [
+            16,
+            16
+          ]
+        }
+      },
+      "family": "rollout",
+      "optimum": [
+        55,
+        37,
+        37,
+        37,
+        55,
+        28,
+        19,
+        19,
+        55,
+        28,
+        19,
+        null,
+        55,
+        28,
+        19,
+        14
+      ],
+      "proof_status": {
+        "as_of": "2026-10-30",
+        "open_cells": [
+          {
+            "arms": [
+              "surface",
+              "cpsat-separate-8",
+              "cpsat-hinted-8"
+            ],
+            "capacity": [
+              4,
+              3
+            ],
+            "lower_bound": 14,
+            "schedule_rounds": 15,
+            "status": "open",
+            "witness_source": "solver-operation-grid.raw.jsonl",
+            "witnesses_replayed": true
+          }
+        ],
+        "timings_refreshed": false
+      },
+      "tasks": 91
+    },
+    "rollout-3x6": {
+      "arms": {
+        "cpsat-hinted-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            1561.284341,
+            1459.259236,
+            1632.799101
+          ],
+          "internal_ms": [
+            1312.870383,
+            1238.502324,
+            1431.68691
+          ],
+          "mode": "hinted",
+          "peak_rss_mib": [
+            141.0546875,
+            136.76171875,
+            142.12890625
+          ],
+          "samples": 7,
+          "solve_ms": [
+            1311.694562,
+            1237.395233,
+            1430.441492
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0,
+          "witnesses_replayed": [
+            16,
+            16
+          ]
+        },
+        "cpsat-separate-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            1673.182942,
+            1467.472125,
+            1833.305036
+          ],
+          "internal_ms": [
+            1446.141881,
+            1270.609315,
+            1549.48632
+          ],
+          "mode": "separate",
+          "peak_rss_mib": [
+            141.2265625,
+            137.2421875,
+            148.87109375
+          ],
+          "samples": 7,
+          "solve_ms": [
+            1446.103388,
+            1270.580152,
+            1549.451542
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0,
+          "witnesses_replayed": [
+            16,
+            16
+          ]
+        },
+        "surface": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "external_ms": [
+            3.455723,
+            2.686732,
+            3.975541
+          ],
+          "internal_ms": [
+            0.224608,
+            0.221191,
+            0.234517
+          ],
+          "mode": "searched",
+          "open_cells": 0,
+          "peak_rss_mib": [
+            2.5078125,
+            2.42578125,
+            2.59765625
+          ],
+          "samples": 7,
+          "states": 1,
+          "timeouts": 0,
+          "witnesses_replayed": [
+            16,
+            16
+          ]
+        }
+      },
+      "family": "rollout",
+      "optimum": [
+        37,
+        19,
+        19,
+        19,
+        37,
+        19,
+        13,
+        11,
+        37,
+        19,
+        13,
+        10,
+        37,
+        19,
+        13,
+        10
+      ],
+      "tasks": 55
+    },
+    "rollout-3x8": {
+      "arms": {
+        "cpsat-hinted-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            2418.80147,
+            2343.483395,
+            2522.33898
+          ],
+          "internal_ms": [
+            2193.077353,
+            2120.679161,
+            2281.201133
+          ],
+          "mode": "hinted",
+          "peak_rss_mib": [
+            177.0078125,
+            174.5859375,
+            181.48828125
+          ],
+          "samples": 7,
+          "solve_ms": [
+            2191.712553,
+            2119.263254,
+            2279.799025
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0,
+          "witnesses_replayed": [
+            16,
+            16
+          ]
+        },
+        "cpsat-separate-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            2434.200455,
+            2298.362947,
+            2811.636623
+          ],
+          "internal_ms": [
+            2174.189779,
+            2032.170321,
+            2528.80943
+          ],
+          "mode": "separate",
+          "peak_rss_mib": [
+            171.6484375,
+            170.6015625,
+            178.0703125
+          ],
+          "samples": 7,
+          "solve_ms": [
+            2174.146437,
+            2032.134445,
+            2528.767402
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0,
+          "witnesses_replayed": [
+            16,
+            16
+          ]
+        },
+        "surface": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "external_ms": [
+            3.419306,
+            3.007859,
+            4.624249
+          ],
+          "internal_ms": [
+            0.217264,
+            0.202447,
+            0.305439
+          ],
+          "mode": "bounds",
+          "peak_rss_mib": [
+            2.53515625,
+            2.48046875,
+            2.59765625
+          ],
+          "samples": 7,
+          "timeouts": 0,
+          "witnesses_replayed": [
+            16,
+            16
+          ]
+        }
+      },
+      "family": "rollout",
+      "optimum": [
+        43,
+        25,
+        25,
+        25,
+        43,
+        22,
+        15,
+        14,
+        43,
+        22,
+        15,
+        11,
+        43,
+        22,
+        15,
+        11
+      ],
+      "tasks": 67
+    }
+  },
+  "runner_sha256": "4b399c630161bebdd696008040248db1ee303acfd3f49bf84703aa317ae7532e",
+  "schema_version": 1,
+  "z3_control": {
+    "name": "Z3 4.16.0 Optimize (z3-solver 4.16.0.0, the version the flake's nixpkgs provides)",
+    "sha256": "62755a5868c38c4314ae14b277ed2cefe1be7cb5644266cd8d5253b1e756d762",
+    "source": "scripts/precedence_grid_z3.py"
+  }
+}

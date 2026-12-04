@@ -1,0 +1,171 @@
+{
+  "ergodis": {
+    "admitted": true,
+    "agrees_with_driver_dijkstra": true,
+    "agrees_with_probe_dijkstra": true,
+    "binary_sha256": "bc72b89733924f863f519a2a6356f21326deb793333f4fe7d0cc78dc93c50d3e",
+    "check_ms_median": 3.432972,
+    "checker": "ergodis_verify::weighted::verify (independent support and closure check)",
+    "checker_accepts": true,
+    "cost_rows": 3828,
+    "evaluate_ms_median": 1.496646,
+    "evaluator": "ergodis_rules::WeightedPlan (relational min-plus)",
+    "output_sha256": "5f373d95601cda80bc9f37e06f494929620d50a3c0b412a2f66fccaababfd87b",
+    "peak_rss_kib_median": 6168,
+    "result_bytes": 30636,
+    "rounds": 5,
+    "samples": [
+      {
+        "driver": {
+          "check_ns": 3544520,
+          "checker_accepts": true,
+          "cost_rows": 3828,
+          "dijkstra_agrees": true,
+          "evaluate_ns": 1502217,
+          "links": 12288,
+          "max_cost": 52,
+          "nodes": 4096,
+          "result_bytes": 30636,
+          "scenario": "route",
+          "source_bytes": 184408
+        },
+        "gnu_time_wall_s": 0.02,
+        "output_sha256": "5f373d95601cda80bc9f37e06f494929620d50a3c0b412a2f66fccaababfd87b",
+        "peak_rss_kib": 6168,
+        "round": 0
+      },
+      {
+        "driver": {
+          "check_ns": 3425468,
+          "checker_accepts": true,
+          "cost_rows": 3828,
+          "dijkstra_agrees": true,
+          "evaluate_ns": 1496646,
+          "links": 12288,
+          "max_cost": 52,
+          "nodes": 4096,
+          "result_bytes": 30636,
+          "scenario": "route",
+          "source_bytes": 184408
+        },
+        "gnu_time_wall_s": 0.02,
+        "output_sha256": "5f373d95601cda80bc9f37e06f494929620d50a3c0b412a2f66fccaababfd87b",
+        "peak_rss_kib": 6144,
+        "round": 1
+      },
+      {
+        "driver": {
+          "check_ns": 3431058,
+          "checker_accepts": true,
+          "cost_rows": 3828,
+          "dijkstra_agrees": true,
+          "evaluate_ns": 1465699,
+          "links": 12288,
+          "max_cost": 52,
+          "nodes": 4096,
+          "result_bytes": 30636,
+          "scenario": "route",
+          "source_bytes": 184408
+        },
+        "gnu_time_wall_s": 0.02,
+        "output_sha256": "5f373d95601cda80bc9f37e06f494929620d50a3c0b412a2f66fccaababfd87b",
+        "peak_rss_kib": 6192,
+        "round": 2
+      },
+      {
+        "driver": {
+          "check_ns": 3479859,
+          "checker_accepts": true,
+          "cost_rows": 3828,
+          "dijkstra_agrees": true,
+          "evaluate_ns": 1508950,
+          "links": 12288,
+          "max_cost": 52,
+          "nodes": 4096,
+          "result_bytes": 30636,
+          "scenario": "route",
+          "source_bytes": 184408
+        },
+        "gnu_time_wall_s": 0.02,
+        "output_sha256": "5f373d95601cda80bc9f37e06f494929620d50a3c0b412a2f66fccaababfd87b",
+        "peak_rss_kib": 6308,
+        "round": 3
+      },
+      {
+        "driver": {
+          "check_ns": 3432972,
+          "checker_accepts": true,
+          "cost_rows": 3828,
+          "dijkstra_agrees": true,
+          "evaluate_ns": 1450821,
+          "links": 12288,
+          "max_cost": 52,
+          "nodes": 4096,
+          "result_bytes": 30636,
+          "scenario": "route",
+          "source_bytes": 184408
+        },
+        "gnu_time_wall_s": 0.02,
+        "output_sha256": "5f373d95601cda80bc9f37e06f494929620d50a3c0b412a2f66fccaababfd87b",
+        "peak_rss_kib": 6068,
+        "round": 4
+      }
+    ],
+    "source_bytes": 184408
+  },
+  "host": {
+    "cpu_model": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+    "host_id": "f461a508-9aa5-42b4-b445-770aa2f14576",
+    "logical_cpus": 24,
+    "machine": "x86_64",
+    "physical_cores": 12,
+    "processor": "",
+    "release": "7.2.4",
+    "system": "Linux",
+    "total_memory_bytes": 28871450624,
+    "version": "#1-NixOS SMP PREEMPT_DYNAMIC Mon Sep  7 15:37:28 UTC 2026"
+  },
+  "input": {
+    "link_facts_sha256": "dcdeff0960316878b3a373ba1e22fa940f4d0df1ebe0c405443aff7f8fbce89d",
+    "link_weights": "1 to 9",
+    "links": 12288,
+    "max_cost": 52,
+    "nodes": 4096,
+    "reachable_nodes": 3828,
+    "source_facts_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "sources": [
+      0
+    ]
+  },
+  "program": {
+    "ergodis_driver": "crates/rules/examples/datalog_process.rs (route mode)",
+    "ergodis_driver_sha256": "09e41c4680d69303479302c82f7c0576540f9cb242877b742f8548646d50c0e0",
+    "rule": "cost(y) = min over x of cost(x) + w for each link(x, y, w); cost(s) = 0 for each source(s)",
+    "souffle_source": "benches/datalog-souffle/route.dl",
+    "souffle_source_sha256": "5240f7fbede3f05cd4ac04a8555db3a57ee328ed9775a28ab6ef41a932235252"
+  },
+  "schema": "ergodis-datalog-recursive-min-probe-v1",
+  "souffle": {
+    "attempts": {
+      "compile": {
+        "command": "souffle -o BIN route.dl",
+        "exit_status": 1,
+        "produced_output": false,
+        "stderr": "Error: Unable to stratify relation(s) {cost}\nRelation cost in file route.dl at line 9\n.decl cost(y:number, c:number)\n------^------------------------\nhas cyclic aggregation in file route.dl at line 12\ncost(y, c) :- link(_, y, _), c = min c0 + w : { cost(x, c0), link(x, y, w) }.\n------------------------------------------------^-----------------------------\n1 errors generated, evaluation aborted\n",
+        "stdout": ""
+      },
+      "interpreter": {
+        "command": "souffle -j 1 -F FACT_DIR -D OUT_DIR route.dl",
+        "exit_status": 1,
+        "produced_output": false,
+        "stderr": "Error: Unable to stratify relation(s) {cost}\nRelation cost in file route.dl at line 9\n.decl cost(y:number, c:number)\n------^------------------------\nhas cyclic aggregation in file route.dl at line 12\ncost(y, c) :- link(_, y, _), c = min c0 + w : { cost(x, c0), link(x, y, w) }.\n------------------------------------------------^-----------------------------\n1 errors generated, evaluation aborted\n",
+        "stdout": ""
+      }
+    },
+    "nixpkgs_rev": "21a67dc470149f337cecafbe965d8d252a390518",
+    "refused_with_cyclic_aggregation": true,
+    "store_path": "/nix/store/7f17fq5wcg19x5s4f7kh3pvknl8zfa55-souffle-2.5",
+    "version": "2.5"
+  },
+  "what_this_certifies": "Whether Souffl\u00e9 and Ergodis admit one directly recursive minimum-cost rule on one generated weighted graph, the verbatim Souffl\u00e9 diagnostics, and that the Ergodis costs pass the independent weighted checker and equal two separate Dijkstra computations. It is a capability observation, not a speed comparison: Souffl\u00e9 produced no result to time. Souffl\u00e9 can express shortest paths in other forms, such as subsumption, which this probe does not test."
+}

@@ -1,0 +1,717 @@
+{
+  "artifacts": {
+    "baseline_sha256": "5d428b37b64f61cc31c43571797649be54d81deff827afcf991f686c79657b08",
+    "binary_sha256": "e9cddc69471dd1dc5fe008a16a0d1e92e66c6a8e0201d8d440f8ae3fab69b1d0",
+    "git_head": "6eae5ec22530c00f0d1bab7b30a13ec86a9b2614",
+    "runner_sha256": "89069006a55c18fd108ea588aec8c6c2cd29fa4759d34dcad143dca343ca3901"
+  },
+  "protocol": {
+    "cpu_affinity": "2",
+    "machine": {
+      "host_id": "f461a508-9aa5-42b4-b445-770aa2f14576",
+      "machine": "x86_64",
+      "processor": "",
+      "release": "7.0.9",
+      "system": "Linux",
+      "version": "#1-NixOS SMP PREEMPT_DYNAMIC Sun May 17 15:16:34 UTC 2026"
+    },
+    "memory": "process VmHWM/resource ru_maxrss",
+    "ordering": "rotated interleave",
+    "rounds": 11,
+    "timing": "in-process monotonic elapsed time including input compilation"
+  },
+  "results": {
+    "azure_lrc_batch": {
+      "checksum_per_solve": 100000,
+      "current_median_ns_per_solve": 31.21486,
+      "current_median_peak_rss_kib": 2360,
+      "recorded_median_ns_per_solve": 28.03128,
+      "recorded_median_peak_rss_kib": 2244,
+      "repetitions": 100000,
+      "rss_delta_kib": 116,
+      "rss_delta_percent": 5.169340463458116,
+      "samples": [
+        {
+          "checksum": 10000000000,
+          "elapsed_ns": 2785289,
+          "peak_rss_kib": 2288,
+          "peak_states": 0,
+          "repetitions": 100000,
+          "variant": "application:azure:rust:100000:100000",
+          "work": 100000
+        },
+        {
+          "checksum": 10000000000,
+          "elapsed_ns": 4268183,
+          "peak_rss_kib": 2388,
+          "peak_states": 0,
+          "repetitions": 100000,
+          "variant": "application:azure:rust:100000:100000",
+          "work": 100000
+        },
+        {
+          "checksum": 10000000000,
+          "elapsed_ns": 3139911,
+          "peak_rss_kib": 2256,
+          "peak_states": 0,
+          "repetitions": 100000,
+          "variant": "application:azure:rust:100000:100000",
+          "work": 100000
+        },
+        {
+          "checksum": 10000000000,
+          "elapsed_ns": 4079892,
+          "peak_rss_kib": 2480,
+          "peak_states": 0,
+          "repetitions": 100000,
+          "variant": "application:azure:rust:100000:100000",
+          "work": 100000
+        },
+        {
+          "checksum": 10000000000,
+          "elapsed_ns": 2869497,
+          "peak_rss_kib": 2316,
+          "peak_states": 0,
+          "repetitions": 100000,
+          "variant": "application:azure:rust:100000:100000",
+          "work": 100000
+        },
+        {
+          "checksum": 10000000000,
+          "elapsed_ns": 2646942,
+          "peak_rss_kib": 2360,
+          "peak_states": 0,
+          "repetitions": 100000,
+          "variant": "application:azure:rust:100000:100000",
+          "work": 100000
+        },
+        {
+          "checksum": 10000000000,
+          "elapsed_ns": 4013639,
+          "peak_rss_kib": 2344,
+          "peak_states": 0,
+          "repetitions": 100000,
+          "variant": "application:azure:rust:100000:100000",
+          "work": 100000
+        },
+        {
+          "checksum": 10000000000,
+          "elapsed_ns": 3121486,
+          "peak_rss_kib": 2384,
+          "peak_states": 0,
+          "repetitions": 100000,
+          "variant": "application:azure:rust:100000:100000",
+          "work": 100000
+        },
+        {
+          "checksum": 10000000000,
+          "elapsed_ns": 2624139,
+          "peak_rss_kib": 2280,
+          "peak_states": 0,
+          "repetitions": 100000,
+          "variant": "application:azure:rust:100000:100000",
+          "work": 100000
+        },
+        {
+          "checksum": 10000000000,
+          "elapsed_ns": 3331808,
+          "peak_rss_kib": 2384,
+          "peak_states": 0,
+          "repetitions": 100000,
+          "variant": "application:azure:rust:100000:100000",
+          "work": 100000
+        },
+        {
+          "checksum": 10000000000,
+          "elapsed_ns": 2853857,
+          "peak_rss_kib": 2452,
+          "peak_states": 0,
+          "repetitions": 100000,
+          "variant": "application:azure:rust:100000:100000",
+          "work": 100000
+        }
+      ],
+      "speedup": 0.8980107551339329,
+      "time_delta_percent": 11.35724091086816,
+      "variant": "application:azure:rust:100000:100000",
+      "work_per_solve": 1
+    },
+    "ceph_recursive_xor": {
+      "checksum_per_solve": 256,
+      "current_median_ns_per_solve": 119202.0,
+      "current_median_peak_rss_kib": 2528,
+      "recorded_median_ns_per_solve": 102220.0,
+      "recorded_median_peak_rss_kib": 2236,
+      "repetitions": 1,
+      "rss_delta_kib": 292,
+      "rss_delta_percent": 13.059033989266556,
+      "samples": [
+        {
+          "checksum": 256,
+          "elapsed_ns": 85148,
+          "peak_rss_kib": 2528,
+          "peak_states": 1568,
+          "repetitions": 1,
+          "variant": "application:ceph-zdd:rust:8:2",
+          "work": 4293
+        },
+        {
+          "checksum": 256,
+          "elapsed_ns": 114013,
+          "peak_rss_kib": 2560,
+          "peak_states": 1568,
+          "repetitions": 1,
+          "variant": "application:ceph-zdd:rust:8:2",
+          "work": 4293
+        },
+        {
+          "checksum": 256,
+          "elapsed_ns": 187129,
+          "peak_rss_kib": 2480,
+          "peak_states": 1568,
+          "repetitions": 1,
+          "variant": "application:ceph-zdd:rust:8:2",
+          "work": 4293
+        },
+        {
+          "checksum": 256,
+          "elapsed_ns": 119202,
+          "peak_rss_kib": 2584,
+          "peak_states": 1568,
+          "repetitions": 1,
+          "variant": "application:ceph-zdd:rust:8:2",
+          "work": 4293
+        },
+        {
+          "checksum": 256,
+          "elapsed_ns": 224158,
+          "peak_rss_kib": 2576,
+          "peak_states": 1568,
+          "repetitions": 1,
+          "variant": "application:ceph-zdd:rust:8:2",
+          "work": 4293
+        },
+        {
+          "checksum": 256,
+          "elapsed_ns": 76422,
+          "peak_rss_kib": 2468,
+          "peak_states": 1568,
+          "repetitions": 1,
+          "variant": "application:ceph-zdd:rust:8:2",
+          "work": 4293
+        },
+        {
+          "checksum": 256,
+          "elapsed_ns": 123650,
+          "peak_rss_kib": 2608,
+          "peak_states": 1568,
+          "repetitions": 1,
+          "variant": "application:ceph-zdd:rust:8:2",
+          "work": 4293
+        },
+        {
+          "checksum": 256,
+          "elapsed_ns": 77284,
+          "peak_rss_kib": 2412,
+          "peak_states": 1568,
+          "repetitions": 1,
+          "variant": "application:ceph-zdd:rust:8:2",
+          "work": 4293
+        },
+        {
+          "checksum": 256,
+          "elapsed_ns": 185356,
+          "peak_rss_kib": 2520,
+          "peak_states": 1568,
+          "repetitions": 1,
+          "variant": "application:ceph-zdd:rust:8:2",
+          "work": 4293
+        },
+        {
+          "checksum": 256,
+          "elapsed_ns": 176108,
+          "peak_rss_kib": 2556,
+          "peak_states": 1568,
+          "repetitions": 1,
+          "variant": "application:ceph-zdd:rust:8:2",
+          "work": 4293
+        },
+        {
+          "checksum": 256,
+          "elapsed_ns": 74168,
+          "peak_rss_kib": 2364,
+          "peak_states": 1568,
+          "repetitions": 1,
+          "variant": "application:ceph-zdd:rust:8:2",
+          "work": 4293
+        }
+      ],
+      "speedup": 0.8575359473834332,
+      "time_delta_percent": 16.613187243200933,
+      "variant": "application:ceph-zdd:rust:8:2",
+      "work_per_solve": 4293
+    },
+    "gpu_checkpoint_mds": {
+      "checksum_per_solve": 64,
+      "current_median_ns_per_solve": 98390.02,
+      "current_median_peak_rss_kib": 3832,
+      "recorded_median_ns_per_solve": 100135.81,
+      "recorded_median_peak_rss_kib": 3732,
+      "repetitions": 100,
+      "rss_delta_kib": 100,
+      "rss_delta_percent": 2.6795284030010746,
+      "samples": [
+        {
+          "checksum": 6400,
+          "elapsed_ns": 17509064,
+          "peak_rss_kib": 3816,
+          "peak_states": 0,
+          "repetitions": 100,
+          "variant": "application:gpu-compiled:rust:10000:6000:64",
+          "work": 38400000
+        },
+        {
+          "checksum": 6400,
+          "elapsed_ns": 17481101,
+          "peak_rss_kib": 3832,
+          "peak_states": 0,
+          "repetitions": 100,
+          "variant": "application:gpu-compiled:rust:10000:6000:64",
+          "work": 38400000
+        },
+        {
+          "checksum": 6400,
+          "elapsed_ns": 9515860,
+          "peak_rss_kib": 3844,
+          "peak_states": 0,
+          "repetitions": 100,
+          "variant": "application:gpu-compiled:rust:10000:6000:64",
+          "work": 38400000
+        },
+        {
+          "checksum": 6400,
+          "elapsed_ns": 17613669,
+          "peak_rss_kib": 3808,
+          "peak_states": 0,
+          "repetitions": 100,
+          "variant": "application:gpu-compiled:rust:10000:6000:64",
+          "work": 38400000
+        },
+        {
+          "checksum": 6400,
+          "elapsed_ns": 9897882,
+          "peak_rss_kib": 3860,
+          "peak_states": 0,
+          "repetitions": 100,
+          "variant": "application:gpu-compiled:rust:10000:6000:64",
+          "work": 38400000
+        },
+        {
+          "checksum": 6400,
+          "elapsed_ns": 9358467,
+          "peak_rss_kib": 3796,
+          "peak_states": 0,
+          "repetitions": 100,
+          "variant": "application:gpu-compiled:rust:10000:6000:64",
+          "work": 38400000
+        },
+        {
+          "checksum": 6400,
+          "elapsed_ns": 10270186,
+          "peak_rss_kib": 3900,
+          "peak_states": 0,
+          "repetitions": 100,
+          "variant": "application:gpu-compiled:rust:10000:6000:64",
+          "work": 38400000
+        },
+        {
+          "checksum": 6400,
+          "elapsed_ns": 9839002,
+          "peak_rss_kib": 3944,
+          "peak_states": 0,
+          "repetitions": 100,
+          "variant": "application:gpu-compiled:rust:10000:6000:64",
+          "work": 38400000
+        },
+        {
+          "checksum": 6400,
+          "elapsed_ns": 9739297,
+          "peak_rss_kib": 3888,
+          "peak_states": 0,
+          "repetitions": 100,
+          "variant": "application:gpu-compiled:rust:10000:6000:64",
+          "work": 38400000
+        },
+        {
+          "checksum": 6400,
+          "elapsed_ns": 9686699,
+          "peak_rss_kib": 3776,
+          "peak_states": 0,
+          "repetitions": 100,
+          "variant": "application:gpu-compiled:rust:10000:6000:64",
+          "work": 38400000
+        },
+        {
+          "checksum": 6400,
+          "elapsed_ns": 9442704,
+          "peak_rss_kib": 3776,
+          "peak_states": 0,
+          "repetitions": 100,
+          "variant": "application:gpu-compiled:rust:10000:6000:64",
+          "work": 38400000
+        }
+      ],
+      "speedup": 1.017743567894386,
+      "time_delta_percent": -1.7434222582310865,
+      "variant": "application:gpu-compiled:rust:10000:6000:64",
+      "work_per_solve": 384000
+    },
+    "qc_ldpc_codeword": {
+      "checksum_per_solve": 0,
+      "current_median_ns_per_solve": 1563449.77,
+      "current_median_peak_rss_kib": 4108,
+      "recorded_median_ns_per_solve": 1517432.38,
+      "recorded_median_peak_rss_kib": 4080,
+      "repetitions": 100,
+      "rss_delta_kib": 28,
+      "rss_delta_percent": 0.6862745098039191,
+      "samples": [
+        {
+          "checksum": 0,
+          "elapsed_ns": 269112118,
+          "peak_rss_kib": 4184,
+          "peak_states": 0,
+          "repetitions": 100,
+          "variant": "application:qc:rust:50000:4",
+          "work": 100
+        },
+        {
+          "checksum": 0,
+          "elapsed_ns": 271486123,
+          "peak_rss_kib": 4068,
+          "peak_states": 0,
+          "repetitions": 100,
+          "variant": "application:qc:rust:50000:4",
+          "work": 100
+        },
+        {
+          "checksum": 0,
+          "elapsed_ns": 273260628,
+          "peak_rss_kib": 4084,
+          "peak_states": 0,
+          "repetitions": 100,
+          "variant": "application:qc:rust:50000:4",
+          "work": 100
+        },
+        {
+          "checksum": 0,
+          "elapsed_ns": 158730141,
+          "peak_rss_kib": 4080,
+          "peak_states": 0,
+          "repetitions": 100,
+          "variant": "application:qc:rust:50000:4",
+          "work": 100
+        },
+        {
+          "checksum": 0,
+          "elapsed_ns": 154526308,
+          "peak_rss_kib": 4056,
+          "peak_states": 0,
+          "repetitions": 100,
+          "variant": "application:qc:rust:50000:4",
+          "work": 100
+        },
+        {
+          "checksum": 0,
+          "elapsed_ns": 153631341,
+          "peak_rss_kib": 4052,
+          "peak_states": 0,
+          "repetitions": 100,
+          "variant": "application:qc:rust:50000:4",
+          "work": 100
+        },
+        {
+          "checksum": 0,
+          "elapsed_ns": 161988592,
+          "peak_rss_kib": 4108,
+          "peak_states": 0,
+          "repetitions": 100,
+          "variant": "application:qc:rust:50000:4",
+          "work": 100
+        },
+        {
+          "checksum": 0,
+          "elapsed_ns": 155490185,
+          "peak_rss_kib": 4252,
+          "peak_states": 0,
+          "repetitions": 100,
+          "variant": "application:qc:rust:50000:4",
+          "work": 100
+        },
+        {
+          "checksum": 0,
+          "elapsed_ns": 156344977,
+          "peak_rss_kib": 4216,
+          "peak_states": 0,
+          "repetitions": 100,
+          "variant": "application:qc:rust:50000:4",
+          "work": 100
+        },
+        {
+          "checksum": 0,
+          "elapsed_ns": 154176888,
+          "peak_rss_kib": 4196,
+          "peak_states": 0,
+          "repetitions": 100,
+          "variant": "application:qc:rust:50000:4",
+          "work": 100
+        },
+        {
+          "checksum": 0,
+          "elapsed_ns": 154175255,
+          "peak_rss_kib": 4236,
+          "peak_states": 0,
+          "repetitions": 100,
+          "variant": "application:qc:rust:50000:4",
+          "work": 100
+        }
+      ],
+      "speedup": 0.9705667614764495,
+      "time_delta_percent": 3.0325825787373972,
+      "variant": "application:qc:rust:50000:4",
+      "work_per_solve": 1
+    },
+    "repair_dag": {
+      "checksum_per_solve": 3,
+      "current_median_ns_per_solve": 2963.06,
+      "current_median_peak_rss_kib": 2468,
+      "recorded_median_ns_per_solve": 2438.59,
+      "recorded_median_peak_rss_kib": 2392,
+      "repetitions": 1000,
+      "rss_delta_kib": 76,
+      "rss_delta_percent": 3.177257525083621,
+      "samples": [
+        {
+          "checksum": 3000,
+          "elapsed_ns": 3532842,
+          "peak_rss_kib": 2548,
+          "peak_states": 0,
+          "repetitions": 1000,
+          "variant": "application:rdag:rust:21:3",
+          "work": 4000
+        },
+        {
+          "checksum": 3000,
+          "elapsed_ns": 3681570,
+          "peak_rss_kib": 2368,
+          "peak_states": 0,
+          "repetitions": 1000,
+          "variant": "application:rdag:rust:21:3",
+          "work": 4000
+        },
+        {
+          "checksum": 3000,
+          "elapsed_ns": 3683974,
+          "peak_rss_kib": 2492,
+          "peak_states": 0,
+          "repetitions": 1000,
+          "variant": "application:rdag:rust:21:3",
+          "work": 4000
+        },
+        {
+          "checksum": 3000,
+          "elapsed_ns": 3430402,
+          "peak_rss_kib": 2416,
+          "peak_states": 0,
+          "repetitions": 1000,
+          "variant": "application:rdag:rust:21:3",
+          "work": 4000
+        },
+        {
+          "checksum": 3000,
+          "elapsed_ns": 2890336,
+          "peak_rss_kib": 2452,
+          "peak_states": 0,
+          "repetitions": 1000,
+          "variant": "application:rdag:rust:21:3",
+          "work": 4000
+        },
+        {
+          "checksum": 3000,
+          "elapsed_ns": 2155496,
+          "peak_rss_kib": 2432,
+          "peak_states": 0,
+          "repetitions": 1000,
+          "variant": "application:rdag:rust:21:3",
+          "work": 4000
+        },
+        {
+          "checksum": 3000,
+          "elapsed_ns": 3298686,
+          "peak_rss_kib": 2468,
+          "peak_states": 0,
+          "repetitions": 1000,
+          "variant": "application:rdag:rust:21:3",
+          "work": 4000
+        },
+        {
+          "checksum": 3000,
+          "elapsed_ns": 2963060,
+          "peak_rss_kib": 2516,
+          "peak_states": 0,
+          "repetitions": 1000,
+          "variant": "application:rdag:rust:21:3",
+          "work": 4000
+        },
+        {
+          "checksum": 3000,
+          "elapsed_ns": 2680365,
+          "peak_rss_kib": 2316,
+          "peak_states": 0,
+          "repetitions": 1000,
+          "variant": "application:rdag:rust:21:3",
+          "work": 4000
+        },
+        {
+          "checksum": 3000,
+          "elapsed_ns": 2133996,
+          "peak_rss_kib": 2492,
+          "peak_states": 0,
+          "repetitions": 1000,
+          "variant": "application:rdag:rust:21:3",
+          "work": 4000
+        },
+        {
+          "checksum": 3000,
+          "elapsed_ns": 2795088,
+          "peak_rss_kib": 2516,
+          "peak_states": 0,
+          "repetitions": 1000,
+          "variant": "application:rdag:rust:21:3",
+          "work": 4000
+        }
+      ],
+      "speedup": 0.8229971718426222,
+      "time_delta_percent": 21.507100414583835,
+      "variant": "application:rdag:rust:21:3",
+      "work_per_solve": 4
+    },
+    "vector_node_span": {
+      "checksum_per_solve": 4,
+      "current_median_ns_per_solve": 10518.018,
+      "current_median_peak_rss_kib": 2452,
+      "recorded_median_ns_per_solve": 10322.286,
+      "recorded_median_peak_rss_kib": 2292,
+      "repetitions": 1000,
+      "rss_delta_kib": 160,
+      "rss_delta_percent": 6.980802792321117,
+      "samples": [
+        {
+          "checksum": 4000,
+          "elapsed_ns": 16793620,
+          "peak_rss_kib": 2520,
+          "peak_states": 16,
+          "repetitions": 1000,
+          "variant": "application:vector:rust:64:2",
+          "work": 15000
+        },
+        {
+          "checksum": 4000,
+          "elapsed_ns": 16986780,
+          "peak_rss_kib": 2492,
+          "peak_states": 16,
+          "repetitions": 1000,
+          "variant": "application:vector:rust:64:2",
+          "work": 15000
+        },
+        {
+          "checksum": 4000,
+          "elapsed_ns": 16993633,
+          "peak_rss_kib": 2396,
+          "peak_states": 16,
+          "repetitions": 1000,
+          "variant": "application:vector:rust:64:2",
+          "work": 15000
+        },
+        {
+          "checksum": 4000,
+          "elapsed_ns": 10117271,
+          "peak_rss_kib": 2312,
+          "peak_states": 16,
+          "repetitions": 1000,
+          "variant": "application:vector:rust:64:2",
+          "work": 15000
+        },
+        {
+          "checksum": 4000,
+          "elapsed_ns": 10900249,
+          "peak_rss_kib": 2516,
+          "peak_states": 16,
+          "repetitions": 1000,
+          "variant": "application:vector:rust:64:2",
+          "work": 15000
+        },
+        {
+          "checksum": 4000,
+          "elapsed_ns": 15290680,
+          "peak_rss_kib": 2460,
+          "peak_states": 16,
+          "repetitions": 1000,
+          "variant": "application:vector:rust:64:2",
+          "work": 15000
+        },
+        {
+          "checksum": 4000,
+          "elapsed_ns": 10273542,
+          "peak_rss_kib": 2492,
+          "peak_states": 16,
+          "repetitions": 1000,
+          "variant": "application:vector:rust:64:2",
+          "work": 15000
+        },
+        {
+          "checksum": 4000,
+          "elapsed_ns": 10355034,
+          "peak_rss_kib": 2428,
+          "peak_states": 16,
+          "repetitions": 1000,
+          "variant": "application:vector:rust:64:2",
+          "work": 15000
+        },
+        {
+          "checksum": 4000,
+          "elapsed_ns": 10350355,
+          "peak_rss_kib": 2272,
+          "peak_states": 16,
+          "repetitions": 1000,
+          "variant": "application:vector:rust:64:2",
+          "work": 15000
+        },
+        {
+          "checksum": 4000,
+          "elapsed_ns": 10257523,
+          "peak_rss_kib": 2376,
+          "peak_states": 16,
+          "repetitions": 1000,
+          "variant": "application:vector:rust:64:2",
+          "work": 15000
+        },
+        {
+          "checksum": 4000,
+          "elapsed_ns": 10518018,
+          "peak_rss_kib": 2452,
+          "peak_states": 16,
+          "repetitions": 1000,
+          "variant": "application:vector:rust:64:2",
+          "work": 15000
+        }
+      ],
+      "speedup": 0.9813907905462798,
+      "time_delta_percent": 1.8962078748835376,
+      "variant": "application:vector:rust:64:2",
+      "work_per_solve": 15
+    }
+  },
+  "schema": "ergodis-original-rust-rerun-v1",
+  "scope": "six original headline application benchmarks; Ergodis side only"
+}

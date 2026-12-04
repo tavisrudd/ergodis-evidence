@@ -1,0 +1,261 @@
+{
+  "source_revision": "8c962d7",
+  "source_dirty": false,
+  "ergodis_build": {
+    "source_revision": "8c962d7",
+    "source_dirty": false,
+    "sha256": "67e2c96302f19aa9d3684c37c0481255184ea5439ede90ecaf48a884d2573ac0",
+    "compiler": "rustc 1.95.0 (59807616e 2026-04-14) (built from a source tarball)",
+    "profile": "release",
+    "features": "-",
+    "recipe": "nix develop path:./nix -c cargo build --release --example negative_control_tier"
+  },
+  "runner_sha256": "d613c3c05aa79f76040fbb6d0b23db5fc65c6040fa277427e097d0bbeb383d62",
+  "control_sha256": "b860988e184aa73bfba81ec3aba340608697fb3bae5ece8843362e9d96d7b090",
+  "host": {
+    "host_id": "f461a508-9aa5-42b4-b445-770aa2f14576",
+    "system": "Linux",
+    "release": "7.2.4",
+    "version": "#1-NixOS SMP PREEMPT_DYNAMIC Mon Sep  7 15:37:28 UTC 2026",
+    "machine": "x86_64",
+    "processor": "",
+    "cpu_model": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+    "logical_cpus": 24,
+    "physical_cores": 12,
+    "total_memory_bytes": 28871450624
+  },
+  "cpu_controls_before": {
+    "cpu": 3,
+    "governor": "powersave",
+    "boost": "1",
+    "no_turbo": null
+  },
+  "cpu_controls_after": {
+    "cpu": 3,
+    "governor": "powersave",
+    "boost": "1",
+    "no_turbo": null
+  },
+  "binary_sha256": "67e2c96302f19aa9d3684c37c0481255184ea5439ede90ecaf48a884d2573ac0",
+  "instances_sha256": "2d44f374ea9373fbf3e5677135c70ca706b66d36a8ad5322185d15fd667fad10",
+  "raw_sha256": "4f5df6094f7aba2a6b4264467f1bfa01a32d08ae6360b61041ba2b1da7368335",
+  "rounds": 7,
+  "solver_limit_seconds": 5.0,
+  "single_worker_cpu": 3,
+  "parallel_cpus": "0-7",
+  "timing": "operation clock after imports and input loading: construction, solving, witness extraction and native certificate replay; JSON output excluded. external_ns is diagnostic only and must not support solver rankings",
+  "threads": "Configured worker budgets. Z3 Optimize may not use all requested workers.",
+  "z3_subset_encodings": [
+    "pb"
+  ],
+  "solvers": [
+    "z3"
+  ],
+  "worker_budgets": [
+    1
+  ],
+  "process_limit_seconds": 15.0,
+  "rows": {
+    "W1": {
+      "kind": "subset_sum",
+      "input_sha256": "6d77bc73a07f06d4c5ae8a50d48b2ff153de774f3deead9db9607d2e68a04c9c",
+      "arms": {
+        "ergodis": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 2638183,
+            "minimum": 2110070,
+            "maximum": 3109260
+          },
+          "elapsed_ns": {
+            "median": 34073,
+            "minimum": 33142,
+            "maximum": 84097
+          },
+          "peak_rss_kib": {
+            "median": 2316,
+            "minimum": 2244,
+            "maximum": 2392
+          },
+          "work": {
+            "median": 1,
+            "minimum": 1,
+            "maximum": 1
+          },
+          "answer": 1
+        },
+        "z3-pb-1": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 64983277,
+            "minimum": 63491319,
+            "maximum": 239672989
+          },
+          "elapsed_ns": {
+            "median": 7285247,
+            "minimum": 7175093,
+            "maximum": 58477962
+          },
+          "peak_rss_kib": {
+            "median": 42104,
+            "minimum": 41916,
+            "maximum": 42212
+          },
+          "answer": 1
+        }
+      }
+    },
+    "W2": {
+      "kind": "scheduler",
+      "input_sha256": "44ac0f3358476f77ae8b51f60c7f3537eb07791411fc702be7ae3ee79e9b9158",
+      "arms": {
+        "ergodis": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 2582309,
+            "minimum": 2279916,
+            "maximum": 3452109
+          },
+          "elapsed_ns": {
+            "median": 504429,
+            "minimum": 494191,
+            "maximum": 903092
+          },
+          "peak_rss_kib": {
+            "median": 2788,
+            "minimum": 2728,
+            "maximum": 2864
+          },
+          "work": {
+            "median": 75840,
+            "minimum": 75840,
+            "maximum": 75840
+          },
+          "answer": 60
+        },
+        "z3-pb-1": {
+          "samples": 3,
+          "completed": 0,
+          "status": "bounded",
+          "external_ns": {
+            "median": 5134260559,
+            "minimum": 5131960455,
+            "maximum": 5158085151
+          },
+          "elapsed_ns": {
+            "median": 5085093846,
+            "minimum": 5083573746,
+            "maximum": 5097954751
+          },
+          "peak_rss_kib": {
+            "median": 71760,
+            "minimum": 71660,
+            "maximum": 71848
+          },
+          "answer": null
+        },
+        "z3-int-1": {
+          "samples": 3,
+          "completed": 0,
+          "status": "bounded",
+          "external_ns": {
+            "median": 5187003405,
+            "minimum": 5186288949,
+            "maximum": 5189215765
+          },
+          "elapsed_ns": {
+            "median": 5139423507,
+            "minimum": 5138603636,
+            "maximum": 5140233797
+          },
+          "peak_rss_kib": {
+            "median": 72412,
+            "minimum": 72412,
+            "maximum": 72604
+          },
+          "answer": null
+        }
+      }
+    },
+    "W3": {
+      "kind": "scheduler",
+      "input_sha256": "4f7c09d429cdfec533c5b5a15da479887c0649203a627e13043c32215b7018ab",
+      "arms": {
+        "ergodis": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 6476070,
+            "minimum": 5013115,
+            "maximum": 6855207
+          },
+          "elapsed_ns": {
+            "median": 1602995,
+            "minimum": 1594379,
+            "maximum": 1683355
+          },
+          "peak_rss_kib": {
+            "median": 4828,
+            "minimum": 4744,
+            "maximum": 4896
+          },
+          "work": {
+            "median": 224842,
+            "minimum": 224842,
+            "maximum": 224842
+          },
+          "answer": 300
+        },
+        "z3-pb-1": {
+          "samples": 3,
+          "completed": 0,
+          "status": "bounded",
+          "external_ns": {
+            "median": 5690361250,
+            "minimum": 5685847763,
+            "maximum": 5699631891
+          },
+          "elapsed_ns": {
+            "median": 5624590176,
+            "minimum": 5622157816,
+            "maximum": 5637298569
+          },
+          "peak_rss_kib": {
+            "median": 141708,
+            "minimum": 141600,
+            "maximum": 141716
+          },
+          "answer": null
+        },
+        "z3-int-1": {
+          "samples": 3,
+          "completed": 0,
+          "status": "bounded",
+          "external_ns": {
+            "median": 6108450551,
+            "minimum": 6101547091,
+            "maximum": 6115501638
+          },
+          "elapsed_ns": {
+            "median": 6040988718,
+            "minimum": 6037527800,
+            "maximum": 6050829732
+          },
+          "peak_rss_kib": {
+            "median": 145532,
+            "minimum": 145476,
+            "maximum": 145540
+          },
+          "answer": null
+        }
+      }
+    }
+  }
+}

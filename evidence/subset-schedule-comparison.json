@@ -1,0 +1,3926 @@
+{
+  "source_revision": "498ed69e",
+  "source_dirty": false,
+  "binary_sha256": "a144fdc64a4cfe70d3ffd9201225741ca9b93b6bdd401b741019b6ddea8af7af",
+  "instances_sha256": "469dfe4565098c474adabfe9f12c0f62ce73d02044f7fb5ea6dcd9a5f349324c",
+  "raw_sha256": "f75fd002885cafa6e19ae18fa9573ec0a6c5d6b2a259260962efa57e9658511f",
+  "rounds": 7,
+  "solver_limit_seconds": 5,
+  "single_worker_cpu": 3,
+  "parallel_cpus": "0-7",
+  "timing": "parent process start to solver exit, including all imports, input loading, construction, solving, certificate replay and output",
+  "threads": "Configured worker budgets. Z3 Optimize may not use all requested workers.",
+  "z3_subset_encoding": "pseudo-Boolean equality; bit-vector encoding was slower on the primary fixture",
+  "rows": {
+    "L2": {
+      "kind": "scheduler",
+      "input_sha256": "baf864dd6c908c4f14bf1a23c212b5b5f0fe11b0c05fc16d5f8a854f3fd619e9",
+      "arms": {
+        "ergodis": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 2744821,
+            "minimum": 1905629,
+            "maximum": 4532922
+          },
+          "elapsed_ns": {
+            "median": 380930,
+            "minimum": 354059,
+            "maximum": 707457
+          },
+          "peak_rss_kib": {
+            "median": 2352,
+            "minimum": 2288,
+            "maximum": 2432
+          },
+          "work": {
+            "median": 4825,
+            "minimum": 4825,
+            "maximum": 4825
+          },
+          "answer": 10
+        },
+        "cp-sat-1": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 228220086,
+            "minimum": 212307884,
+            "maximum": 834795637
+          },
+          "elapsed_ns": {
+            "median": 9750697,
+            "minimum": 9490163,
+            "maximum": 45784392
+          },
+          "peak_rss_kib": {
+            "median": 75300,
+            "minimum": 74336,
+            "maximum": 75428
+          },
+          "answer": 10
+        },
+        "z3-pb-1": {
+          "samples": 3,
+          "completed": 0,
+          "status": "bounded",
+          "external_ns": {
+            "median": 5060100219,
+            "minimum": 5056136406,
+            "maximum": 5112804650
+          },
+          "elapsed_ns": {
+            "median": 5010240599,
+            "minimum": 5009374234,
+            "maximum": 5029898028
+          },
+          "peak_rss_kib": {
+            "median": 58480,
+            "minimum": 58280,
+            "maximum": 58536
+          },
+          "answer": null
+        },
+        "z3-int-1": {
+          "samples": 3,
+          "completed": 0,
+          "status": "bounded",
+          "external_ns": {
+            "median": 5067111463,
+            "minimum": 5065754299,
+            "maximum": 5093906146
+          },
+          "elapsed_ns": {
+            "median": 5018043450,
+            "minimum": 5017883971,
+            "maximum": 5028702411
+          },
+          "peak_rss_kib": {
+            "median": 58468,
+            "minimum": 58464,
+            "maximum": 58524
+          },
+          "answer": null
+        },
+        "cp-sat-8": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 240271154,
+            "minimum": 213723841,
+            "maximum": 317511887
+          },
+          "elapsed_ns": {
+            "median": 12707114,
+            "minimum": 11883771,
+            "maximum": 16221398
+          },
+          "peak_rss_kib": {
+            "median": 78068,
+            "minimum": 77596,
+            "maximum": 78452
+          },
+          "answer": 10
+        },
+        "z3-pb-8": {
+          "samples": 3,
+          "completed": 0,
+          "status": "bounded",
+          "external_ns": {
+            "median": 5059874525,
+            "minimum": 5057553896,
+            "maximum": 5075218877
+          },
+          "elapsed_ns": {
+            "median": 5010415528,
+            "minimum": 5010259060,
+            "maximum": 5010591489
+          },
+          "peak_rss_kib": {
+            "median": 58156,
+            "minimum": 57916,
+            "maximum": 58268
+          },
+          "answer": null
+        },
+        "z3-int-8": {
+          "samples": 3,
+          "completed": 0,
+          "status": "bounded",
+          "external_ns": {
+            "median": 5079731245,
+            "minimum": 5074791132,
+            "maximum": 5085970581
+          },
+          "elapsed_ns": {
+            "median": 5016627517,
+            "minimum": 5016497406,
+            "maximum": 5022268777
+          },
+          "peak_rss_kib": {
+            "median": 57904,
+            "minimum": 57804,
+            "maximum": 57964
+          },
+          "answer": null
+        }
+      }
+    },
+    "L3": {
+      "kind": "subset_sum",
+      "input_sha256": "314c2b300412a4a36014de5726804b7413967de72e8fe1592a60f805709ce985",
+      "arms": {
+        "ergodis": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 8434968,
+            "minimum": 7607737,
+            "maximum": 12413867
+          },
+          "elapsed_ns": {
+            "median": 5204562,
+            "minimum": 4955989,
+            "maximum": 7041983
+          },
+          "peak_rss_kib": {
+            "median": 22172,
+            "minimum": 22160,
+            "maximum": 22256
+          },
+          "work": {
+            "median": 2475360,
+            "minimum": 2475360,
+            "maximum": 2475360
+          },
+          "answer": 1
+        },
+        "cp-sat-1": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 277559697,
+            "minimum": 266622359,
+            "maximum": 313552524
+          },
+          "elapsed_ns": {
+            "median": 59187630,
+            "minimum": 55294301,
+            "maximum": 65773004
+          },
+          "peak_rss_kib": {
+            "median": 75732,
+            "minimum": 75680,
+            "maximum": 75848
+          },
+          "answer": 1
+        },
+        "z3-pb-1": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 80711122,
+            "minimum": 73246000,
+            "maximum": 91520421
+          },
+          "elapsed_ns": {
+            "median": 30314522,
+            "minimum": 28467343,
+            "maximum": 44696415
+          },
+          "peak_rss_kib": {
+            "median": 45076,
+            "minimum": 45060,
+            "maximum": 45124
+          },
+          "answer": 1
+        },
+        "cp-sat-8": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 228959914,
+            "minimum": 225938367,
+            "maximum": 285061657
+          },
+          "elapsed_ns": {
+            "median": 12500549,
+            "minimum": 9617640,
+            "maximum": 16223512
+          },
+          "peak_rss_kib": {
+            "median": 77048,
+            "minimum": 76724,
+            "maximum": 77260
+          },
+          "answer": 1
+        },
+        "z3-pb-8": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 126967271,
+            "minimum": 114622101,
+            "maximum": 148743563
+          },
+          "elapsed_ns": {
+            "median": 74993214,
+            "minimum": 61957198,
+            "maximum": 81389565
+          },
+          "peak_rss_kib": {
+            "median": 186884,
+            "minimum": 185564,
+            "maximum": 187096
+          },
+          "answer": 1
+        }
+      }
+    },
+    "sum-24-200000-41": {
+      "kind": "subset_sum",
+      "input_sha256": "58ef037839c267befd958ef20cdc72681ef34225332007b3cffff7dddc85fc77",
+      "arms": {
+        "ergodis": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 2420237,
+            "minimum": 2192763,
+            "maximum": 3375817
+          },
+          "elapsed_ns": {
+            "median": 124592,
+            "minimum": 110496,
+            "maximum": 289218
+          },
+          "peak_rss_kib": {
+            "median": 2496,
+            "minimum": 2468,
+            "maximum": 2616
+          },
+          "work": {
+            "median": 19533,
+            "minimum": 19533,
+            "maximum": 19533
+          },
+          "answer": 1
+        },
+        "cp-sat-1": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 324756407,
+            "minimum": 323060820,
+            "maximum": 354921301
+          },
+          "elapsed_ns": {
+            "median": 116426792,
+            "minimum": 114123853,
+            "maximum": 127347118
+          },
+          "peak_rss_kib": {
+            "median": 410840,
+            "minimum": 410792,
+            "maximum": 410964
+          },
+          "answer": 1
+        },
+        "z3-pb-1": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 122279431,
+            "minimum": 121092230,
+            "maximum": 123588288
+          },
+          "elapsed_ns": {
+            "median": 74925698,
+            "minimum": 72072524,
+            "maximum": 76610535
+          },
+          "peak_rss_kib": {
+            "median": 46704,
+            "minimum": 46628,
+            "maximum": 46708
+          },
+          "answer": 1
+        },
+        "cp-sat-8": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 342322749,
+            "minimum": 329737372,
+            "maximum": 421521746
+          },
+          "elapsed_ns": {
+            "median": 123550709,
+            "minimum": 117096859,
+            "maximum": 151874283
+          },
+          "peak_rss_kib": {
+            "median": 410236,
+            "minimum": 409888,
+            "maximum": 410704
+          },
+          "answer": 1
+        },
+        "z3-pb-8": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 132557861,
+            "minimum": 107487394,
+            "maximum": 145773452
+          },
+          "elapsed_ns": {
+            "median": 83183456,
+            "minimum": 59854101,
+            "maximum": 91217847
+          },
+          "peak_rss_kib": {
+            "median": 185784,
+            "minimum": 184120,
+            "maximum": 187072
+          },
+          "answer": 1
+        }
+      }
+    },
+    "sum-40-200000-41": {
+      "kind": "subset_sum",
+      "input_sha256": "02e0860cdd82e187fcc521e4a6343c810b82050bb0eb8128518f02b447567dc2",
+      "arms": {
+        "ergodis": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 8591279,
+            "minimum": 7315423,
+            "maximum": 10384969
+          },
+          "elapsed_ns": {
+            "median": 5326680,
+            "minimum": 5129843,
+            "maximum": 6855376
+          },
+          "peak_rss_kib": {
+            "median": 23772,
+            "minimum": 23700,
+            "maximum": 23796
+          },
+          "work": {
+            "median": 2667000,
+            "minimum": 2667000,
+            "maximum": 2667000
+          },
+          "answer": 1
+        },
+        "cp-sat-1": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 263612062,
+            "minimum": 236519971,
+            "maximum": 284863407
+          },
+          "elapsed_ns": {
+            "median": 40719649,
+            "minimum": 38058773,
+            "maximum": 41181309
+          },
+          "peak_rss_kib": {
+            "median": 75584,
+            "minimum": 75484,
+            "maximum": 75708
+          },
+          "answer": 1
+        },
+        "z3-pb-1": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 58613170,
+            "minimum": 57648894,
+            "maximum": 72512344
+          },
+          "elapsed_ns": {
+            "median": 14002856,
+            "minimum": 13432734,
+            "maximum": 14582946
+          },
+          "peak_rss_kib": {
+            "median": 44288,
+            "minimum": 44200,
+            "maximum": 44408
+          },
+          "answer": 1
+        },
+        "cp-sat-8": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 308810261,
+            "minimum": 250018619,
+            "maximum": 339421265
+          },
+          "elapsed_ns": {
+            "median": 53700071,
+            "minimum": 48471915,
+            "maximum": 66285378
+          },
+          "peak_rss_kib": {
+            "median": 82436,
+            "minimum": 81900,
+            "maximum": 83092
+          },
+          "answer": 1
+        },
+        "z3-pb-8": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 103728164,
+            "minimum": 90213737,
+            "maximum": 155895351
+          },
+          "elapsed_ns": {
+            "median": 50637738,
+            "minimum": 41400116,
+            "maximum": 82605259
+          },
+          "peak_rss_kib": {
+            "median": 181808,
+            "minimum": 181488,
+            "maximum": 182080
+          },
+          "answer": 1
+        }
+      }
+    },
+    "sum-48-200000-41": {
+      "kind": "subset_sum",
+      "input_sha256": "967f91e20ee58ecf08bf61462a482b96a515666fb67f3bcc6f50de5bdd5466a1",
+      "arms": {
+        "ergodis": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 11445464,
+            "minimum": 10142658,
+            "maximum": 15509131
+          },
+          "elapsed_ns": {
+            "median": 7826194,
+            "minimum": 7252866,
+            "maximum": 11131229
+          },
+          "peak_rss_kib": {
+            "median": 32084,
+            "minimum": 32040,
+            "maximum": 32168
+          },
+          "work": {
+            "median": 3730704,
+            "minimum": 3730704,
+            "maximum": 3730704
+          },
+          "answer": 1
+        },
+        "cp-sat-1": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 244522643,
+            "minimum": 225692398,
+            "maximum": 249722577
+          },
+          "elapsed_ns": {
+            "median": 23924733,
+            "minimum": 22713548,
+            "maximum": 25740395
+          },
+          "peak_rss_kib": {
+            "median": 75344,
+            "minimum": 75240,
+            "maximum": 75488
+          },
+          "answer": 1
+        },
+        "z3-pb-1": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 99443465,
+            "minimum": 95675348,
+            "maximum": 120422402
+          },
+          "elapsed_ns": {
+            "median": 49233934,
+            "minimum": 46377915,
+            "maximum": 62127114
+          },
+          "peak_rss_kib": {
+            "median": 46328,
+            "minimum": 46144,
+            "maximum": 46328
+          },
+          "answer": 1
+        },
+        "cp-sat-8": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 253671400,
+            "minimum": 222973003,
+            "maximum": 274526597
+          },
+          "elapsed_ns": {
+            "median": 15569133,
+            "minimum": 12217381,
+            "maximum": 18443797
+          },
+          "peak_rss_kib": {
+            "median": 77612,
+            "minimum": 77032,
+            "maximum": 78100
+          },
+          "answer": 1
+        },
+        "z3-pb-8": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 103081910,
+            "minimum": 87650925,
+            "maximum": 110429834
+          },
+          "elapsed_ns": {
+            "median": 48771634,
+            "minimum": 42484495,
+            "maximum": 55849204
+          },
+          "peak_rss_kib": {
+            "median": 182408,
+            "minimum": 181776,
+            "maximum": 183728
+          },
+          "answer": 1
+        }
+      }
+    },
+    "sum-32-2000000-41": {
+      "kind": "subset_sum",
+      "input_sha256": "111b926ffe08adfa9478a830d259d5e53c9390dd3070387bdb0164d20a10ef82",
+      "arms": {
+        "ergodis": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 3920250,
+            "minimum": 3487094,
+            "maximum": 5760417
+          },
+          "elapsed_ns": {
+            "median": 1429111,
+            "minimum": 1371243,
+            "maximum": 1869381
+          },
+          "peak_rss_kib": {
+            "median": 5452,
+            "minimum": 5416,
+            "maximum": 5500
+          },
+          "work": {
+            "median": 303623,
+            "minimum": 303623,
+            "maximum": 303623
+          },
+          "answer": 1
+        },
+        "cp-sat-1": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 260170612,
+            "minimum": 245691479,
+            "maximum": 353736232
+          },
+          "elapsed_ns": {
+            "median": 57623998,
+            "minimum": 54348528,
+            "maximum": 80727662
+          },
+          "peak_rss_kib": {
+            "median": 75796,
+            "minimum": 75736,
+            "maximum": 75908
+          },
+          "answer": 1
+        },
+        "z3-pb-1": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 62214908,
+            "minimum": 60673487,
+            "maximum": 86753393
+          },
+          "elapsed_ns": {
+            "median": 16570848,
+            "minimum": 16090514,
+            "maximum": 25017658
+          },
+          "peak_rss_kib": {
+            "median": 44316,
+            "minimum": 44196,
+            "maximum": 44388
+          },
+          "answer": 1
+        },
+        "cp-sat-8": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 259271809,
+            "minimum": 222244545,
+            "maximum": 324050130
+          },
+          "elapsed_ns": {
+            "median": 25845580,
+            "minimum": 20139203,
+            "maximum": 34624097
+          },
+          "peak_rss_kib": {
+            "median": 78520,
+            "minimum": 78140,
+            "maximum": 79192
+          },
+          "answer": 1
+        },
+        "z3-pb-8": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 181481737,
+            "minimum": 119844627,
+            "maximum": 206266141
+          },
+          "elapsed_ns": {
+            "median": 127591943,
+            "minimum": 74420187,
+            "maximum": 160091734
+          },
+          "peak_rss_kib": {
+            "median": 193344,
+            "minimum": 185960,
+            "maximum": 194708
+          },
+          "answer": 1
+        }
+      }
+    },
+    "sum-24-200000-41-signed": {
+      "kind": "subset_sum",
+      "input_sha256": "cd416dd8e5e23e8127b38bf29f51f2f086158ff9be369d6138d668de194cbd74",
+      "arms": {
+        "ergodis": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 2199736,
+            "minimum": 2070435,
+            "maximum": 4410102
+          },
+          "elapsed_ns": {
+            "median": 121285,
+            "minimum": 108232,
+            "maximum": 127638
+          },
+          "peak_rss_kib": {
+            "median": 2600,
+            "minimum": 2468,
+            "maximum": 2624
+          },
+          "work": {
+            "median": 18281,
+            "minimum": 18281,
+            "maximum": 18281
+          },
+          "answer": 1
+        },
+        "cp-sat-1": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 244664407,
+            "minimum": 220680383,
+            "maximum": 261171877
+          },
+          "elapsed_ns": {
+            "median": 23024276,
+            "minimum": 21348245,
+            "maximum": 27947754
+          },
+          "peak_rss_kib": {
+            "median": 75208,
+            "minimum": 75084,
+            "maximum": 75312
+          },
+          "answer": 1
+        },
+        "z3-pb-1": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 51675050,
+            "minimum": 50698632,
+            "maximum": 70395531
+          },
+          "elapsed_ns": {
+            "median": 7079123,
+            "minimum": 6786759,
+            "maximum": 9481467
+          },
+          "peak_rss_kib": {
+            "median": 43756,
+            "minimum": 43512,
+            "maximum": 43912
+          },
+          "answer": 1
+        },
+        "cp-sat-8": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 236656373,
+            "minimum": 208832670,
+            "maximum": 295708361
+          },
+          "elapsed_ns": {
+            "median": 12331965,
+            "minimum": 11778504,
+            "maximum": 18921396
+          },
+          "peak_rss_kib": {
+            "median": 76496,
+            "minimum": 75964,
+            "maximum": 77224
+          },
+          "answer": 1
+        },
+        "z3-pb-8": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 109259244,
+            "minimum": 94716572,
+            "maximum": 137862148
+          },
+          "elapsed_ns": {
+            "median": 50301552,
+            "minimum": 45702748,
+            "maximum": 75284014
+          },
+          "peak_rss_kib": {
+            "median": 181816,
+            "minimum": 181648,
+            "maximum": 182168
+          },
+          "answer": 1
+        }
+      }
+    },
+    "schedule-12-9-41": {
+      "kind": "scheduler",
+      "input_sha256": "ae847f2027a55a17e5dec168f6be0dff728e26307c5023bdb63ce691866b2ace",
+      "arms": {
+        "ergodis": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 2337843,
+            "minimum": 1955401,
+            "maximum": 2942109
+          },
+          "elapsed_ns": {
+            "median": 197148,
+            "minimum": 168153,
+            "maximum": 208268
+          },
+          "peak_rss_kib": {
+            "median": 2344,
+            "minimum": 2288,
+            "maximum": 2384
+          },
+          "work": {
+            "median": 92,
+            "minimum": 92,
+            "maximum": 92
+          },
+          "answer": 7
+        },
+        "cp-sat-1": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 214541099,
+            "minimum": 199650601,
+            "maximum": 235740306
+          },
+          "elapsed_ns": {
+            "median": 6782260,
+            "minimum": 6198293,
+            "maximum": 6875814
+          },
+          "peak_rss_kib": {
+            "median": 75264,
+            "minimum": 75256,
+            "maximum": 75384
+          },
+          "answer": 7
+        },
+        "z3-pb-1": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 1056123165,
+            "minimum": 1011348698,
+            "maximum": 1082091980
+          },
+          "elapsed_ns": {
+            "median": 1008293307,
+            "minimum": 966003325,
+            "maximum": 1032967990
+          },
+          "peak_rss_kib": {
+            "median": 50592,
+            "minimum": 50412,
+            "maximum": 50688
+          },
+          "answer": 7
+        },
+        "z3-int-1": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 1056815032,
+            "minimum": 1034229727,
+            "maximum": 1074123519
+          },
+          "elapsed_ns": {
+            "median": 1006047252,
+            "minimum": 988201132,
+            "maximum": 1020677603
+          },
+          "peak_rss_kib": {
+            "median": 50652,
+            "minimum": 50588,
+            "maximum": 50688
+          },
+          "answer": 7
+        },
+        "cp-sat-8": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 240855271,
+            "minimum": 214700225,
+            "maximum": 297240780
+          },
+          "elapsed_ns": {
+            "median": 10346628,
+            "minimum": 8444977,
+            "maximum": 12490830
+          },
+          "peak_rss_kib": {
+            "median": 77048,
+            "minimum": 75976,
+            "maximum": 77764
+          },
+          "answer": 7
+        },
+        "z3-pb-8": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 1066438333,
+            "minimum": 1044048885,
+            "maximum": 1118270729
+          },
+          "elapsed_ns": {
+            "median": 1016279322,
+            "minimum": 997408120,
+            "maximum": 1064500329
+          },
+          "peak_rss_kib": {
+            "median": 50232,
+            "minimum": 49804,
+            "maximum": 50672
+          },
+          "answer": 7
+        },
+        "z3-int-8": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 1060383905,
+            "minimum": 1046880037,
+            "maximum": 1078366752
+          },
+          "elapsed_ns": {
+            "median": 1011722387,
+            "minimum": 999487102,
+            "maximum": 1023821317
+          },
+          "peak_rss_kib": {
+            "median": 50328,
+            "minimum": 49984,
+            "maximum": 50596
+          },
+          "answer": 7
+        }
+      }
+    },
+    "schedule-18-9-41": {
+      "kind": "scheduler",
+      "input_sha256": "6b5f15b304cb3cce9499ac184c50381831f143542c9b40c2aaebe01f0e094151",
+      "arms": {
+        "ergodis": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 3055570,
+            "minimum": 2515785,
+            "maximum": 4049361
+          },
+          "elapsed_ns": {
+            "median": 391769,
+            "minimum": 265634,
+            "maximum": 790772
+          },
+          "peak_rss_kib": {
+            "median": 2312,
+            "minimum": 2292,
+            "maximum": 2368
+          },
+          "work": {
+            "median": 724,
+            "minimum": 724,
+            "maximum": 724
+          },
+          "answer": 11
+        },
+        "cp-sat-1": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 269392296,
+            "minimum": 231373970,
+            "maximum": 380907534
+          },
+          "elapsed_ns": {
+            "median": 9199411,
+            "minimum": 8946731,
+            "maximum": 28733357
+          },
+          "peak_rss_kib": {
+            "median": 75024,
+            "minimum": 74320,
+            "maximum": 75160
+          },
+          "answer": 11
+        },
+        "z3-pb-1": {
+          "samples": 3,
+          "completed": 0,
+          "status": "bounded",
+          "external_ns": {
+            "median": 5063714667,
+            "minimum": 5059167030,
+            "maximum": 5087273743
+          },
+          "elapsed_ns": {
+            "median": 5011112974,
+            "minimum": 5010387323,
+            "maximum": 5017251429
+          },
+          "peak_rss_kib": {
+            "median": 56940,
+            "minimum": 55596,
+            "maximum": 57048
+          },
+          "answer": null
+        },
+        "z3-int-1": {
+          "samples": 3,
+          "completed": 0,
+          "status": "bounded",
+          "external_ns": {
+            "median": 5075072731,
+            "minimum": 5068906374,
+            "maximum": 5084249142
+          },
+          "elapsed_ns": {
+            "median": 5019041160,
+            "minimum": 5018448021,
+            "maximum": 5021393913
+          },
+          "peak_rss_kib": {
+            "median": 56992,
+            "minimum": 55564,
+            "maximum": 57152
+          },
+          "answer": null
+        },
+        "cp-sat-8": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 322094365,
+            "minimum": 257997716,
+            "maximum": 406358490
+          },
+          "elapsed_ns": {
+            "median": 13703649,
+            "minimum": 10347389,
+            "maximum": 23071824
+          },
+          "peak_rss_kib": {
+            "median": 77272,
+            "minimum": 76328,
+            "maximum": 77924
+          },
+          "answer": 11
+        },
+        "z3-pb-8": {
+          "samples": 3,
+          "completed": 0,
+          "status": "bounded",
+          "external_ns": {
+            "median": 5078681897,
+            "minimum": 5067664177,
+            "maximum": 5083172328
+          },
+          "elapsed_ns": {
+            "median": 5011183599,
+            "minimum": 5010787384,
+            "maximum": 5017706921
+          },
+          "peak_rss_kib": {
+            "median": 56520,
+            "minimum": 55036,
+            "maximum": 56836
+          },
+          "answer": null
+        },
+        "z3-int-8": {
+          "samples": 3,
+          "completed": 0,
+          "status": "bounded",
+          "external_ns": {
+            "median": 5121384095,
+            "minimum": 5098788159,
+            "maximum": 5184505416
+          },
+          "elapsed_ns": {
+            "median": 5039086892,
+            "minimum": 5023929848,
+            "maximum": 5053688011
+          },
+          "peak_rss_kib": {
+            "median": 56500,
+            "minimum": 55128,
+            "maximum": 56656
+          },
+          "answer": null
+        }
+      }
+    },
+    "schedule-24-9-41": {
+      "kind": "scheduler",
+      "input_sha256": "cfd467674c3a6d756e2843bd5725288c26509302857037bacf661bc48fd4d8e2",
+      "arms": {
+        "ergodis": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 5918160,
+            "minimum": 4978290,
+            "maximum": 7003983
+          },
+          "elapsed_ns": {
+            "median": 2816275,
+            "minimum": 2715467,
+            "maximum": 4524616
+          },
+          "peak_rss_kib": {
+            "median": 2316,
+            "minimum": 2240,
+            "maximum": 2380
+          },
+          "work": {
+            "median": 175241,
+            "minimum": 175241,
+            "maximum": 175241
+          },
+          "answer": 15
+        },
+        "cp-sat-1": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 245630322,
+            "minimum": 226144060,
+            "maximum": 275750242
+          },
+          "elapsed_ns": {
+            "median": 11061478,
+            "minimum": 10652767,
+            "maximum": 11986761
+          },
+          "peak_rss_kib": {
+            "median": 75316,
+            "minimum": 75124,
+            "maximum": 75412
+          },
+          "answer": 15
+        },
+        "z3-pb-1": {
+          "samples": 3,
+          "completed": 0,
+          "status": "bounded",
+          "external_ns": {
+            "median": 5068463426,
+            "minimum": 5062537358,
+            "maximum": 5069632605
+          },
+          "elapsed_ns": {
+            "median": 5012183340,
+            "minimum": 5012149861,
+            "maximum": 5013276131
+          },
+          "peak_rss_kib": {
+            "median": 62940,
+            "minimum": 62780,
+            "maximum": 63016
+          },
+          "answer": null
+        },
+        "z3-int-1": {
+          "samples": 3,
+          "completed": 0,
+          "status": "bounded",
+          "external_ns": {
+            "median": 5075673598,
+            "minimum": 5071301870,
+            "maximum": 5119094348
+          },
+          "elapsed_ns": {
+            "median": 5024037045,
+            "minimum": 5023038743,
+            "maximum": 5041348382
+          },
+          "peak_rss_kib": {
+            "median": 63212,
+            "minimum": 63160,
+            "maximum": 63332
+          },
+          "answer": null
+        },
+        "cp-sat-8": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 262963639,
+            "minimum": 241453116,
+            "maximum": 337540643
+          },
+          "elapsed_ns": {
+            "median": 15605019,
+            "minimum": 14231100,
+            "maximum": 19433298
+          },
+          "peak_rss_kib": {
+            "median": 79148,
+            "minimum": 78796,
+            "maximum": 79512
+          },
+          "answer": 15
+        },
+        "z3-pb-8": {
+          "samples": 3,
+          "completed": 0,
+          "status": "bounded",
+          "external_ns": {
+            "median": 5074667045,
+            "minimum": 5064629394,
+            "maximum": 5074755863
+          },
+          "elapsed_ns": {
+            "median": 5011899081,
+            "minimum": 5011889873,
+            "maximum": 5013035149
+          },
+          "peak_rss_kib": {
+            "median": 62840,
+            "minimum": 62732,
+            "maximum": 62904
+          },
+          "answer": null
+        },
+        "z3-int-8": {
+          "samples": 3,
+          "completed": 0,
+          "status": "bounded",
+          "external_ns": {
+            "median": 5087422453,
+            "minimum": 5081376085,
+            "maximum": 5109985005
+          },
+          "elapsed_ns": {
+            "median": 5025447956,
+            "minimum": 5024719922,
+            "maximum": 5033095405
+          },
+          "peak_rss_kib": {
+            "median": 62688,
+            "minimum": 58604,
+            "maximum": 62748
+          },
+          "answer": null
+        }
+      }
+    },
+    "schedule-18-27-41": {
+      "kind": "scheduler",
+      "input_sha256": "657c39695487e275e82a964cc50f773cc5e57476a0804f1ea9610efcaffda5af",
+      "arms": {
+        "ergodis": {
+          "samples": 3,
+          "completed": 0,
+          "status": "uncertified",
+          "external_ns": {
+            "median": 542681914,
+            "minimum": 491920271,
+            "maximum": 746541803
+          },
+          "elapsed_ns": {
+            "median": 539869807,
+            "minimum": 487867114,
+            "maximum": 743713677
+          },
+          "peak_rss_kib": {
+            "median": 2304,
+            "minimum": 2304,
+            "maximum": 2316
+          },
+          "work": {
+            "median": 31236963,
+            "minimum": 31236963,
+            "maximum": 31236963
+          },
+          "answer": null
+        },
+        "cp-sat-1": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 344146968,
+            "minimum": 244294083,
+            "maximum": 367924105
+          },
+          "elapsed_ns": {
+            "median": 17831625,
+            "minimum": 11949131,
+            "maximum": 18434999
+          },
+          "peak_rss_kib": {
+            "median": 75412,
+            "minimum": 75280,
+            "maximum": 75600
+          },
+          "answer": 12
+        },
+        "z3-pb-1": {
+          "samples": 3,
+          "completed": 0,
+          "status": "bounded",
+          "external_ns": {
+            "median": 5062588794,
+            "minimum": 5060606162,
+            "maximum": 5062731511
+          },
+          "elapsed_ns": {
+            "median": 5010571111,
+            "minimum": 5010257705,
+            "maximum": 5010680333
+          },
+          "peak_rss_kib": {
+            "median": 57232,
+            "minimum": 57232,
+            "maximum": 57472
+          },
+          "answer": null
+        },
+        "z3-int-1": {
+          "samples": 3,
+          "completed": 0,
+          "status": "bounded",
+          "external_ns": {
+            "median": 5075890360,
+            "minimum": 5074171655,
+            "maximum": 5076674429
+          },
+          "elapsed_ns": {
+            "median": 5019305907,
+            "minimum": 5018640122,
+            "maximum": 5021935187
+          },
+          "peak_rss_kib": {
+            "median": 57556,
+            "minimum": 57424,
+            "maximum": 57600
+          },
+          "answer": null
+        },
+        "cp-sat-8": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 313642760,
+            "minimum": 254045016,
+            "maximum": 403360544
+          },
+          "elapsed_ns": {
+            "median": 17614190,
+            "minimum": 13693018,
+            "maximum": 21906433
+          },
+          "peak_rss_kib": {
+            "median": 78412,
+            "minimum": 78004,
+            "maximum": 78984
+          },
+          "answer": 12
+        },
+        "z3-pb-8": {
+          "samples": 3,
+          "completed": 0,
+          "status": "bounded",
+          "external_ns": {
+            "median": 5078431785,
+            "minimum": 5066064419,
+            "maximum": 5079923138
+          },
+          "elapsed_ns": {
+            "median": 5010631345,
+            "minimum": 5010507400,
+            "maximum": 5014085028
+          },
+          "peak_rss_kib": {
+            "median": 56920,
+            "minimum": 56844,
+            "maximum": 56924
+          },
+          "answer": null
+        },
+        "z3-int-8": {
+          "samples": 3,
+          "completed": 0,
+          "status": "bounded",
+          "external_ns": {
+            "median": 5072870428,
+            "minimum": 5068481750,
+            "maximum": 5073692862
+          },
+          "elapsed_ns": {
+            "median": 5018720803,
+            "minimum": 5018039209,
+            "maximum": 5018938601
+          },
+          "peak_rss_kib": {
+            "median": 57212,
+            "minimum": 57064,
+            "maximum": 57364
+          },
+          "answer": null
+        }
+      }
+    },
+    "sum-24-200000-73": {
+      "kind": "subset_sum",
+      "input_sha256": "583c1294423fd8c1f44ff06a660175307932e3929c6bf3cce4326bfac7ad0224",
+      "arms": {
+        "ergodis": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 2599431,
+            "minimum": 2458949,
+            "maximum": 3221719
+          },
+          "elapsed_ns": {
+            "median": 164466,
+            "minimum": 124021,
+            "maximum": 704913
+          },
+          "peak_rss_kib": {
+            "median": 2552,
+            "minimum": 2480,
+            "maximum": 2568
+          },
+          "work": {
+            "median": 20005,
+            "minimum": 20005,
+            "maximum": 20005
+          },
+          "answer": 1
+        },
+        "cp-sat-1": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 443316595,
+            "minimum": 308638947,
+            "maximum": 507686681
+          },
+          "elapsed_ns": {
+            "median": 109222357,
+            "minimum": 78420810,
+            "maximum": 119660815
+          },
+          "peak_rss_kib": {
+            "median": 305392,
+            "minimum": 305268,
+            "maximum": 305532
+          },
+          "answer": 1
+        },
+        "z3-pb-1": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 99979536,
+            "minimum": 65748382,
+            "maximum": 111701744
+          },
+          "elapsed_ns": {
+            "median": 26917264,
+            "minimum": 17771714,
+            "maximum": 36252437
+          },
+          "peak_rss_kib": {
+            "median": 44412,
+            "minimum": 44316,
+            "maximum": 44560
+          },
+          "answer": 1
+        },
+        "cp-sat-8": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 396397886,
+            "minimum": 309004208,
+            "maximum": 455896391
+          },
+          "elapsed_ns": {
+            "median": 88674273,
+            "minimum": 81210626,
+            "maximum": 104226534
+          },
+          "peak_rss_kib": {
+            "median": 305064,
+            "minimum": 304944,
+            "maximum": 305368
+          },
+          "answer": 1
+        },
+        "z3-pb-8": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 141524949,
+            "minimum": 102285128,
+            "maximum": 169840276
+          },
+          "elapsed_ns": {
+            "median": 60485512,
+            "minimum": 54141469,
+            "maximum": 78925740
+          },
+          "peak_rss_kib": {
+            "median": 183804,
+            "minimum": 183468,
+            "maximum": 184784
+          },
+          "answer": 1
+        }
+      }
+    },
+    "sum-40-200000-73": {
+      "kind": "subset_sum",
+      "input_sha256": "59bf719bab85c63ccf858a9628d68ce709a7a1bf6ed179a78407ba3efc2383a5",
+      "arms": {
+        "ergodis": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 9076722,
+            "minimum": 7313609,
+            "maximum": 10696267
+          },
+          "elapsed_ns": {
+            "median": 6347029,
+            "minimum": 4327568,
+            "maximum": 6818066
+          },
+          "peak_rss_kib": {
+            "median": 20584,
+            "minimum": 20480,
+            "maximum": 20588
+          },
+          "work": {
+            "median": 2273600,
+            "minimum": 2273600,
+            "maximum": 2273600
+          },
+          "answer": 1
+        },
+        "cp-sat-1": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 262810398,
+            "minimum": 252621234,
+            "maximum": 380378305
+          },
+          "elapsed_ns": {
+            "median": 37625985,
+            "minimum": 36799626,
+            "maximum": 60025405
+          },
+          "peak_rss_kib": {
+            "median": 75632,
+            "minimum": 75444,
+            "maximum": 75684
+          },
+          "answer": 1
+        },
+        "z3-pb-1": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 67296345,
+            "minimum": 66182992,
+            "maximum": 101156156
+          },
+          "elapsed_ns": {
+            "median": 20970770,
+            "minimum": 20452255,
+            "maximum": 30750632
+          },
+          "peak_rss_kib": {
+            "median": 44844,
+            "minimum": 44708,
+            "maximum": 44928
+          },
+          "answer": 1
+        },
+        "cp-sat-8": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 255878510,
+            "minimum": 236407833,
+            "maximum": 373676104
+          },
+          "elapsed_ns": {
+            "median": 20276859,
+            "minimum": 19570182,
+            "maximum": 30137841
+          },
+          "peak_rss_kib": {
+            "median": 78140,
+            "minimum": 77432,
+            "maximum": 79344
+          },
+          "answer": 1
+        },
+        "z3-pb-8": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 112843550,
+            "minimum": 104366885,
+            "maximum": 132648179
+          },
+          "elapsed_ns": {
+            "median": 59442560,
+            "minimum": 54002330,
+            "maximum": 67693584
+          },
+          "peak_rss_kib": {
+            "median": 185692,
+            "minimum": 185260,
+            "maximum": 186660
+          },
+          "answer": 1
+        }
+      }
+    },
+    "sum-48-200000-73": {
+      "kind": "subset_sum",
+      "input_sha256": "81ea6622dd0f8d431d90758c4126e3601e77f24c688c291119df0c0d01022550",
+      "arms": {
+        "ergodis": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 10800422,
+            "minimum": 9575300,
+            "maximum": 13884415
+          },
+          "elapsed_ns": {
+            "median": 6961814,
+            "minimum": 6300202,
+            "maximum": 9535677
+          },
+          "peak_rss_kib": {
+            "median": 28828,
+            "minimum": 28696,
+            "maximum": 28844
+          },
+          "work": {
+            "median": 3317856,
+            "minimum": 3317856,
+            "maximum": 3317856
+          },
+          "answer": 1
+        },
+        "cp-sat-1": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 323166649,
+            "minimum": 315020609,
+            "maximum": 437246220
+          },
+          "elapsed_ns": {
+            "median": 87876588,
+            "minimum": 87605103,
+            "maximum": 127719922
+          },
+          "peak_rss_kib": {
+            "median": 76560,
+            "minimum": 76428,
+            "maximum": 76640
+          },
+          "answer": 1
+        },
+        "z3-pb-1": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 60800488,
+            "minimum": 55381588,
+            "maximum": 72716127
+          },
+          "elapsed_ns": {
+            "median": 9007483,
+            "minimum": 8361450,
+            "maximum": 11941377
+          },
+          "peak_rss_kib": {
+            "median": 44068,
+            "minimum": 43848,
+            "maximum": 44184
+          },
+          "answer": 1
+        },
+        "cp-sat-8": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 310166370,
+            "minimum": 276028662,
+            "maximum": 377434433
+          },
+          "elapsed_ns": {
+            "median": 49759910,
+            "minimum": 44761032,
+            "maximum": 66465317
+          },
+          "peak_rss_kib": {
+            "median": 81852,
+            "minimum": 80772,
+            "maximum": 82840
+          },
+          "answer": 1
+        },
+        "z3-pb-8": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 98893273,
+            "minimum": 96749661,
+            "maximum": 121472257
+          },
+          "elapsed_ns": {
+            "median": 48733909,
+            "minimum": 42843811,
+            "maximum": 51129840
+          },
+          "peak_rss_kib": {
+            "median": 182892,
+            "minimum": 182008,
+            "maximum": 184000
+          },
+          "answer": 1
+        }
+      }
+    },
+    "sum-32-2000000-73": {
+      "kind": "subset_sum",
+      "input_sha256": "afec1a498880fbcdb7e0480ad6a127496cea5e54265b2935cf140b9ae64ed8bb",
+      "arms": {
+        "ergodis": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 4077372,
+            "minimum": 3662310,
+            "maximum": 4469282
+          },
+          "elapsed_ns": {
+            "median": 1425364,
+            "minimum": 1330007,
+            "maximum": 1694586
+          },
+          "peak_rss_kib": {
+            "median": 5380,
+            "minimum": 5364,
+            "maximum": 5460
+          },
+          "work": {
+            "median": 314066,
+            "minimum": 314066,
+            "maximum": 314066
+          },
+          "answer": 1
+        },
+        "cp-sat-1": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 640330950,
+            "minimum": 628403529,
+            "maximum": 694850412
+          },
+          "elapsed_ns": {
+            "median": 414247152,
+            "minimum": 401212149,
+            "maximum": 450948615
+          },
+          "peak_rss_kib": {
+            "median": 79764,
+            "minimum": 79512,
+            "maximum": 79944
+          },
+          "answer": 1
+        },
+        "z3-pb-1": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 80434220,
+            "minimum": 75070201,
+            "maximum": 95053792
+          },
+          "elapsed_ns": {
+            "median": 28403591,
+            "minimum": 26991091,
+            "maximum": 33750398
+          },
+          "peak_rss_kib": {
+            "median": 45056,
+            "minimum": 44920,
+            "maximum": 45120
+          },
+          "answer": 1
+        },
+        "cp-sat-8": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 471521934,
+            "minimum": 260676102,
+            "maximum": 666183230
+          },
+          "elapsed_ns": {
+            "median": 179645714,
+            "minimum": 42447002,
+            "maximum": 431936221
+          },
+          "peak_rss_kib": {
+            "median": 92560,
+            "minimum": 80776,
+            "maximum": 99656
+          },
+          "answer": 1
+        },
+        "z3-pb-8": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 242521347,
+            "minimum": 138948771,
+            "maximum": 352260616
+          },
+          "elapsed_ns": {
+            "median": 189221956,
+            "minimum": 65706815,
+            "maximum": 302322133
+          },
+          "peak_rss_kib": {
+            "median": 197840,
+            "minimum": 185452,
+            "maximum": 205252
+          },
+          "answer": 1
+        }
+      }
+    },
+    "sum-24-200000-73-signed": {
+      "kind": "subset_sum",
+      "input_sha256": "117a498f36fd683070a133121855aeac9c79c6326a9f597f6d47bbbc724166a7",
+      "arms": {
+        "ergodis": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 2550750,
+            "minimum": 2344616,
+            "maximum": 3036664
+          },
+          "elapsed_ns": {
+            "median": 125313,
+            "minimum": 109985,
+            "maximum": 163234
+          },
+          "peak_rss_kib": {
+            "median": 2504,
+            "minimum": 2480,
+            "maximum": 2564
+          },
+          "work": {
+            "median": 18123,
+            "minimum": 18123,
+            "maximum": 18123
+          },
+          "answer": 1
+        },
+        "cp-sat-1": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 243384032,
+            "minimum": 227759417,
+            "maximum": 296733416
+          },
+          "elapsed_ns": {
+            "median": 6559053,
+            "minimum": 6506737,
+            "maximum": 7181493
+          },
+          "peak_rss_kib": {
+            "median": 75136,
+            "minimum": 75032,
+            "maximum": 75164
+          },
+          "answer": 1
+        },
+        "z3-pb-1": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 103280913,
+            "minimum": 99701247,
+            "maximum": 113174204
+          },
+          "elapsed_ns": {
+            "median": 51246247,
+            "minimum": 49290154,
+            "maximum": 55687788
+          },
+          "peak_rss_kib": {
+            "median": 45356,
+            "minimum": 45276,
+            "maximum": 45416
+          },
+          "answer": 1
+        },
+        "cp-sat-8": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 318550602,
+            "minimum": 253765795,
+            "maximum": 341352552
+          },
+          "elapsed_ns": {
+            "median": 8084675,
+            "minimum": 7523700,
+            "maximum": 9676659
+          },
+          "peak_rss_kib": {
+            "median": 75796,
+            "minimum": 75524,
+            "maximum": 75936
+          },
+          "answer": 1
+        },
+        "z3-pb-8": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 116884994,
+            "minimum": 106990760,
+            "maximum": 140123077
+          },
+          "elapsed_ns": {
+            "median": 65047466,
+            "minimum": 57951844,
+            "maximum": 84495311
+          },
+          "peak_rss_kib": {
+            "median": 184356,
+            "minimum": 183508,
+            "maximum": 185576
+          },
+          "answer": 1
+        }
+      }
+    },
+    "schedule-12-9-73": {
+      "kind": "scheduler",
+      "input_sha256": "a9b2fe3600a4ce62f3b6981be8eb02d2f68d7bf5f158c75e8540c6710505d087",
+      "arms": {
+        "ergodis": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 2611984,
+            "minimum": 2410679,
+            "maximum": 3373412
+          },
+          "elapsed_ns": {
+            "median": 304046,
+            "minimum": 236911,
+            "maximum": 360671
+          },
+          "peak_rss_kib": {
+            "median": 2316,
+            "minimum": 2248,
+            "maximum": 2396
+          },
+          "work": {
+            "median": 1148,
+            "minimum": 1148,
+            "maximum": 1148
+          },
+          "answer": 6
+        },
+        "cp-sat-1": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 241835086,
+            "minimum": 215730186,
+            "maximum": 397990725
+          },
+          "elapsed_ns": {
+            "median": 9603153,
+            "minimum": 8597409,
+            "maximum": 14527852
+          },
+          "peak_rss_kib": {
+            "median": 75368,
+            "minimum": 75224,
+            "maximum": 75460
+          },
+          "answer": 6
+        },
+        "z3-pb-1": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 1601944151,
+            "minimum": 1415496004,
+            "maximum": 2073770826
+          },
+          "elapsed_ns": {
+            "median": 1545137030,
+            "minimum": 1369226665,
+            "maximum": 2006371609
+          },
+          "peak_rss_kib": {
+            "median": 52372,
+            "minimum": 52244,
+            "maximum": 52444
+          },
+          "answer": 6
+        },
+        "z3-int-1": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 1622328951,
+            "minimum": 1443025764,
+            "maximum": 2050418409
+          },
+          "elapsed_ns": {
+            "median": 1567887214,
+            "minimum": 1387615814,
+            "maximum": 1983490261
+          },
+          "peak_rss_kib": {
+            "median": 52500,
+            "minimum": 52312,
+            "maximum": 52616
+          },
+          "answer": 6
+        },
+        "cp-sat-8": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 302094308,
+            "minimum": 264372815,
+            "maximum": 400254182
+          },
+          "elapsed_ns": {
+            "median": 12503363,
+            "minimum": 10031139,
+            "maximum": 20267781
+          },
+          "peak_rss_kib": {
+            "median": 77156,
+            "minimum": 76920,
+            "maximum": 77488
+          },
+          "answer": 6
+        },
+        "z3-pb-8": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 1551256183,
+            "minimum": 1478219704,
+            "maximum": 2699006598
+          },
+          "elapsed_ns": {
+            "median": 1493780829,
+            "minimum": 1428003796,
+            "maximum": 2619286269
+          },
+          "peak_rss_kib": {
+            "median": 52104,
+            "minimum": 51808,
+            "maximum": 52196
+          },
+          "answer": 6
+        },
+        "z3-int-8": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 1534037770,
+            "minimum": 1472402044,
+            "maximum": 1572540456
+          },
+          "elapsed_ns": {
+            "median": 1477813444,
+            "minimum": 1420235152,
+            "maximum": 1514817890
+          },
+          "peak_rss_kib": {
+            "median": 52120,
+            "minimum": 51896,
+            "maximum": 52252
+          },
+          "answer": 6
+        }
+      }
+    },
+    "schedule-18-9-73": {
+      "kind": "scheduler",
+      "input_sha256": "0eed58eeb43e643f6e1af077348cf0d3625f01ca9572abfbdd78f2c19e272cda",
+      "arms": {
+        "ergodis": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 2724804,
+            "minimum": 1685859,
+            "maximum": 3705139
+          },
+          "elapsed_ns": {
+            "median": 269883,
+            "minimum": 251248,
+            "maximum": 430912
+          },
+          "peak_rss_kib": {
+            "median": 2324,
+            "minimum": 2312,
+            "maximum": 2404
+          },
+          "work": {
+            "median": 294,
+            "minimum": 294,
+            "maximum": 294
+          },
+          "answer": 10
+        },
+        "cp-sat-1": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 229835027,
+            "minimum": 209352596,
+            "maximum": 287589993
+          },
+          "elapsed_ns": {
+            "median": 9843049,
+            "minimum": 9616006,
+            "maximum": 10427026
+          },
+          "peak_rss_kib": {
+            "median": 75572,
+            "minimum": 75344,
+            "maximum": 75676
+          },
+          "answer": 10
+        },
+        "z3-pb-1": {
+          "samples": 3,
+          "completed": 0,
+          "status": "bounded",
+          "external_ns": {
+            "median": 5065773485,
+            "minimum": 5064549891,
+            "maximum": 5103948674
+          },
+          "elapsed_ns": {
+            "median": 5011348940,
+            "minimum": 5011169060,
+            "maximum": 5011618534
+          },
+          "peak_rss_kib": {
+            "median": 55444,
+            "minimum": 55424,
+            "maximum": 55496
+          },
+          "answer": null
+        },
+        "z3-int-1": {
+          "samples": 3,
+          "completed": 0,
+          "status": "bounded",
+          "external_ns": {
+            "median": 5073571285,
+            "minimum": 5071092334,
+            "maximum": 5104192161
+          },
+          "elapsed_ns": {
+            "median": 5018775354,
+            "minimum": 5018269955,
+            "maximum": 5019786031
+          },
+          "peak_rss_kib": {
+            "median": 55624,
+            "minimum": 55456,
+            "maximum": 55632
+          },
+          "answer": null
+        },
+        "cp-sat-8": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 239144131,
+            "minimum": 219938017,
+            "maximum": 332646253
+          },
+          "elapsed_ns": {
+            "median": 13189410,
+            "minimum": 10610878,
+            "maximum": 16291877
+          },
+          "peak_rss_kib": {
+            "median": 78120,
+            "minimum": 77792,
+            "maximum": 78684
+          },
+          "answer": 10
+        },
+        "z3-pb-8": {
+          "samples": 3,
+          "completed": 0,
+          "status": "bounded",
+          "external_ns": {
+            "median": 5063053461,
+            "minimum": 5061750864,
+            "maximum": 5084484442
+          },
+          "elapsed_ns": {
+            "median": 5010816780,
+            "minimum": 5010572845,
+            "maximum": 5011048626
+          },
+          "peak_rss_kib": {
+            "median": 55116,
+            "minimum": 55020,
+            "maximum": 55216
+          },
+          "answer": null
+        },
+        "z3-int-8": {
+          "samples": 3,
+          "completed": 0,
+          "status": "bounded",
+          "external_ns": {
+            "median": 5087026736,
+            "minimum": 5084654253,
+            "maximum": 5094240939
+          },
+          "elapsed_ns": {
+            "median": 5019107418,
+            "minimum": 5018709751,
+            "maximum": 5024714934
+          },
+          "peak_rss_kib": {
+            "median": 55028,
+            "minimum": 55012,
+            "maximum": 55208
+          },
+          "answer": null
+        }
+      }
+    },
+    "schedule-24-9-73": {
+      "kind": "scheduler",
+      "input_sha256": "9b3df35ef6dbf5c3f236ddb98a68a56a7f33d93f95a6bc815ad91f8ef2498550",
+      "arms": {
+        "ergodis": {
+          "samples": 3,
+          "completed": 0,
+          "status": "uncertified",
+          "external_ns": {
+            "median": 10580692,
+            "minimum": 7345468,
+            "maximum": 11163758
+          },
+          "elapsed_ns": {
+            "median": 7918464,
+            "minimum": 5147936,
+            "maximum": 8259510
+          },
+          "peak_rss_kib": {
+            "median": 2344,
+            "minimum": 2332,
+            "maximum": 2348
+          },
+          "work": {
+            "median": 92254,
+            "minimum": 92254,
+            "maximum": 92254
+          },
+          "answer": null
+        },
+        "cp-sat-1": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 266390076,
+            "minimum": 237679711,
+            "maximum": 365263915
+          },
+          "elapsed_ns": {
+            "median": 15523156,
+            "minimum": 14466068,
+            "maximum": 22653613
+          },
+          "peak_rss_kib": {
+            "median": 75684,
+            "minimum": 75548,
+            "maximum": 75884
+          },
+          "answer": 13
+        },
+        "z3-pb-1": {
+          "samples": 3,
+          "completed": 0,
+          "status": "bounded",
+          "external_ns": {
+            "median": 5063748013,
+            "minimum": 5062988435,
+            "maximum": 5071406552
+          },
+          "elapsed_ns": {
+            "median": 5012726975,
+            "minimum": 5012490762,
+            "maximum": 5012884901
+          },
+          "peak_rss_kib": {
+            "median": 61120,
+            "minimum": 60964,
+            "maximum": 61256
+          },
+          "answer": null
+        },
+        "z3-int-1": {
+          "samples": 3,
+          "completed": 0,
+          "status": "bounded",
+          "external_ns": {
+            "median": 5089930194,
+            "minimum": 5081837083,
+            "maximum": 5100746130
+          },
+          "elapsed_ns": {
+            "median": 5025494588,
+            "minimum": 5021759042,
+            "maximum": 5039323446
+          },
+          "peak_rss_kib": {
+            "median": 61076,
+            "minimum": 61032,
+            "maximum": 61116
+          },
+          "answer": null
+        },
+        "cp-sat-8": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 273395238,
+            "minimum": 260999144,
+            "maximum": 307128652
+          },
+          "elapsed_ns": {
+            "median": 21094580,
+            "minimum": 16117282,
+            "maximum": 23101467
+          },
+          "peak_rss_kib": {
+            "median": 79368,
+            "minimum": 78664,
+            "maximum": 80492
+          },
+          "answer": 13
+        },
+        "z3-pb-8": {
+          "samples": 3,
+          "completed": 0,
+          "status": "bounded",
+          "external_ns": {
+            "median": 5084234499,
+            "minimum": 5067997448,
+            "maximum": 5085520671
+          },
+          "elapsed_ns": {
+            "median": 5012462326,
+            "minimum": 5011890317,
+            "maximum": 5013000230
+          },
+          "peak_rss_kib": {
+            "median": 60712,
+            "minimum": 60508,
+            "maximum": 60848
+          },
+          "answer": null
+        },
+        "z3-int-8": {
+          "samples": 3,
+          "completed": 0,
+          "status": "bounded",
+          "external_ns": {
+            "median": 5085011411,
+            "minimum": 5077399481,
+            "maximum": 5096988358
+          },
+          "elapsed_ns": {
+            "median": 5023017307,
+            "minimum": 5022513684,
+            "maximum": 5023723561
+          },
+          "peak_rss_kib": {
+            "median": 60808,
+            "minimum": 60684,
+            "maximum": 60852
+          },
+          "answer": null
+        }
+      }
+    },
+    "schedule-18-27-73": {
+      "kind": "scheduler",
+      "input_sha256": "9baa37dafa1b8df5af8b2f1df3d39dda8ecff7b7bb7f5ed3f49656be73151872",
+      "arms": {
+        "ergodis": {
+          "samples": 3,
+          "completed": 0,
+          "status": "uncertified",
+          "external_ns": {
+            "median": 56744964,
+            "minimum": 54939041,
+            "maximum": 61174311
+          },
+          "elapsed_ns": {
+            "median": 53936695,
+            "minimum": 52288305,
+            "maximum": 58475085
+          },
+          "peak_rss_kib": {
+            "median": 2328,
+            "minimum": 2324,
+            "maximum": 2404
+          },
+          "work": {
+            "median": 2034384,
+            "minimum": 2034384,
+            "maximum": 2034384
+          },
+          "answer": null
+        },
+        "cp-sat-1": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 236308546,
+            "minimum": 227130405,
+            "maximum": 327868191
+          },
+          "elapsed_ns": {
+            "median": 7140396,
+            "minimum": 7016485,
+            "maximum": 10661653
+          },
+          "peak_rss_kib": {
+            "median": 75320,
+            "minimum": 75288,
+            "maximum": 75440
+          },
+          "answer": 10
+        },
+        "z3-pb-1": {
+          "samples": 3,
+          "completed": 0,
+          "status": "bounded",
+          "external_ns": {
+            "median": 5062384305,
+            "minimum": 5061077559,
+            "maximum": 5082629563
+          },
+          "elapsed_ns": {
+            "median": 5010528616,
+            "minimum": 5009814452,
+            "maximum": 5016381282
+          },
+          "peak_rss_kib": {
+            "median": 56716,
+            "minimum": 56584,
+            "maximum": 58316
+          },
+          "answer": null
+        },
+        "z3-int-1": {
+          "samples": 3,
+          "completed": 0,
+          "status": "bounded",
+          "external_ns": {
+            "median": 5073601934,
+            "minimum": 5065499198,
+            "maximum": 5093769111
+          },
+          "elapsed_ns": {
+            "median": 5018859028,
+            "minimum": 5017849500,
+            "maximum": 5031166700
+          },
+          "peak_rss_kib": {
+            "median": 58524,
+            "minimum": 58296,
+            "maximum": 58620
+          },
+          "answer": null
+        },
+        "cp-sat-8": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 268904675,
+            "minimum": 233129536,
+            "maximum": 312534796
+          },
+          "elapsed_ns": {
+            "median": 14569198,
+            "minimum": 10987380,
+            "maximum": 16030921
+          },
+          "peak_rss_kib": {
+            "median": 78060,
+            "minimum": 77660,
+            "maximum": 78220
+          },
+          "answer": 10
+        },
+        "z3-pb-8": {
+          "samples": 3,
+          "completed": 0,
+          "status": "bounded",
+          "external_ns": {
+            "median": 5063918110,
+            "minimum": 5056014776,
+            "maximum": 5069354653
+          },
+          "elapsed_ns": {
+            "median": 5010574830,
+            "minimum": 5010102823,
+            "maximum": 5010759955
+          },
+          "peak_rss_kib": {
+            "median": 58196,
+            "minimum": 58144,
+            "maximum": 58216
+          },
+          "answer": null
+        },
+        "z3-int-8": {
+          "samples": 3,
+          "completed": 0,
+          "status": "bounded",
+          "external_ns": {
+            "median": 5075890127,
+            "minimum": 5070876625,
+            "maximum": 5078736690
+          },
+          "elapsed_ns": {
+            "median": 5019555330,
+            "minimum": 5018788261,
+            "maximum": 5019658098
+          },
+          "peak_rss_kib": {
+            "median": 58116,
+            "minimum": 57996,
+            "maximum": 58140
+          },
+          "answer": null
+        }
+      }
+    },
+    "sum-24-200000-109": {
+      "kind": "subset_sum",
+      "input_sha256": "16a287bccc3df87975bafbcf2b58cba49fa83ea7ee9876255ffea9836edd1ec5",
+      "arms": {
+        "ergodis": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 3426881,
+            "minimum": 2524491,
+            "maximum": 5374568
+          },
+          "elapsed_ns": {
+            "median": 135081,
+            "minimum": 104134,
+            "maximum": 147254
+          },
+          "peak_rss_kib": {
+            "median": 2488,
+            "minimum": 2428,
+            "maximum": 2564
+          },
+          "work": {
+            "median": 20434,
+            "minimum": 20434,
+            "maximum": 20434
+          },
+          "answer": 1
+        },
+        "cp-sat-1": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 363404689,
+            "minimum": 326130302,
+            "maximum": 431331284
+          },
+          "elapsed_ns": {
+            "median": 114716832,
+            "minimum": 96633069,
+            "maximum": 137880225
+          },
+          "peak_rss_kib": {
+            "median": 385660,
+            "minimum": 385460,
+            "maximum": 385848
+          },
+          "answer": 1
+        },
+        "z3-pb-1": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 82835096,
+            "minimum": 71961698,
+            "maximum": 91487337
+          },
+          "elapsed_ns": {
+            "median": 28470134,
+            "minimum": 26750271,
+            "maximum": 29265384
+          },
+          "peak_rss_kib": {
+            "median": 45020,
+            "minimum": 44896,
+            "maximum": 45064
+          },
+          "answer": 1
+        },
+        "cp-sat-8": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 368362862,
+            "minimum": 318528176,
+            "maximum": 472714824
+          },
+          "elapsed_ns": {
+            "median": 106686188,
+            "minimum": 103027766,
+            "maximum": 170669581
+          },
+          "peak_rss_kib": {
+            "median": 385312,
+            "minimum": 384720,
+            "maximum": 385408
+          },
+          "answer": 1
+        },
+        "z3-pb-8": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 104126642,
+            "minimum": 86913951,
+            "maximum": 154985255
+          },
+          "elapsed_ns": {
+            "median": 51468358,
+            "minimum": 40532465,
+            "maximum": 73498059
+          },
+          "peak_rss_kib": {
+            "median": 183188,
+            "minimum": 182612,
+            "maximum": 183688
+          },
+          "answer": 1
+        }
+      }
+    },
+    "sum-40-200000-109": {
+      "kind": "subset_sum",
+      "input_sha256": "2391e5f4f1ff0b8d285ccdbd500e9a5d9c8c48bf52cb33fa201c01e30cad50e8",
+      "arms": {
+        "ergodis": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 8848987,
+            "minimum": 8013402,
+            "maximum": 10183943
+          },
+          "elapsed_ns": {
+            "median": 4890026,
+            "minimum": 4640130,
+            "maximum": 6088167
+          },
+          "peak_rss_kib": {
+            "median": 20964,
+            "minimum": 20948,
+            "maximum": 21032
+          },
+          "work": {
+            "median": 2329120,
+            "minimum": 2329120,
+            "maximum": 2329120
+          },
+          "answer": 1
+        },
+        "cp-sat-1": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 260152776,
+            "minimum": 242248597,
+            "maximum": 295386153
+          },
+          "elapsed_ns": {
+            "median": 26104659,
+            "minimum": 24345834,
+            "maximum": 27651680
+          },
+          "peak_rss_kib": {
+            "median": 75628,
+            "minimum": 75400,
+            "maximum": 75688
+          },
+          "answer": 1
+        },
+        "z3-pb-1": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 78444510,
+            "minimum": 68354932,
+            "maximum": 92027212
+          },
+          "elapsed_ns": {
+            "median": 21802408,
+            "minimum": 20487088,
+            "maximum": 23657593
+          },
+          "peak_rss_kib": {
+            "median": 44852,
+            "minimum": 44668,
+            "maximum": 44936
+          },
+          "answer": 1
+        },
+        "cp-sat-8": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 353043876,
+            "minimum": 269996916,
+            "maximum": 389054201
+          },
+          "elapsed_ns": {
+            "median": 21569395,
+            "minimum": 15507346,
+            "maximum": 45933853
+          },
+          "peak_rss_kib": {
+            "median": 78508,
+            "minimum": 77816,
+            "maximum": 80068
+          },
+          "answer": 1
+        },
+        "z3-pb-8": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 122278803,
+            "minimum": 108542926,
+            "maximum": 161979900
+          },
+          "elapsed_ns": {
+            "median": 67563489,
+            "minimum": 56862513,
+            "maximum": 86425220
+          },
+          "peak_rss_kib": {
+            "median": 185060,
+            "minimum": 183720,
+            "maximum": 187972
+          },
+          "answer": 1
+        }
+      }
+    },
+    "sum-48-200000-109": {
+      "kind": "subset_sum",
+      "input_sha256": "1b393174f2584f0ee82d6f45755df1f763160af4d621b141bf8ffb719bd758be",
+      "arms": {
+        "ergodis": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 15077605,
+            "minimum": 12000516,
+            "maximum": 18393060
+          },
+          "elapsed_ns": {
+            "median": 10245698,
+            "minimum": 7380894,
+            "maximum": 13696093
+          },
+          "peak_rss_kib": {
+            "median": 30304,
+            "minimum": 30300,
+            "maximum": 30380
+          },
+          "work": {
+            "median": 3518640,
+            "minimum": 3518640,
+            "maximum": 3518640
+          },
+          "answer": 1
+        },
+        "cp-sat-1": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 342923451,
+            "minimum": 298077705,
+            "maximum": 436312408
+          },
+          "elapsed_ns": {
+            "median": 42434065,
+            "minimum": 37545283,
+            "maximum": 57555372
+          },
+          "peak_rss_kib": {
+            "median": 75900,
+            "minimum": 75784,
+            "maximum": 75984
+          },
+          "answer": 1
+        },
+        "z3-pb-1": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 81535676,
+            "minimum": 74905750,
+            "maximum": 105565932
+          },
+          "elapsed_ns": {
+            "median": 21451364,
+            "minimum": 19786685,
+            "maximum": 28470024
+          },
+          "peak_rss_kib": {
+            "median": 44680,
+            "minimum": 44432,
+            "maximum": 44760
+          },
+          "answer": 1
+        },
+        "cp-sat-8": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 365416245,
+            "minimum": 299691399,
+            "maximum": 499564128
+          },
+          "elapsed_ns": {
+            "median": 37202534,
+            "minimum": 17982004,
+            "maximum": 169558221
+          },
+          "peak_rss_kib": {
+            "median": 79644,
+            "minimum": 77372,
+            "maximum": 91880
+          },
+          "answer": 1
+        },
+        "z3-pb-8": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 133132503,
+            "minimum": 113975010,
+            "maximum": 168051645
+          },
+          "elapsed_ns": {
+            "median": 57212915,
+            "minimum": 51144575,
+            "maximum": 78494273
+          },
+          "peak_rss_kib": {
+            "median": 183240,
+            "minimum": 182648,
+            "maximum": 183636
+          },
+          "answer": 1
+        }
+      }
+    },
+    "sum-32-2000000-109": {
+      "kind": "subset_sum",
+      "input_sha256": "5d81e6527854a156d63ec0e0ccd8978bc4e1afb55656b44654493bb65c7ab457",
+      "arms": {
+        "ergodis": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 5040175,
+            "minimum": 3468198,
+            "maximum": 5909695
+          },
+          "elapsed_ns": {
+            "median": 1747765,
+            "minimum": 1409545,
+            "maximum": 2206348
+          },
+          "peak_rss_kib": {
+            "median": 5452,
+            "minimum": 5372,
+            "maximum": 5460
+          },
+          "work": {
+            "median": 308126,
+            "minimum": 308126,
+            "maximum": 308126
+          },
+          "answer": 1
+        },
+        "cp-sat-1": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 720748529,
+            "minimum": 625227861,
+            "maximum": 962542079
+          },
+          "elapsed_ns": {
+            "median": 473842822,
+            "minimum": 432032629,
+            "maximum": 632371205
+          },
+          "peak_rss_kib": {
+            "median": 79412,
+            "minimum": 79196,
+            "maximum": 79548
+          },
+          "answer": 1
+        },
+        "z3-pb-1": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 1369813810,
+            "minimum": 1296505486,
+            "maximum": 1450522388
+          },
+          "elapsed_ns": {
+            "median": 1319849813,
+            "minimum": 1252242314,
+            "maximum": 1396185258
+          },
+          "peak_rss_kib": {
+            "median": 61312,
+            "minimum": 61116,
+            "maximum": 61380
+          },
+          "answer": 1
+        },
+        "cp-sat-8": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 593946635,
+            "minimum": 508259850,
+            "maximum": 727558079
+          },
+          "elapsed_ns": {
+            "median": 325407665,
+            "minimum": 309278661,
+            "maximum": 467144449
+          },
+          "peak_rss_kib": {
+            "median": 101160,
+            "minimum": 97384,
+            "maximum": 104820
+          },
+          "answer": 1
+        },
+        "z3-pb-8": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 146272772,
+            "minimum": 118046963,
+            "maximum": 263818861
+          },
+          "elapsed_ns": {
+            "median": 98920658,
+            "minimum": 66442291,
+            "maximum": 210122615
+          },
+          "peak_rss_kib": {
+            "median": 190640,
+            "minimum": 184868,
+            "maximum": 202548
+          },
+          "answer": 1
+        }
+      }
+    },
+    "sum-24-200000-109-signed": {
+      "kind": "subset_sum",
+      "input_sha256": "2acb865afe6a617cc8e2f48b2ff2ee78136047cb03fc09d9186142c32f854c32",
+      "arms": {
+        "ergodis": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 2531243,
+            "minimum": 2033536,
+            "maximum": 3869586
+          },
+          "elapsed_ns": {
+            "median": 124131,
+            "minimum": 110987,
+            "maximum": 318903
+          },
+          "peak_rss_kib": {
+            "median": 2496,
+            "minimum": 2484,
+            "maximum": 2564
+          },
+          "work": {
+            "median": 18701,
+            "minimum": 18701,
+            "maximum": 18701
+          },
+          "answer": 1
+        },
+        "cp-sat-1": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 239681987,
+            "minimum": 218664049,
+            "maximum": 294664168
+          },
+          "elapsed_ns": {
+            "median": 31258195,
+            "minimum": 29701957,
+            "maximum": 44998580
+          },
+          "peak_rss_kib": {
+            "median": 75460,
+            "minimum": 75288,
+            "maximum": 75696
+          },
+          "answer": 1
+        },
+        "z3-pb-1": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 59885822,
+            "minimum": 54916078,
+            "maximum": 73660271
+          },
+          "elapsed_ns": {
+            "median": 11930746,
+            "minimum": 10822402,
+            "maximum": 16667837
+          },
+          "peak_rss_kib": {
+            "median": 44024,
+            "minimum": 43956,
+            "maximum": 44208
+          },
+          "answer": 1
+        },
+        "cp-sat-8": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 230548899,
+            "minimum": 214056880,
+            "maximum": 302409609
+          },
+          "elapsed_ns": {
+            "median": 17329058,
+            "minimum": 16205065,
+            "maximum": 25170580
+          },
+          "peak_rss_kib": {
+            "median": 77724,
+            "minimum": 76804,
+            "maximum": 78296
+          },
+          "answer": 1
+        },
+        "z3-pb-8": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 99998976,
+            "minimum": 94837525,
+            "maximum": 132258346
+          },
+          "elapsed_ns": {
+            "median": 52476456,
+            "minimum": 47394833,
+            "maximum": 79124997
+          },
+          "peak_rss_kib": {
+            "median": 183504,
+            "minimum": 182804,
+            "maximum": 184632
+          },
+          "answer": 1
+        }
+      }
+    },
+    "schedule-12-9-109": {
+      "kind": "scheduler",
+      "input_sha256": "18ba4f0fde53cecda4ba4332d04dbe208485bf0276dff8fc275b2384ba38ec60",
+      "arms": {
+        "ergodis": {
+          "samples": 3,
+          "completed": 0,
+          "status": "uncertified",
+          "external_ns": {
+            "median": 4078915,
+            "minimum": 3631202,
+            "maximum": 7842002
+          },
+          "elapsed_ns": {
+            "median": 2150013,
+            "minimum": 2017237,
+            "maximum": 4895085
+          },
+          "peak_rss_kib": {
+            "median": 2388,
+            "minimum": 2328,
+            "maximum": 2388
+          },
+          "work": {
+            "median": 386,
+            "minimum": 386,
+            "maximum": 386
+          },
+          "answer": null
+        },
+        "cp-sat-1": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 229748549,
+            "minimum": 196920691,
+            "maximum": 334640214
+          },
+          "elapsed_ns": {
+            "median": 6945904,
+            "minimum": 6459388,
+            "maximum": 10252872
+          },
+          "peak_rss_kib": {
+            "median": 75372,
+            "minimum": 75308,
+            "maximum": 75436
+          },
+          "answer": 6
+        },
+        "z3-pb-1": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 1788241395,
+            "minimum": 1683974218,
+            "maximum": 1852574146
+          },
+          "elapsed_ns": {
+            "median": 1738078848,
+            "minimum": 1639664981,
+            "maximum": 1788250531
+          },
+          "peak_rss_kib": {
+            "median": 53492,
+            "minimum": 53400,
+            "maximum": 53600
+          },
+          "answer": 6
+        },
+        "z3-int-1": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 1799117312,
+            "minimum": 1667725181,
+            "maximum": 2296131879
+          },
+          "elapsed_ns": {
+            "median": 1747307912,
+            "minimum": 1623380378,
+            "maximum": 2233842742
+          },
+          "peak_rss_kib": {
+            "median": 53404,
+            "minimum": 53292,
+            "maximum": 53468
+          },
+          "answer": 6
+        },
+        "cp-sat-8": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 280866274,
+            "minimum": 209717999,
+            "maximum": 347107009
+          },
+          "elapsed_ns": {
+            "median": 10925133,
+            "minimum": 9844371,
+            "maximum": 13914089
+          },
+          "peak_rss_kib": {
+            "median": 77352,
+            "minimum": 76780,
+            "maximum": 77900
+          },
+          "answer": 6
+        },
+        "z3-pb-8": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 1800075711,
+            "minimum": 1699982586,
+            "maximum": 1813783611
+          },
+          "elapsed_ns": {
+            "median": 1738532212,
+            "minimum": 1652772187,
+            "maximum": 1759700063
+          },
+          "peak_rss_kib": {
+            "median": 52920,
+            "minimum": 52644,
+            "maximum": 53408
+          },
+          "answer": 6
+        },
+        "z3-int-8": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 1798193041,
+            "minimum": 1753661176,
+            "maximum": 1846155033
+          },
+          "elapsed_ns": {
+            "median": 1743431592,
+            "minimum": 1701604913,
+            "maximum": 1780061583
+          },
+          "peak_rss_kib": {
+            "median": 52948,
+            "minimum": 52688,
+            "maximum": 53368
+          },
+          "answer": 6
+        }
+      }
+    },
+    "schedule-18-9-109": {
+      "kind": "scheduler",
+      "input_sha256": "33220f28a6237ddd9dbf04836f848c18e6ef3a4296b6796da46239e3b8e8ec4a",
+      "arms": {
+        "ergodis": {
+          "samples": 3,
+          "completed": 0,
+          "status": "uncertified",
+          "external_ns": {
+            "median": 5890157,
+            "minimum": 5794410,
+            "maximum": 7973477
+          },
+          "elapsed_ns": {
+            "median": 3314281,
+            "minimum": 3175393,
+            "maximum": 5426114
+          },
+          "peak_rss_kib": {
+            "median": 2332,
+            "minimum": 2328,
+            "maximum": 2396
+          },
+          "work": {
+            "median": 9926,
+            "minimum": 9926,
+            "maximum": 9926
+          },
+          "answer": null
+        },
+        "cp-sat-1": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 216118015,
+            "minimum": 208250455,
+            "maximum": 235402004
+          },
+          "elapsed_ns": {
+            "median": 8227711,
+            "minimum": 7814010,
+            "maximum": 8581359
+          },
+          "peak_rss_kib": {
+            "median": 75588,
+            "minimum": 75488,
+            "maximum": 75624
+          },
+          "answer": 10
+        },
+        "z3-pb-1": {
+          "samples": 3,
+          "completed": 0,
+          "status": "bounded",
+          "external_ns": {
+            "median": 5059781413,
+            "minimum": 5058937798,
+            "maximum": 5097073794
+          },
+          "elapsed_ns": {
+            "median": 5010066250,
+            "minimum": 5009794701,
+            "maximum": 5013431045
+          },
+          "peak_rss_kib": {
+            "median": 55924,
+            "minimum": 55772,
+            "maximum": 56124
+          },
+          "answer": null
+        },
+        "z3-int-1": {
+          "samples": 3,
+          "completed": 0,
+          "status": "bounded",
+          "external_ns": {
+            "median": 5071116692,
+            "minimum": 5065830109,
+            "maximum": 5132311676
+          },
+          "elapsed_ns": {
+            "median": 5020175357,
+            "minimum": 5017468636,
+            "maximum": 5023268841
+          },
+          "peak_rss_kib": {
+            "median": 56320,
+            "minimum": 56180,
+            "maximum": 56340
+          },
+          "answer": null
+        },
+        "cp-sat-8": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 241503545,
+            "minimum": 218779401,
+            "maximum": 285866501
+          },
+          "elapsed_ns": {
+            "median": 12533168,
+            "minimum": 11525661,
+            "maximum": 18438003
+          },
+          "peak_rss_kib": {
+            "median": 78324,
+            "minimum": 78032,
+            "maximum": 78920
+          },
+          "answer": 10
+        },
+        "z3-pb-8": {
+          "samples": 3,
+          "completed": 0,
+          "status": "bounded",
+          "external_ns": {
+            "median": 5069413552,
+            "minimum": 5069329002,
+            "maximum": 5072233024
+          },
+          "elapsed_ns": {
+            "median": 5010906579,
+            "minimum": 5010298684,
+            "maximum": 5011220154
+          },
+          "peak_rss_kib": {
+            "median": 55520,
+            "minimum": 55368,
+            "maximum": 55608
+          },
+          "answer": null
+        },
+        "z3-int-8": {
+          "samples": 3,
+          "completed": 0,
+          "status": "bounded",
+          "external_ns": {
+            "median": 5072281327,
+            "minimum": 5068796768,
+            "maximum": 5085935705
+          },
+          "elapsed_ns": {
+            "median": 5018191812,
+            "minimum": 5017885638,
+            "maximum": 5018424562
+          },
+          "peak_rss_kib": {
+            "median": 55836,
+            "minimum": 55556,
+            "maximum": 56060
+          },
+          "answer": null
+        }
+      }
+    },
+    "schedule-24-9-109": {
+      "kind": "scheduler",
+      "input_sha256": "065983ae3bd4e8ea8ee480c8f41887cdb98aa482c8652e39a8a84fee6ee56937",
+      "arms": {
+        "ergodis": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 3545081,
+            "minimum": 3120761,
+            "maximum": 4704220
+          },
+          "elapsed_ns": {
+            "median": 995654,
+            "minimum": 962713,
+            "maximum": 1117230
+          },
+          "peak_rss_kib": {
+            "median": 2340,
+            "minimum": 2276,
+            "maximum": 2360
+          },
+          "work": {
+            "median": 35591,
+            "minimum": 35591,
+            "maximum": 35591
+          },
+          "answer": 14
+        },
+        "cp-sat-1": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 215540259,
+            "minimum": 200575593,
+            "maximum": 235819520
+          },
+          "elapsed_ns": {
+            "median": 9743553,
+            "minimum": 9607119,
+            "maximum": 10527142
+          },
+          "peak_rss_kib": {
+            "median": 75784,
+            "minimum": 75732,
+            "maximum": 75864
+          },
+          "answer": 14
+        },
+        "z3-pb-1": {
+          "samples": 3,
+          "completed": 0,
+          "status": "bounded",
+          "external_ns": {
+            "median": 5058691898,
+            "minimum": 5058117952,
+            "maximum": 5061417664
+          },
+          "elapsed_ns": {
+            "median": 5011672114,
+            "minimum": 5011518400,
+            "maximum": 5012808571
+          },
+          "peak_rss_kib": {
+            "median": 62864,
+            "minimum": 62864,
+            "maximum": 62868
+          },
+          "answer": null
+        },
+        "z3-int-1": {
+          "samples": 3,
+          "completed": 0,
+          "status": "bounded",
+          "external_ns": {
+            "median": 5072593541,
+            "minimum": 5068702646,
+            "maximum": 5074008433
+          },
+          "elapsed_ns": {
+            "median": 5022701821,
+            "minimum": 5021713199,
+            "maximum": 5023874561
+          },
+          "peak_rss_kib": {
+            "median": 62924,
+            "minimum": 62776,
+            "maximum": 62936
+          },
+          "answer": null
+        },
+        "cp-sat-8": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 236194558,
+            "minimum": 210817083,
+            "maximum": 254921800
+          },
+          "elapsed_ns": {
+            "median": 13271933,
+            "minimum": 12965292,
+            "maximum": 16593107
+          },
+          "peak_rss_kib": {
+            "median": 79184,
+            "minimum": 78592,
+            "maximum": 79716
+          },
+          "answer": 14
+        },
+        "z3-pb-8": {
+          "samples": 3,
+          "completed": 0,
+          "status": "bounded",
+          "external_ns": {
+            "median": 5064489640,
+            "minimum": 5061060733,
+            "maximum": 5085559311
+          },
+          "elapsed_ns": {
+            "median": 5012299317,
+            "minimum": 5011412416,
+            "maximum": 5012597073
+          },
+          "peak_rss_kib": {
+            "median": 62520,
+            "minimum": 62336,
+            "maximum": 62672
+          },
+          "answer": null
+        },
+        "z3-int-8": {
+          "samples": 3,
+          "completed": 0,
+          "status": "bounded",
+          "external_ns": {
+            "median": 5085741838,
+            "minimum": 5081136433,
+            "maximum": 5094448809
+          },
+          "elapsed_ns": {
+            "median": 5022254662,
+            "minimum": 5021354784,
+            "maximum": 5022342225
+          },
+          "peak_rss_kib": {
+            "median": 62076,
+            "minimum": 56276,
+            "maximum": 62332
+          },
+          "answer": null
+        }
+      }
+    },
+    "schedule-18-27-109": {
+      "kind": "scheduler",
+      "input_sha256": "f353c58ea709986d86691183a2eb7c9908ec462188aa4931755ec096c97aecb5",
+      "arms": {
+        "ergodis": {
+          "samples": 3,
+          "completed": 0,
+          "status": "uncertified",
+          "external_ns": {
+            "median": 695347556,
+            "minimum": 691139019,
+            "maximum": 712440706
+          },
+          "elapsed_ns": {
+            "median": 692815452,
+            "minimum": 688278983,
+            "maximum": 709308467
+          },
+          "peak_rss_kib": {
+            "median": 2344,
+            "minimum": 2272,
+            "maximum": 2344
+          },
+          "work": {
+            "median": 35321205,
+            "minimum": 35321205,
+            "maximum": 35321205
+          },
+          "answer": null
+        },
+        "cp-sat-1": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 211369082,
+            "minimum": 204647974,
+            "maximum": 220540841
+          },
+          "elapsed_ns": {
+            "median": 7070540,
+            "minimum": 6857493,
+            "maximum": 7335474
+          },
+          "peak_rss_kib": {
+            "median": 75380,
+            "minimum": 75180,
+            "maximum": 75444
+          },
+          "answer": 11
+        },
+        "z3-pb-1": {
+          "samples": 3,
+          "completed": 0,
+          "status": "bounded",
+          "external_ns": {
+            "median": 5057668751,
+            "minimum": 5055900105,
+            "maximum": 5072234332
+          },
+          "elapsed_ns": {
+            "median": 5010674023,
+            "minimum": 5010188180,
+            "maximum": 5025850633
+          },
+          "peak_rss_kib": {
+            "median": 58988,
+            "minimum": 58924,
+            "maximum": 59040
+          },
+          "answer": null
+        },
+        "z3-int-1": {
+          "samples": 3,
+          "completed": 0,
+          "status": "bounded",
+          "external_ns": {
+            "median": 5063821493,
+            "minimum": 5063722120,
+            "maximum": 5066116351
+          },
+          "elapsed_ns": {
+            "median": 5017225094,
+            "minimum": 5016886079,
+            "maximum": 5017699321
+          },
+          "peak_rss_kib": {
+            "median": 59280,
+            "minimum": 59248,
+            "maximum": 59352
+          },
+          "answer": null
+        },
+        "cp-sat-8": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 222422728,
+            "minimum": 212843200,
+            "maximum": 301174382
+          },
+          "elapsed_ns": {
+            "median": 9969075,
+            "minimum": 9660739,
+            "maximum": 13349024
+          },
+          "peak_rss_kib": {
+            "median": 77724,
+            "minimum": 77044,
+            "maximum": 78492
+          },
+          "answer": 11
+        },
+        "z3-pb-8": {
+          "samples": 3,
+          "completed": 0,
+          "status": "bounded",
+          "external_ns": {
+            "median": 5063736312,
+            "minimum": 5059443485,
+            "maximum": 5066783328
+          },
+          "elapsed_ns": {
+            "median": 5010693055,
+            "minimum": 5009644556,
+            "maximum": 5011960784
+          },
+          "peak_rss_kib": {
+            "median": 58636,
+            "minimum": 58332,
+            "maximum": 58836
+          },
+          "answer": null
+        },
+        "z3-int-8": {
+          "samples": 3,
+          "completed": 0,
+          "status": "bounded",
+          "external_ns": {
+            "median": 5070128032,
+            "minimum": 5066459527,
+            "maximum": 5074601163
+          },
+          "elapsed_ns": {
+            "median": 5018019771,
+            "minimum": 5017205319,
+            "maximum": 5018051804
+          },
+          "peak_rss_kib": {
+            "median": 58860,
+            "minimum": 58516,
+            "maximum": 59008
+          },
+          "answer": null
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,4639 @@
+{
+  "comparison": "precedence surface budget grid against CP-SAT, Z3 and the single-budget scheduler",
+  "control": {
+    "name": "OR-Tools 9.14.6206 CP-SAT, unit intervals and cumulative capacities",
+    "sha256": "695d5a7059e91d21e9fc333d544589901ca31c6e5603ea19e0e0b8eae4ce548a",
+    "source": "scripts/precedence_grid_cpsat.py"
+  },
+  "ergodis": {
+    "path": "precedence_grid_bench",
+    "sha256": "6f8db79e3b9d5a078a4627a8948bb2e97355a7bd72e3f6209ed0b110b747889d"
+  },
+  "host": {
+    "active_thread_siblings": [
+      3,
+      15
+    ],
+    "boost": "1",
+    "canonical_host_ready": false,
+    "cpu": 3,
+    "cpu_model": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+    "energy_performance_preference": "balance_performance",
+    "governor": "powersave",
+    "intel_no_turbo": null,
+    "isolated_cpus": "",
+    "loadavg_before": "0.76 1.11 1.54 1/5323 2669467",
+    "lscpu_json": {
+      "lscpu": [
+        {
+          "data": "x86_64",
+          "field": "Architecture:"
+        },
+        {
+          "data": "32-bit, 64-bit",
+          "field": "CPU op-mode(s):"
+        },
+        {
+          "data": "48 bits physical, 48 bits virtual",
+          "field": "Address sizes:"
+        },
+        {
+          "data": "Little Endian",
+          "field": "Byte Order:"
+        },
+        {
+          "data": "24",
+          "field": "CPU(s):"
+        },
+        {
+          "data": "0-23",
+          "field": "On-line CPU(s) list:"
+        },
+        {
+          "data": "AuthenticAMD",
+          "field": "Vendor ID:"
+        },
+        {
+          "data": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+          "field": "Model name:"
+        },
+        {
+          "data": "26",
+          "field": "CPU family:"
+        },
+        {
+          "data": "36",
+          "field": "Model:"
+        },
+        {
+          "data": "2",
+          "field": "Thread(s) per core:"
+        },
+        {
+          "data": "12",
+          "field": "Core(s) per socket:"
+        },
+        {
+          "data": "1",
+          "field": "Socket(s):"
+        },
+        {
+          "data": "0",
+          "field": "Stepping:"
+        },
+        {
+          "data": "0xb204037",
+          "field": "Microcode version:"
+        },
+        {
+          "data": "enabled",
+          "field": "Frequency boost:"
+        },
+        {
+          "data": "29%",
+          "field": "CPU(s) scaling MHz:"
+        },
+        {
+          "data": "5157.8950",
+          "field": "CPU max MHz:"
+        },
+        {
+          "data": "605.2640",
+          "field": "CPU min MHz:"
+        },
+        {
+          "data": "3992.49",
+          "field": "BogoMIPS:"
+        },
+        {
+          "data": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good amd_lbr_v2 nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpuid_fault cpb cat_l3 cdp_l3 hw_pstate ssbd mba perfmon_v2 ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a avx512f avx512dq adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk avx_vnni avx512_bf16 clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif x2avic v_spec_ctrl vnmi avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid bus_lock_detect movdiri movdir64b overflow_recov succor smca fsrm avx512_vp2intersect flush_l1d amd_lbr_pmc_freeze",
+          "field": "Flags:"
+        },
+        {
+          "data": "AMD-V",
+          "field": "Virtualization:"
+        },
+        {
+          "data": "576 KiB (12 instances)",
+          "field": "L1d cache:"
+        },
+        {
+          "data": "384 KiB (12 instances)",
+          "field": "L1i cache:"
+        },
+        {
+          "data": "12 MiB (12 instances)",
+          "field": "L2 cache:"
+        },
+        {
+          "data": "24 MiB (2 instances)",
+          "field": "L3 cache:"
+        },
+        {
+          "data": "1",
+          "field": "NUMA node(s):"
+        },
+        {
+          "data": "0-23",
+          "field": "NUMA node0 CPU(s):"
+        },
+        {
+          "data": "Not affected",
+          "field": "Vulnerability Gather data sampling:"
+        },
+        {
+          "data": "Not affected",
+          "field": "Vulnerability Ghostwrite:"
+        },
+        {
+          "data": "Not affected",
+          "field": "Vulnerability Indirect target selection:"
+        },
+        {
+          "data": "Not affected",
+          "field": "Vulnerability Itlb multihit:"
+        },
+        {
+          "data": "Not affected",
+          "field": "Vulnerability L1tf:"
+        },
+        {
+          "data": "Not affected",
+          "field": "Vulnerability Mds:"
+        },
+        {
+          "data": "Not affected",
+          "field": "Vulnerability Meltdown:"
+        },
+        {
+          "data": "Not affected",
+          "field": "Vulnerability Mmio stale data:"
+        },
+        {
+          "data": "Not affected",
+          "field": "Vulnerability Old microcode:"
+        },
+        {
+          "data": "Not affected",
+          "field": "Vulnerability Reg file data sampling:"
+        },
+        {
+          "data": "Not affected",
+          "field": "Vulnerability Retbleed:"
+        },
+        {
+          "data": "Mitigation; IBPB on VMEXIT only",
+          "field": "Vulnerability Spec rstack overflow:"
+        },
+        {
+          "data": "Mitigation; Speculative Store Bypass disabled via prctl",
+          "field": "Vulnerability Spec store bypass:"
+        },
+        {
+          "data": "Mitigation; usercopy/swapgs barriers and __user pointer sanitization",
+          "field": "Vulnerability Spectre v1:"
+        },
+        {
+          "data": "Mitigation; Enhanced / Automatic IBRS; IBPB conditional; STIBP always-on; PBRSB-eIBRS Not affected; BHI Not affected",
+          "field": "Vulnerability Spectre v2:"
+        },
+        {
+          "data": "Not affected",
+          "field": "Vulnerability Srbds:"
+        },
+        {
+          "data": "Not affected",
+          "field": "Vulnerability Tsa:"
+        },
+        {
+          "data": "Not affected",
+          "field": "Vulnerability Tsx async abort:"
+        },
+        {
+          "data": "Mitigation; IBPB on VMEXIT",
+          "field": "Vulnerability Vmscape:"
+        }
+      ]
+    },
+    "nohz_full_cpus": "",
+    "online_cpus": "0-23",
+    "physical_core_isolated": false,
+    "platform": "Linux-7.2.4-x86_64-with-glibc2.42",
+    "rustc_vv": "rustc 1.95.0 (59807616e 2026-04-14) (built from a source tarball)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 21.1.8\n",
+    "rustflags": "",
+    "scaling_driver": "amd-pstate-epp",
+    "stable_frequency_policy": false,
+    "thread_siblings": "3,15"
+  },
+  "instances": {
+    "path": "evidence/precedence-grid-instances.json",
+    "sha256": "cd17ff7928260542619bc4677f3a56cee8e24b910c98eadf27da84834ba34a21"
+  },
+  "load_1m": [
+    2.21,
+    0.92,
+    8.82
+  ],
+  "parameters": {
+    "arms": [
+      "surface",
+      "repair-dag",
+      "cpsat-separate-1",
+      "cpsat-hinted-1",
+      "cpsat-separate-8",
+      "cpsat-hinted-8",
+      "z3-int",
+      "z3-bool"
+    ],
+    "bounded_rounds": 3,
+    "cell_limit_s": 5.0,
+    "cpu": 3,
+    "cpus_multi_worker": "0-7",
+    "large_capacity": 4194304,
+    "rounds": 7,
+    "sample_timeout_s": 140.0,
+    "state_capacity": 262144,
+    "workers": 8
+  },
+  "protocol": "fresh process per sample; arms in an order rotated each round; every sample under choom -n 1000; single-threaded arms pinned to one CPU, multi-worker CP-SAT to a fixed CPU set; parsing, model construction and interpreter startup inside the timed region; process high-water RSS; one-minute load average before each sample; medians with the range over rounds; exact agreement checked on every budget of every sample",
+  "results": {
+    "layered-10x5-22": {
+      "arms": {
+        "cpsat-hinted-1": {
+          "budgets_proved": [
+            1,
+            1
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            15,
+            15
+          ],
+          "external_ms": [
+            75402.059264,
+            75240.202101,
+            75554.882725
+          ],
+          "internal_ms": [
+            75348.675403,
+            75182.879875,
+            75499.306816
+          ],
+          "mode": "hinted",
+          "peak_rss_mib": [
+            109.48046875,
+            109.453125,
+            109.89453125
+          ],
+          "samples": 3,
+          "solve_ms": [
+            75218.523281,
+            75048.733117,
+            75368.712229
+          ],
+          "time_is_lower_bound": true,
+          "timeouts": 0
+        },
+        "cpsat-hinted-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            3077.07591,
+            2868.06035,
+            3149.163846
+          ],
+          "internal_ms": [
+            3020.742178,
+            2809.585651,
+            3092.001007
+          ],
+          "mode": "hinted",
+          "peak_rss_mib": [
+            222.109375,
+            202.69921875,
+            224.1171875
+          ],
+          "samples": 7,
+          "solve_ms": [
+            2886.056177,
+            2675.975231,
+            2954.575477
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0
+        },
+        "cpsat-separate-1": {
+          "budgets_proved": [
+            3,
+            3
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            13,
+            13
+          ],
+          "external_ms": [
+            73045.392314,
+            73016.07988,
+            73354.710694
+          ],
+          "internal_ms": [
+            72987.941837,
+            72962.463976,
+            73302.117057
+          ],
+          "mode": "separate",
+          "peak_rss_mib": [
+            111.87109375,
+            111.6796875,
+            112.05859375
+          ],
+          "samples": 3,
+          "solve_ms": [
+            72858.779514,
+            72833.300172,
+            73172.720235
+          ],
+          "time_is_lower_bound": true,
+          "timeouts": 0
+        },
+        "cpsat-separate-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            3050.469063,
+            2947.401312,
+            3404.663546
+          ],
+          "internal_ms": [
+            2997.412083,
+            2885.529501,
+            3345.436023
+          ],
+          "mode": "separate",
+          "peak_rss_mib": [
+            214.38671875,
+            201.9296875,
+            223.58203125
+          ],
+          "samples": 7,
+          "solve_ms": [
+            2839.505668,
+            2749.970553,
+            3210.154348
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0
+        },
+        "repair-dag": {
+          "budgets_proved": [
+            0,
+            0
+          ],
+          "cells_at_state_budget": 16,
+          "external_ms": [
+            48924.03174,
+            48560.654983,
+            49216.351767
+          ],
+          "internal_ms": [
+            48920.240351,
+            48557.537399,
+            49212.450239
+          ],
+          "mode": "per-cell",
+          "peak_rss_mib": [
+            68.29296875,
+            68.29296875,
+            68.29296875
+          ],
+          "samples": 3,
+          "solve_ms": [
+            48920.087488,
+            48557.384556,
+            49212.30001
+          ],
+          "timeouts": 0
+        },
+        "surface": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "external_ms": [
+            115.366757,
+            113.535349,
+            116.559397
+          ],
+          "internal_ms": [
+            111.831881,
+            109.055471,
+            113.959577
+          ],
+          "mode": "searched",
+          "open_cells": 3,
+          "peak_rss_mib": [
+            19.33984375,
+            19.33984375,
+            19.33984375
+          ],
+          "samples": 7,
+          "states": 72613,
+          "timeouts": 0
+        },
+        "surface-large": {
+          "not_run": "supplementary arm"
+        },
+        "z3-bool": {
+          "budgets_proved": [
+            0,
+            0
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            16,
+            16
+          ],
+          "external_ms": [
+            81995.204181,
+            81986.346904,
+            82010.584778
+          ],
+          "internal_ms": [
+            81969.35803,
+            81961.097519,
+            81985.049242
+          ],
+          "mode": "bool",
+          "peak_rss_mib": [
+            77.7578125,
+            77.7578125,
+            77.76171875
+          ],
+          "samples": 3,
+          "solve_ms": [
+            81950.008045,
+            81941.651145,
+            81965.473971
+          ],
+          "time_is_lower_bound": true,
+          "timeouts": 0
+        },
+        "z3-int": {
+          "budgets_proved": [
+            0,
+            0
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            16,
+            16
+          ],
+          "external_ms": [
+            82214.042541,
+            82210.216944,
+            82214.428639
+          ],
+          "internal_ms": [
+            82186.961011,
+            82184.36251,
+            82189.093902
+          ],
+          "mode": "int",
+          "peak_rss_mib": [
+            97.5390625,
+            97.01953125,
+            97.59375
+          ],
+          "samples": 3,
+          "solve_ms": [
+            82165.923304,
+            82164.360614,
+            82169.848423
+          ],
+          "time_is_lower_bound": true,
+          "timeouts": 0
+        }
+      },
+      "family": "layered",
+      "optimum": [
+        31,
+        31,
+        31,
+        31,
+        31,
+        16,
+        16,
+        16,
+        31,
+        16,
+        11,
+        11,
+        31,
+        16,
+        11,
+        8
+      ],
+      "tasks": 50
+    },
+    "layered-12x5-21": {
+      "arms": {
+        "cpsat-hinted-1": {
+          "budgets_proved": [
+            0,
+            0
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            16,
+            16
+          ],
+          "external_ms": [
+            80536.74886,
+            80527.879499,
+            80569.159473
+          ],
+          "internal_ms": [
+            80475.966027,
+            80471.036166,
+            80511.391151
+          ],
+          "mode": "hinted",
+          "peak_rss_mib": [
+            114.76953125,
+            114.015625,
+            115.140625
+          ],
+          "samples": 3,
+          "solve_ms": [
+            80341.119266,
+            80336.636458,
+            80373.15359
+          ],
+          "time_is_lower_bound": true,
+          "timeouts": 0
+        },
+        "cpsat-hinted-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            5814.705957,
+            5561.145664,
+            5866.239166
+          ],
+          "internal_ms": [
+            5753.337209,
+            5493.068651,
+            5804.65576
+          ],
+          "mode": "hinted",
+          "peak_rss_mib": [
+            304.8828125,
+            293.5859375,
+            324.02734375
+          ],
+          "samples": 7,
+          "solve_ms": [
+            5619.085364,
+            5355.936763,
+            5672.01204
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0
+        },
+        "cpsat-separate-1": {
+          "budgets_proved": [
+            0,
+            0
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            16,
+            16
+          ],
+          "external_ms": [
+            80224.456749,
+            80216.776375,
+            80308.123043
+          ],
+          "internal_ms": [
+            80169.630392,
+            80159.930652,
+            80248.80841
+          ],
+          "mode": "separate",
+          "peak_rss_mib": [
+            114.08203125,
+            114.08203125,
+            114.0859375
+          ],
+          "samples": 3,
+          "solve_ms": [
+            80025.724585,
+            80014.855775,
+            80101.502145
+          ],
+          "time_is_lower_bound": true,
+          "timeouts": 0
+        },
+        "cpsat-separate-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            6286.314124,
+            6059.542716,
+            6583.627263
+          ],
+          "internal_ms": [
+            6222.175702,
+            5996.184526,
+            6521.445375
+          ],
+          "mode": "separate",
+          "peak_rss_mib": [
+            297.15234375,
+            290.703125,
+            323.53515625
+          ],
+          "samples": 7,
+          "solve_ms": [
+            6086.567134,
+            5864.558457,
+            6366.069094
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0
+        },
+        "repair-dag": {
+          "external_ms": [
+            140000.0,
+            140000.0,
+            140000.0
+          ],
+          "samples": 3,
+          "timeouts": 3
+        },
+        "surface": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "external_ms": [
+            6.343591,
+            5.901795,
+            7.502515
+          ],
+          "internal_ms": [
+            2.657066,
+            2.405537,
+            3.413674
+          ],
+          "mode": "searched",
+          "open_cells": 0,
+          "peak_rss_mib": [
+            13.33984375,
+            13.33984375,
+            13.33984375
+          ],
+          "samples": 7,
+          "states": 1,
+          "timeouts": 0
+        },
+        "surface-large": {
+          "not_run": "supplementary arm"
+        },
+        "z3-bool": {
+          "budgets_proved": [
+            0,
+            0
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            16,
+            16
+          ],
+          "external_ms": [
+            82948.216309,
+            82925.709772,
+            82955.273408
+          ],
+          "internal_ms": [
+            82922.645453,
+            82899.680405,
+            82927.52492
+          ],
+          "mode": "bool",
+          "peak_rss_mib": [
+            89.29296875,
+            89.29296875,
+            89.34375
+          ],
+          "samples": 3,
+          "solve_ms": [
+            82903.194086,
+            82880.490891,
+            82908.118646
+          ],
+          "time_is_lower_bound": true,
+          "timeouts": 0
+        },
+        "z3-int": {
+          "budgets_proved": [
+            0,
+            0
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            16,
+            16
+          ],
+          "external_ms": [
+            83623.047001,
+            83619.147122,
+            83647.319253
+          ],
+          "internal_ms": [
+            83596.911878,
+            83593.26509,
+            83619.192784
+          ],
+          "mode": "int",
+          "peak_rss_mib": [
+            116.796875,
+            116.75390625,
+            116.8125
+          ],
+          "samples": 3,
+          "solve_ms": [
+            83576.21017,
+            83572.69702,
+            83598.374858
+          ],
+          "time_is_lower_bound": true,
+          "timeouts": 0
+        }
+      },
+      "family": "layered",
+      "optimum": [
+        47,
+        41,
+        41,
+        41,
+        47,
+        24,
+        21,
+        21,
+        47,
+        24,
+        16,
+        14,
+        47,
+        24,
+        16,
+        12
+      ],
+      "tasks": 60
+    },
+    "layered-8x5-21": {
+      "arms": {
+        "cpsat-hinted-1": {
+          "budgets_proved": [
+            10,
+            10
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            6,
+            6
+          ],
+          "external_ms": [
+            42509.539793,
+            42484.693288,
+            42531.811718
+          ],
+          "internal_ms": [
+            42453.304426,
+            42427.446339,
+            42472.553266
+          ],
+          "mode": "hinted",
+          "peak_rss_mib": [
+            105.46875,
+            105.46875,
+            105.46875
+          ],
+          "samples": 3,
+          "solve_ms": [
+            42318.660097,
+            42293.80592,
+            42335.641122
+          ],
+          "time_is_lower_bound": true,
+          "timeouts": 0
+        },
+        "cpsat-hinted-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            1916.618803,
+            1841.564821,
+            2078.577212
+          ],
+          "internal_ms": [
+            1848.789845,
+            1787.264652,
+            2019.444526
+          ],
+          "mode": "hinted",
+          "peak_rss_mib": [
+            142.2265625,
+            138.1484375,
+            143.390625
+          ],
+          "samples": 7,
+          "solve_ms": [
+            1714.515738,
+            1648.261406,
+            1880.583875
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0
+        },
+        "cpsat-separate-1": {
+          "budgets_proved": [
+            10,
+            10
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            6,
+            6
+          ],
+          "external_ms": [
+            42671.167464,
+            42600.797767,
+            42844.984901
+          ],
+          "internal_ms": [
+            42616.425018,
+            42547.076681,
+            42787.708153
+          ],
+          "mode": "separate",
+          "peak_rss_mib": [
+            105.45703125,
+            105.45703125,
+            105.45703125
+          ],
+          "samples": 3,
+          "solve_ms": [
+            42486.064984,
+            42415.943886,
+            42657.160135
+          ],
+          "time_is_lower_bound": true,
+          "timeouts": 0
+        },
+        "cpsat-separate-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            2033.643015,
+            1904.673558,
+            2158.691616
+          ],
+          "internal_ms": [
+            1966.755578,
+            1842.639875,
+            2105.000057
+          ],
+          "mode": "separate",
+          "peak_rss_mib": [
+            141.5703125,
+            138.50390625,
+            143.16015625
+          ],
+          "samples": 7,
+          "solve_ms": [
+            1829.382405,
+            1683.464179,
+            1972.071633
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0
+        },
+        "repair-dag": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cells_at_state_budget": 0,
+          "external_ms": [
+            638.430532,
+            635.911478,
+            666.603554
+          ],
+          "internal_ms": [
+            634.639203,
+            631.97615,
+            662.79394
+          ],
+          "mode": "per-cell",
+          "peak_rss_mib": [
+            6.44140625,
+            6.44140625,
+            6.44140625
+          ],
+          "samples": 7,
+          "solve_ms": [
+            634.502798,
+            631.827713,
+            662.664778
+          ],
+          "timeouts": 0
+        },
+        "surface": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "external_ms": [
+            9.534833,
+            8.743299,
+            9.917711
+          ],
+          "internal_ms": [
+            6.178714,
+            5.788117,
+            6.305824
+          ],
+          "mode": "searched",
+          "open_cells": 3,
+          "peak_rss_mib": [
+            13.71484375,
+            13.71484375,
+            13.71484375
+          ],
+          "samples": 7,
+          "states": 4212,
+          "timeouts": 0
+        },
+        "surface-large": {
+          "not_run": "supplementary arm"
+        },
+        "z3-bool": {
+          "budgets_proved": [
+            1,
+            1
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            15,
+            15
+          ],
+          "external_ms": [
+            81234.430983,
+            81224.925854,
+            81251.504328
+          ],
+          "internal_ms": [
+            81209.434062,
+            81200.600146,
+            81224.328036
+          ],
+          "mode": "bool",
+          "peak_rss_mib": [
+            69.48046875,
+            69.48046875,
+            69.66796875
+          ],
+          "samples": 3,
+          "solve_ms": [
+            81189.620793,
+            81181.083564,
+            81205.306898
+          ],
+          "time_is_lower_bound": true,
+          "timeouts": 0
+        },
+        "z3-int": {
+          "budgets_proved": [
+            0,
+            0
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            16,
+            16
+          ],
+          "external_ms": [
+            81492.974774,
+            81489.859746,
+            81500.767215
+          ],
+          "internal_ms": [
+            81466.91039,
+            81464.634199,
+            81475.204672
+          ],
+          "mode": "int",
+          "peak_rss_mib": [
+            67.2890625,
+            67.2890625,
+            67.65625
+          ],
+          "samples": 3,
+          "solve_ms": [
+            81448.060543,
+            81445.746723,
+            81456.165139
+          ],
+          "time_is_lower_bound": true,
+          "timeouts": 0
+        }
+      },
+      "family": "layered",
+      "optimum": [
+        28,
+        25,
+        25,
+        25,
+        28,
+        14,
+        13,
+        13,
+        28,
+        14,
+        10,
+        9,
+        28,
+        14,
+        10,
+        8
+      ],
+      "tasks": 40
+    },
+    "random-30-13": {
+      "arms": {
+        "cpsat-hinted-1": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            2285.532411,
+            2268.387193,
+            2452.251089
+          ],
+          "internal_ms": [
+            2226.635808,
+            2217.759862,
+            2397.256308
+          ],
+          "mode": "hinted",
+          "peak_rss_mib": [
+            77.73828125,
+            77.73828125,
+            77.73828125
+          ],
+          "samples": 7,
+          "solve_ms": [
+            2092.067714,
+            2074.819644,
+            2246.8813
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0
+        },
+        "cpsat-hinted-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            931.787666,
+            894.641855,
+            1022.693653
+          ],
+          "internal_ms": [
+            879.24761,
+            833.882933,
+            958.720052
+          ],
+          "mode": "hinted",
+          "peak_rss_mib": [
+            101.05859375,
+            99.76171875,
+            102.32421875
+          ],
+          "samples": 7,
+          "solve_ms": [
+            746.576823,
+            699.406756,
+            805.796913
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0
+        },
+        "cpsat-separate-1": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            2539.756734,
+            2522.372198,
+            3017.771048
+          ],
+          "internal_ms": [
+            2486.596735,
+            2470.883679,
+            2961.529537
+          ],
+          "mode": "separate",
+          "peak_rss_mib": [
+            77.72265625,
+            77.71875,
+            77.72265625
+          ],
+          "samples": 7,
+          "solve_ms": [
+            2353.301956,
+            2334.825565,
+            2594.65118
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0
+        },
+        "cpsat-separate-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            980.136169,
+            900.763046,
+            1377.477751
+          ],
+          "internal_ms": [
+            912.804907,
+            839.057242,
+            1299.458083
+          ],
+          "mode": "separate",
+          "peak_rss_mib": [
+            101.41015625,
+            100.15625,
+            102.71875
+          ],
+          "samples": 7,
+          "solve_ms": [
+            781.291974,
+            702.069129,
+            950.85405
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0
+        },
+        "repair-dag": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cells_at_state_budget": 0,
+          "external_ms": [
+            84.019277,
+            83.118982,
+            85.242887
+          ],
+          "internal_ms": [
+            80.606286,
+            80.389823,
+            81.783174
+          ],
+          "mode": "per-cell",
+          "peak_rss_mib": [
+            2.87890625,
+            2.87890625,
+            2.87890625
+          ],
+          "samples": 7,
+          "solve_ms": [
+            80.477554,
+            80.268046,
+            81.670956
+          ],
+          "timeouts": 0
+        },
+        "surface": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "external_ms": [
+            6.240373,
+            5.961012,
+            17.753909
+          ],
+          "internal_ms": [
+            3.223338,
+            2.997808,
+            3.461171
+          ],
+          "mode": "searched",
+          "open_cells": 2,
+          "peak_rss_mib": [
+            13.33984375,
+            13.33984375,
+            13.33984375
+          ],
+          "samples": 7,
+          "states": 1207,
+          "timeouts": 0
+        },
+        "surface-large": {
+          "not_run": "supplementary arm"
+        },
+        "z3-bool": {
+          "budgets_proved": [
+            9,
+            9
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            7,
+            7
+          ],
+          "external_ms": [
+            38492.658739,
+            38491.887472,
+            39185.465538
+          ],
+          "internal_ms": [
+            38467.286462,
+            38466.368655,
+            39149.006671
+          ],
+          "mode": "bool",
+          "peak_rss_mib": [
+            62.69921875,
+            62.69921875,
+            62.88671875
+          ],
+          "samples": 3,
+          "solve_ms": [
+            38445.676548,
+            38444.826586,
+            39116.619279
+          ],
+          "time_is_lower_bound": true,
+          "timeouts": 0
+        },
+        "z3-int": {
+          "budgets_proved": [
+            9,
+            9
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            7,
+            7
+          ],
+          "external_ms": [
+            51461.627175,
+            50330.79563,
+            52204.492584
+          ],
+          "internal_ms": [
+            51436.949803,
+            50306.114693,
+            52179.538006
+          ],
+          "mode": "int",
+          "peak_rss_mib": [
+            58.3203125,
+            58.21875,
+            58.41015625
+          ],
+          "samples": 3,
+          "solve_ms": [
+            51408.440648,
+            50285.028256,
+            52159.524844
+          ],
+          "time_is_lower_bound": true,
+          "timeouts": 0
+        }
+      },
+      "family": "random",
+      "optimum": [
+        21,
+        21,
+        21,
+        21,
+        20,
+        11,
+        11,
+        11,
+        20,
+        11,
+        11,
+        11,
+        20,
+        11,
+        11,
+        11
+      ],
+      "tasks": 30
+    },
+    "random-40-3": {
+      "arms": {
+        "cpsat-hinted-1": {
+          "budgets_proved": [
+            3,
+            3
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            13,
+            13
+          ],
+          "external_ms": [
+            68763.953995,
+            68657.093847,
+            68923.62678
+          ],
+          "internal_ms": [
+            68709.076097,
+            68597.66056,
+            68864.917402
+          ],
+          "mode": "hinted",
+          "peak_rss_mib": [
+            108.90234375,
+            108.75390625,
+            109.03515625
+          ],
+          "samples": 3,
+          "solve_ms": [
+            68559.619743,
+            68465.794707,
+            68712.309086
+          ],
+          "time_is_lower_bound": true,
+          "timeouts": 0
+        },
+        "cpsat-hinted-8": {
+          "budgets_proved": [
+            14,
+            15
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            1,
+            2
+          ],
+          "external_ms": [
+            10410.757237,
+            8013.991804,
+            11426.682636
+          ],
+          "internal_ms": [
+            10354.7553,
+            7960.204915,
+            11365.944939
+          ],
+          "mode": "hinted",
+          "peak_rss_mib": [
+            191.07421875,
+            188.92578125,
+            191.2734375
+          ],
+          "samples": 3,
+          "solve_ms": [
+            10215.828218,
+            7827.272482,
+            11227.81088
+          ],
+          "time_is_lower_bound": true,
+          "timeouts": 0
+        },
+        "cpsat-separate-1": {
+          "budgets_proved": [
+            3,
+            3
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            13,
+            13
+          ],
+          "external_ms": [
+            70543.897557,
+            70391.028013,
+            70550.517116
+          ],
+          "internal_ms": [
+            70489.142781,
+            70336.587921,
+            70495.362201
+          ],
+          "mode": "separate",
+          "peak_rss_mib": [
+            109.95703125,
+            109.93359375,
+            109.97265625
+          ],
+          "samples": 3,
+          "solve_ms": [
+            70338.572292,
+            70191.923474,
+            70347.689583
+          ],
+          "time_is_lower_bound": true,
+          "timeouts": 0
+        },
+        "cpsat-separate-8": {
+          "budgets_proved": [
+            15,
+            15
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            1,
+            1
+          ],
+          "external_ms": [
+            9209.902591,
+            7572.698294,
+            10312.536735
+          ],
+          "internal_ms": [
+            9148.88703,
+            7517.707838,
+            10251.041434
+          ],
+          "mode": "separate",
+          "peak_rss_mib": [
+            193.14453125,
+            190.71484375,
+            196.4296875
+          ],
+          "samples": 3,
+          "solve_ms": [
+            9017.313537,
+            7371.974628,
+            10079.745448
+          ],
+          "time_is_lower_bound": true,
+          "timeouts": 0
+        },
+        "repair-dag": {
+          "budgets_proved": [
+            0,
+            0
+          ],
+          "cells_at_state_budget": 16,
+          "external_ms": [
+            41557.919042,
+            41079.042549,
+            44093.297495
+          ],
+          "internal_ms": [
+            41554.390245,
+            41075.319458,
+            44089.372154
+          ],
+          "mode": "per-cell",
+          "peak_rss_mib": [
+            35.29296875,
+            35.29296875,
+            35.29296875
+          ],
+          "samples": 3,
+          "solve_ms": [
+            41554.196673,
+            41075.165563,
+            44089.18035
+          ],
+          "timeouts": 0
+        },
+        "surface": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "external_ms": [
+            224.744836,
+            221.907812,
+            298.216154
+          ],
+          "internal_ms": [
+            220.989751,
+            217.850658,
+            292.033898
+          ],
+          "mode": "searched",
+          "open_cells": 3,
+          "peak_rss_mib": [
+            19.90234375,
+            19.90234375,
+            19.90234375
+          ],
+          "samples": 7,
+          "states": 78832,
+          "timeouts": 0
+        },
+        "surface-large": {
+          "not_run": "supplementary arm"
+        },
+        "z3-bool": {
+          "budgets_proved": [
+            1,
+            1
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            15,
+            15
+          ],
+          "external_ms": [
+            78719.10406,
+            78687.396466,
+            79137.177627
+          ],
+          "internal_ms": [
+            78693.055957,
+            78659.308003,
+            79107.746776
+          ],
+          "mode": "bool",
+          "peak_rss_mib": [
+            70.17578125,
+            70.11328125,
+            70.31640625
+          ],
+          "samples": 3,
+          "solve_ms": [
+            78672.168,
+            78638.996217,
+            79085.551721
+          ],
+          "time_is_lower_bound": true,
+          "timeouts": 0
+        },
+        "z3-int": {
+          "budgets_proved": [
+            0,
+            0
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            16,
+            16
+          ],
+          "external_ms": [
+            81573.31701,
+            81571.466241,
+            81631.409721
+          ],
+          "internal_ms": [
+            81547.587809,
+            81544.987493,
+            81604.872153
+          ],
+          "mode": "int",
+          "peak_rss_mib": [
+            67.21875,
+            67.02734375,
+            67.23828125
+          ],
+          "samples": 3,
+          "solve_ms": [
+            81526.390775,
+            81524.550214,
+            81584.585627
+          ],
+          "time_is_lower_bound": true,
+          "timeouts": 0
+        }
+      },
+      "family": "random",
+      "optimum": [
+        29,
+        28,
+        28,
+        28,
+        28,
+        15,
+        14,
+        14,
+        28,
+        14,
+        10,
+        10,
+        28,
+        14,
+        10,
+        8
+      ],
+      "tasks": 40
+    },
+    "random-48-11": {
+      "arms": {
+        "cpsat-hinted-1": {
+          "budgets_proved": [
+            4,
+            4
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            12,
+            12
+          ],
+          "external_ms": [
+            61410.418528,
+            61186.317715,
+            61509.536613
+          ],
+          "internal_ms": [
+            61354.542227,
+            61129.877194,
+            61454.996626
+          ],
+          "mode": "hinted",
+          "peak_rss_mib": [
+            109.44921875,
+            108.1484375,
+            109.7734375
+          ],
+          "samples": 3,
+          "solve_ms": [
+            61224.200471,
+            60994.820656,
+            61320.174514
+          ],
+          "time_is_lower_bound": true,
+          "timeouts": 0
+        },
+        "cpsat-hinted-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            2968.556185,
+            2924.571283,
+            3096.371355
+          ],
+          "internal_ms": [
+            2908.904878,
+            2856.619694,
+            3040.0787
+          ],
+          "mode": "hinted",
+          "peak_rss_mib": [
+            187.40234375,
+            176.65625,
+            191.703125
+          ],
+          "samples": 7,
+          "solve_ms": [
+            2773.936128,
+            2635.287256,
+            2904.701342
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0
+        },
+        "cpsat-separate-1": {
+          "budgets_proved": [
+            4,
+            4
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            12,
+            12
+          ],
+          "external_ms": [
+            60631.565044,
+            60621.387002,
+            60643.940551
+          ],
+          "internal_ms": [
+            60577.682132,
+            60567.268762,
+            60588.713224
+          ],
+          "mode": "separate",
+          "peak_rss_mib": [
+            108.9921875,
+            108.97265625,
+            109.0703125
+          ],
+          "samples": 3,
+          "solve_ms": [
+            60440.133258,
+            60423.004711,
+            60452.21197
+          ],
+          "time_is_lower_bound": true,
+          "timeouts": 0
+        },
+        "cpsat-separate-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            3262.047801,
+            3117.074703,
+            3319.348863
+          ],
+          "internal_ms": [
+            3203.06604,
+            3053.590691,
+            3260.896878
+          ],
+          "mode": "separate",
+          "peak_rss_mib": [
+            188.484375,
+            179.171875,
+            190.05859375
+          ],
+          "samples": 7,
+          "solve_ms": [
+            3041.74221,
+            2912.885903,
+            3099.653631
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0
+        },
+        "repair-dag": {
+          "budgets_proved": [
+            0,
+            0
+          ],
+          "cells_at_state_budget": 16,
+          "external_ms": [
+            57695.831047,
+            57668.470753,
+            57830.911005
+          ],
+          "internal_ms": [
+            57692.277682,
+            57663.467319,
+            57827.731135
+          ],
+          "mode": "per-cell",
+          "peak_rss_mib": [
+            68.29296875,
+            68.29296875,
+            68.29296875
+          ],
+          "samples": 3,
+          "solve_ms": [
+            57692.122163,
+            57663.123338,
+            57827.582702
+          ],
+          "timeouts": 0
+        },
+        "surface": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "external_ms": [
+            82.906258,
+            81.82395,
+            84.257179
+          ],
+          "internal_ms": [
+            79.483434,
+            77.958004,
+            80.35743
+          ],
+          "mode": "searched",
+          "open_cells": 1,
+          "peak_rss_mib": [
+            15.77734375,
+            15.77734375,
+            15.77734375
+          ],
+          "samples": 7,
+          "states": 30403,
+          "timeouts": 0
+        },
+        "surface-large": {
+          "not_run": "supplementary arm"
+        },
+        "z3-bool": {
+          "budgets_proved": [
+            1,
+            1
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            15,
+            15
+          ],
+          "external_ms": [
+            81248.818325,
+            81232.789701,
+            81396.66355
+          ],
+          "internal_ms": [
+            81223.845548,
+            81206.957983,
+            81370.739704
+          ],
+          "mode": "bool",
+          "peak_rss_mib": [
+            75.71484375,
+            75.56640625,
+            75.90234375
+          ],
+          "samples": 3,
+          "solve_ms": [
+            81204.535374,
+            81187.584359,
+            81351.186629
+          ],
+          "time_is_lower_bound": true,
+          "timeouts": 0
+        },
+        "z3-int": {
+          "budgets_proved": [
+            0,
+            0
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            16,
+            16
+          ],
+          "external_ms": [
+            82176.27292,
+            82174.354333,
+            82183.40032
+          ],
+          "internal_ms": [
+            82149.283851,
+            82148.683285,
+            82158.481382
+          ],
+          "mode": "int",
+          "peak_rss_mib": [
+            93.16796875,
+            93.16796875,
+            93.20703125
+          ],
+          "samples": 3,
+          "solve_ms": [
+            82128.262119,
+            82127.867222,
+            82137.547293
+          ],
+          "time_is_lower_bound": true,
+          "timeouts": 0
+        }
+      },
+      "family": "random",
+      "optimum": [
+        34,
+        29,
+        29,
+        29,
+        34,
+        17,
+        15,
+        15,
+        34,
+        17,
+        13,
+        11,
+        34,
+        17,
+        13,
+        11
+      ],
+      "tasks": 48
+    },
+    "random-56-12": {
+      "arms": {
+        "cpsat-hinted-1": {
+          "budgets_proved": [
+            2,
+            2
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            14,
+            14
+          ],
+          "external_ms": [
+            74336.833215,
+            74256.437723,
+            74387.165813
+          ],
+          "internal_ms": [
+            74283.127618,
+            74203.377721,
+            74333.007148
+          ],
+          "mode": "hinted",
+          "peak_rss_mib": [
+            114.25390625,
+            114.25390625,
+            114.44140625
+          ],
+          "samples": 3,
+          "solve_ms": [
+            74145.639456,
+            74069.364732,
+            74197.053277
+          ],
+          "time_is_lower_bound": true,
+          "timeouts": 0
+        },
+        "cpsat-hinted-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            5497.787642,
+            5215.956321,
+            5901.61144
+          ],
+          "internal_ms": [
+            5434.860049,
+            5156.728883,
+            5839.934353
+          ],
+          "mode": "hinted",
+          "peak_rss_mib": [
+            258.21484375,
+            236.36328125,
+            261.875
+          ],
+          "samples": 7,
+          "solve_ms": [
+            5299.73405,
+            5019.420226,
+            5707.29827
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0
+        },
+        "cpsat-separate-1": {
+          "budgets_proved": [
+            2,
+            2
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            14,
+            14
+          ],
+          "external_ms": [
+            73616.386172,
+            73610.165704,
+            73653.6321
+          ],
+          "internal_ms": [
+            73560.871689,
+            73558.172774,
+            73598.78228
+          ],
+          "mode": "separate",
+          "peak_rss_mib": [
+            105.4140625,
+            105.0390625,
+            105.4140625
+          ],
+          "samples": 3,
+          "solve_ms": [
+            73430.630042,
+            73428.621355,
+            73454.49381
+          ],
+          "time_is_lower_bound": true,
+          "timeouts": 0
+        },
+        "cpsat-separate-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            5940.154684,
+            5609.768881,
+            7067.350311
+          ],
+          "internal_ms": [
+            5870.508708,
+            5550.001758,
+            6953.022588
+          ],
+          "mode": "separate",
+          "peak_rss_mib": [
+            252.95703125,
+            237.58203125,
+            261.04296875
+          ],
+          "samples": 7,
+          "solve_ms": [
+            5735.780678,
+            5418.014042,
+            6822.164007
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0
+        },
+        "repair-dag": {
+          "budgets_proved": [
+            0,
+            0
+          ],
+          "cells_at_state_budget": 16,
+          "external_ms": [
+            47484.366685,
+            47480.218239,
+            47645.862336
+          ],
+          "internal_ms": [
+            47481.305197,
+            47476.592932,
+            47641.870899
+          ],
+          "mode": "per-cell",
+          "peak_rss_mib": [
+            68.29296875,
+            68.29296875,
+            68.29296875
+          ],
+          "samples": 3,
+          "solve_ms": [
+            47481.143649,
+            47476.439016,
+            47641.708597
+          ],
+          "timeouts": 0
+        },
+        "surface": {
+          "budgets_proved": [
+            13,
+            13
+          ],
+          "external_ms": [
+            733.37213,
+            727.277753,
+            754.267986
+          ],
+          "internal_ms": [
+            729.559023,
+            723.333051,
+            750.285495
+          ],
+          "mode": "stopped",
+          "open_cells": 3,
+          "peak_rss_mib": [
+            35.27734375,
+            35.27734375,
+            35.27734375
+          ],
+          "samples": 7,
+          "states": 262144,
+          "timeouts": 0
+        },
+        "surface-large": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "external_ms": [
+            814.519246,
+            814.470831,
+            872.508618
+          ],
+          "internal_ms": [
+            810.936727,
+            809.55162,
+            867.360794
+          ],
+          "mode": "searched",
+          "open_cells": 3,
+          "peak_rss_mib": [
+            201.96484375,
+            201.96484375,
+            201.96484375
+          ],
+          "samples": 3,
+          "states": 283039,
+          "timeouts": 0
+        },
+        "z3-bool": {
+          "budgets_proved": [
+            0,
+            0
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            16,
+            16
+          ],
+          "external_ms": [
+            82552.856911,
+            82551.84266,
+            82570.942002
+          ],
+          "internal_ms": [
+            82526.347311,
+            82525.902249,
+            82544.558974
+          ],
+          "mode": "bool",
+          "peak_rss_mib": [
+            84.51171875,
+            84.36328125,
+            84.7421875
+          ],
+          "samples": 3,
+          "solve_ms": [
+            82506.889488,
+            82506.273205,
+            82523.095419
+          ],
+          "time_is_lower_bound": true,
+          "timeouts": 0
+        },
+        "z3-int": {
+          "budgets_proved": [
+            0,
+            0
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            16,
+            16
+          ],
+          "external_ms": [
+            83037.371179,
+            83034.313995,
+            83047.613303
+          ],
+          "internal_ms": [
+            83010.769639,
+            83006.615612,
+            83019.485909
+          ],
+          "mode": "int",
+          "peak_rss_mib": [
+            106.4921875,
+            106.23046875,
+            107.03515625
+          ],
+          "samples": 3,
+          "solve_ms": [
+            82989.306244,
+            82986.737725,
+            82999.49169
+          ],
+          "time_is_lower_bound": true,
+          "timeouts": 0
+        }
+      },
+      "family": "random",
+      "optimum": [
+        39,
+        39,
+        39,
+        39,
+        38,
+        20,
+        20,
+        20,
+        38,
+        19,
+        14,
+        13,
+        38,
+        19,
+        13,
+        11
+      ],
+      "tasks": 56
+    },
+    "random-60-11": {
+      "arms": {
+        "cpsat-hinted-1": {
+          "budgets_proved": [
+            0,
+            0
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            16,
+            16
+          ],
+          "external_ms": [
+            80350.259248,
+            80347.656465,
+            80354.041588
+          ],
+          "internal_ms": [
+            80294.467773,
+            80288.803233,
+            80295.250552
+          ],
+          "mode": "hinted",
+          "peak_rss_mib": [
+            113.50390625,
+            111.81640625,
+            114.62890625
+          ],
+          "samples": 3,
+          "solve_ms": [
+            80160.147168,
+            80158.167685,
+            80162.027454
+          ],
+          "time_is_lower_bound": true,
+          "timeouts": 0
+        },
+        "cpsat-hinted-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            5675.170459,
+            5449.977233,
+            6250.273578
+          ],
+          "internal_ms": [
+            5613.087905,
+            5386.456112,
+            6176.626269
+          ],
+          "mode": "hinted",
+          "peak_rss_mib": [
+            321.2890625,
+            306.5,
+            323.82421875
+          ],
+          "samples": 7,
+          "solve_ms": [
+            5478.370993,
+            5246.110188,
+            6042.603093
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0
+        },
+        "cpsat-separate-1": {
+          "budgets_proved": [
+            0,
+            0
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            16,
+            16
+          ],
+          "external_ms": [
+            80269.423597,
+            80259.475988,
+            80274.162865
+          ],
+          "internal_ms": [
+            80213.156256,
+            80203.749171,
+            80217.519286
+          ],
+          "mode": "separate",
+          "peak_rss_mib": [
+            115.60546875,
+            112.23046875,
+            116.16796875
+          ],
+          "samples": 3,
+          "solve_ms": [
+            80077.725848,
+            80073.231097,
+            80081.773515
+          ],
+          "time_is_lower_bound": true,
+          "timeouts": 0
+        },
+        "cpsat-separate-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            5960.263796,
+            5636.947765,
+            6301.558183
+          ],
+          "internal_ms": [
+            5896.310029,
+            5575.241873,
+            6237.956382
+          ],
+          "mode": "separate",
+          "peak_rss_mib": [
+            321.25390625,
+            303.38671875,
+            327.0703125
+          ],
+          "samples": 7,
+          "solve_ms": [
+            5763.620934,
+            5440.563895,
+            6104.971694
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0
+        },
+        "repair-dag": {
+          "external_ms": [
+            140000.0,
+            140000.0,
+            140000.0
+          ],
+          "samples": 3,
+          "timeouts": 3
+        },
+        "surface": {
+          "budgets_proved": [
+            12,
+            12
+          ],
+          "external_ms": [
+            695.572397,
+            685.024848,
+            726.339329
+          ],
+          "internal_ms": [
+            691.478801,
+            681.449519,
+            723.540247
+          ],
+          "mode": "stopped",
+          "open_cells": 4,
+          "peak_rss_mib": [
+            35.27734375,
+            35.27734375,
+            35.27734375
+          ],
+          "samples": 7,
+          "states": 262144,
+          "timeouts": 0
+        },
+        "surface-large": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "external_ms": [
+            85410.182476,
+            85334.125008,
+            85412.381464
+          ],
+          "internal_ms": [
+            85406.265313,
+            85330.33362,
+            85408.308047
+          ],
+          "mode": "searched",
+          "open_cells": 4,
+          "peak_rss_mib": [
+            480.40234375,
+            480.40234375,
+            480.40234375
+          ],
+          "samples": 3,
+          "states": 3599772,
+          "timeouts": 0
+        },
+        "z3-bool": {
+          "budgets_proved": [
+            0,
+            0
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            16,
+            16
+          ],
+          "external_ms": [
+            82897.55623,
+            82897.271334,
+            82904.938148
+          ],
+          "internal_ms": [
+            82870.580194,
+            82870.251268,
+            82877.913037
+          ],
+          "mode": "bool",
+          "peak_rss_mib": [
+            88.734375,
+            88.64453125,
+            88.765625
+          ],
+          "samples": 3,
+          "solve_ms": [
+            82851.306748,
+            82850.975579,
+            82858.844505
+          ],
+          "time_is_lower_bound": true,
+          "timeouts": 0
+        },
+        "z3-int": {
+          "budgets_proved": [
+            0,
+            0
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            16,
+            16
+          ],
+          "external_ms": [
+            83424.20668,
+            83421.844215,
+            83475.241094
+          ],
+          "internal_ms": [
+            83396.877963,
+            83395.135219,
+            83449.645713
+          ],
+          "mode": "int",
+          "peak_rss_mib": [
+            116.375,
+            116.26171875,
+            116.4765625
+          ],
+          "samples": 3,
+          "solve_ms": [
+            83375.671616,
+            83374.907621,
+            83429.936949
+          ],
+          "time_is_lower_bound": true,
+          "timeouts": 0
+        }
+      },
+      "family": "random",
+      "optimum": [
+        42,
+        40,
+        40,
+        40,
+        42,
+        21,
+        20,
+        20,
+        42,
+        21,
+        14,
+        14,
+        42,
+        21,
+        14,
+        11
+      ],
+      "tasks": 60
+    },
+    "rollout-1x12": {
+      "arms": {
+        "cpsat-hinted-1": {
+          "budgets_proved": [
+            8,
+            8
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            8,
+            8
+          ],
+          "external_ms": [
+            56406.939717,
+            55456.465424,
+            56607.459798
+          ],
+          "internal_ms": [
+            56349.078829,
+            55401.270711,
+            56520.629548
+          ],
+          "mode": "hinted",
+          "peak_rss_mib": [
+            107.28515625,
+            102.41796875,
+            110.35546875
+          ],
+          "samples": 3,
+          "solve_ms": [
+            56095.899069,
+            55252.446157,
+            56190.257664
+          ],
+          "time_is_lower_bound": true,
+          "timeouts": 0
+        },
+        "cpsat-hinted-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            670.735185,
+            657.141202,
+            724.610979
+          ],
+          "internal_ms": [
+            619.225796,
+            598.209095,
+            670.16147
+          ],
+          "mode": "hinted",
+          "peak_rss_mib": [
+            100.34375,
+            99.92578125,
+            100.9609375
+          ],
+          "samples": 7,
+          "solve_ms": [
+            478.495395,
+            464.863054,
+            533.742791
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0
+        },
+        "cpsat-separate-1": {
+          "budgets_proved": [
+            8,
+            8
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            8,
+            8
+          ],
+          "external_ms": [
+            53662.332429,
+            51594.601094,
+            53770.672958
+          ],
+          "internal_ms": [
+            53553.384948,
+            51542.341106,
+            53604.977824
+          ],
+          "mode": "separate",
+          "peak_rss_mib": [
+            110.69140625,
+            107.69140625,
+            110.80859375
+          ],
+          "samples": 3,
+          "solve_ms": [
+            53200.486343,
+            51408.719645,
+            53458.43657
+          ],
+          "time_is_lower_bound": true,
+          "timeouts": 0
+        },
+        "cpsat-separate-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            766.301236,
+            703.48593,
+            959.707037
+          ],
+          "internal_ms": [
+            710.844179,
+            649.513717,
+            857.866612
+          ],
+          "mode": "separate",
+          "peak_rss_mib": [
+            101.44140625,
+            100.23046875,
+            102.15234375
+          ],
+          "samples": 7,
+          "solve_ms": [
+            562.804229,
+            518.153685,
+            647.836419
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0
+        },
+        "repair-dag": {
+          "external_ms": [
+            140000.0,
+            140000.0,
+            140000.0
+          ],
+          "samples": 3,
+          "timeouts": 3
+        },
+        "surface": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "external_ms": [
+            5.503394,
+            5.21889,
+            14.561628
+          ],
+          "internal_ms": [
+            2.469289,
+            2.270178,
+            2.616756
+          ],
+          "mode": "searched",
+          "open_cells": 0,
+          "peak_rss_mib": [
+            13.3359375,
+            13.33203125,
+            13.33984375
+          ],
+          "samples": 7,
+          "states": 1,
+          "timeouts": 0
+        },
+        "surface-large": {
+          "not_run": "supplementary arm"
+        },
+        "z3-bool": {
+          "not_run": "bound by the time limit on rollout-1x6"
+        },
+        "z3-int": {
+          "not_run": "bound by the time limit on rollout-1x6"
+        }
+      },
+      "family": "rollout",
+      "optimum": [
+        19,
+        15,
+        15,
+        15,
+        19,
+        11,
+        9,
+        9,
+        19,
+        11,
+        8,
+        7,
+        19,
+        11,
+        8,
+        7
+      ],
+      "tasks": 31
+    },
+    "rollout-1x18": {
+      "arms": {
+        "cpsat-hinted-1": {
+          "not_run": "bound by the time limit on rollout-1x12"
+        },
+        "cpsat-hinted-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            867.68319,
+            814.878002,
+            898.34017
+          ],
+          "internal_ms": [
+            804.685949,
+            759.068383,
+            843.154359
+          ],
+          "mode": "hinted",
+          "peak_rss_mib": [
+            115.359375,
+            114.25,
+            117.24609375
+          ],
+          "samples": 7,
+          "solve_ms": [
+            663.292562,
+            625.983817,
+            704.711899
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0
+        },
+        "cpsat-separate-1": {
+          "not_run": "bound by the time limit on rollout-1x12"
+        },
+        "cpsat-separate-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            881.704507,
+            851.870253,
+            947.581383
+          ],
+          "internal_ms": [
+            827.778743,
+            799.788,
+            880.288799
+          ],
+          "mode": "separate",
+          "peak_rss_mib": [
+            115.19921875,
+            113.19140625,
+            117.953125
+          ],
+          "samples": 7,
+          "solve_ms": [
+            693.850397,
+            663.68178,
+            747.520133
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0
+        },
+        "repair-dag": {
+          "not_run": "bound by the time limit on rollout-1x12"
+        },
+        "surface": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "external_ms": [
+            6.055008,
+            5.341373,
+            6.621358
+          ],
+          "internal_ms": [
+            2.608782,
+            2.396547,
+            2.996351
+          ],
+          "mode": "searched",
+          "open_cells": 0,
+          "peak_rss_mib": [
+            13.3359375,
+            13.3359375,
+            13.3359375
+          ],
+          "samples": 7,
+          "states": 1,
+          "timeouts": 0
+        },
+        "surface-large": {
+          "not_run": "supplementary arm"
+        },
+        "z3-bool": {
+          "not_run": "bound by the time limit on rollout-1x6"
+        },
+        "z3-int": {
+          "not_run": "bound by the time limit on rollout-1x6"
+        }
+      },
+      "family": "rollout",
+      "optimum": [
+        26,
+        21,
+        21,
+        21,
+        26,
+        14,
+        12,
+        12,
+        26,
+        14,
+        10,
+        9,
+        26,
+        14,
+        10,
+        8
+      ],
+      "tasks": 43
+    },
+    "rollout-1x2": {
+      "arms": {
+        "cpsat-hinted-1": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            228.233966,
+            226.729834,
+            229.67563
+          ],
+          "internal_ms": [
+            176.306828,
+            174.543704,
+            178.876564
+          ],
+          "mode": "hinted",
+          "peak_rss_mib": [
+            74.015625,
+            74.015625,
+            74.015625
+          ],
+          "samples": 7,
+          "solve_ms": [
+            45.868474,
+            45.204937,
+            46.251658
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0
+        },
+        "cpsat-hinted-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            266.330575,
+            257.592612,
+            288.478654
+          ],
+          "internal_ms": [
+            209.674541,
+            206.723345,
+            225.977773
+          ],
+          "mode": "hinted",
+          "peak_rss_mib": [
+            77.6875,
+            77.4140625,
+            78.15234375
+          ],
+          "samples": 7,
+          "solve_ms": [
+            74.579357,
+            72.195474,
+            78.593882
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0
+        },
+        "cpsat-separate-1": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            233.974036,
+            229.039556,
+            247.533669
+          ],
+          "internal_ms": [
+            180.820454,
+            178.058,
+            193.735016
+          ],
+          "mode": "separate",
+          "peak_rss_mib": [
+            74.01171875,
+            74.01171875,
+            74.01171875
+          ],
+          "samples": 7,
+          "solve_ms": [
+            48.81897,
+            48.466574,
+            50.174324
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0
+        },
+        "cpsat-separate-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            269.977126,
+            263.083969,
+            296.741431
+          ],
+          "internal_ms": [
+            213.513731,
+            211.238524,
+            236.104624
+          ],
+          "mode": "separate",
+          "peak_rss_mib": [
+            77.51171875,
+            77.0078125,
+            78.1875
+          ],
+          "samples": 7,
+          "solve_ms": [
+            79.622126,
+            76.702189,
+            79.90398
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0
+        },
+        "repair-dag": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cells_at_state_budget": 0,
+          "external_ms": [
+            3.811318,
+            3.282403,
+            4.464614
+          ],
+          "internal_ms": [
+            0.87486,
+            0.846486,
+            1.215133
+          ],
+          "mode": "per-cell",
+          "peak_rss_mib": [
+            2.48828125,
+            2.48828125,
+            2.48828125
+          ],
+          "samples": 7,
+          "solve_ms": [
+            0.747072,
+            0.729739,
+            0.951361
+          ],
+          "timeouts": 0
+        },
+        "surface": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "external_ms": [
+            6.375734,
+            5.329145,
+            6.874994
+          ],
+          "internal_ms": [
+            2.305874,
+            2.231656,
+            2.896754
+          ],
+          "mode": "searched",
+          "open_cells": 0,
+          "peak_rss_mib": [
+            13.33984375,
+            13.33984375,
+            13.33984375
+          ],
+          "samples": 7,
+          "states": 1,
+          "timeouts": 0
+        },
+        "surface-large": {
+          "not_run": "supplementary arm"
+        },
+        "z3-bool": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            718.658947,
+            707.543947,
+            753.088498
+          ],
+          "internal_ms": [
+            693.175848,
+            681.451002,
+            729.500248
+          ],
+          "mode": "bool",
+          "peak_rss_mib": [
+            42.86328125,
+            42.86328125,
+            42.86328125
+          ],
+          "samples": 7,
+          "solve_ms": [
+            673.746777,
+            662.15211,
+            710.239848
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0
+        },
+        "z3-int": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            886.356331,
+            871.391542,
+            895.847547
+          ],
+          "internal_ms": [
+            859.74987,
+            845.966881,
+            869.741508
+          ],
+          "mode": "int",
+          "peak_rss_mib": [
+            43.19140625,
+            43.19140625,
+            43.328125
+          ],
+          "samples": 7,
+          "solve_ms": [
+            839.141649,
+            826.633294,
+            850.39633
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0
+        }
+      },
+      "family": "rollout",
+      "optimum": [
+        9,
+        5,
+        5,
+        5,
+        9,
+        5,
+        4,
+        4,
+        9,
+        5,
+        4,
+        4,
+        9,
+        5,
+        4,
+        4
+      ],
+      "tasks": 11
+    },
+    "rollout-1x6": {
+      "arms": {
+        "cpsat-hinted-1": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            957.948593,
+            950.405845,
+            959.624173
+          ],
+          "internal_ms": [
+            907.147331,
+            902.299903,
+            909.28878
+          ],
+          "mode": "hinted",
+          "peak_rss_mib": [
+            76.02734375,
+            76.0234375,
+            76.02734375
+          ],
+          "samples": 7,
+          "solve_ms": [
+            775.689677,
+            773.450921,
+            777.916199
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0
+        },
+        "cpsat-hinted-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            405.840624,
+            398.995707,
+            490.766117
+          ],
+          "internal_ms": [
+            348.016234,
+            337.193919,
+            433.341972
+          ],
+          "mode": "hinted",
+          "peak_rss_mib": [
+            87.0859375,
+            86.64453125,
+            88.03125
+          ],
+          "samples": 7,
+          "solve_ms": [
+            213.892485,
+            203.618451,
+            220.636717
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0
+        },
+        "cpsat-separate-1": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            757.590783,
+            747.200843,
+            761.801364
+          ],
+          "internal_ms": [
+            704.382298,
+            697.601711,
+            709.216902
+          ],
+          "mode": "separate",
+          "peak_rss_mib": [
+            76.0234375,
+            76.01953125,
+            76.0234375
+          ],
+          "samples": 7,
+          "solve_ms": [
+            566.834174,
+            563.344764,
+            571.18561
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0
+        },
+        "cpsat-separate-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            412.17966,
+            393.167683,
+            520.097953
+          ],
+          "internal_ms": [
+            350.448494,
+            337.328119,
+            439.206213
+          ],
+          "mode": "separate",
+          "peak_rss_mib": [
+            87.13671875,
+            86.4375,
+            87.67578125
+          ],
+          "samples": 7,
+          "solve_ms": [
+            217.903595,
+            206.308251,
+            231.056685
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0
+        },
+        "repair-dag": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cells_at_state_budget": 0,
+          "external_ms": [
+            206.13546,
+            204.97043,
+            224.10741
+          ],
+          "internal_ms": [
+            202.848268,
+            201.081928,
+            221.581606
+          ],
+          "mode": "per-cell",
+          "peak_rss_mib": [
+            3.29296875,
+            3.29296875,
+            3.29296875
+          ],
+          "samples": 7,
+          "solve_ms": [
+            202.720902,
+            200.79205,
+            221.454953
+          ],
+          "timeouts": 0
+        },
+        "surface": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "external_ms": [
+            5.434401,
+            5.257151,
+            6.66904
+          ],
+          "internal_ms": [
+            2.527548,
+            2.294424,
+            2.782402
+          ],
+          "mode": "searched",
+          "open_cells": 0,
+          "peak_rss_mib": [
+            13.33984375,
+            13.33984375,
+            13.33984375
+          ],
+          "samples": 7,
+          "states": 1,
+          "timeouts": 0
+        },
+        "surface-large": {
+          "not_run": "supplementary arm"
+        },
+        "z3-bool": {
+          "budgets_proved": [
+            12,
+            12
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            4,
+            4
+          ],
+          "external_ms": [
+            22340.968718,
+            22330.985786,
+            22353.106633
+          ],
+          "internal_ms": [
+            22315.815644,
+            22304.973673,
+            22327.864884
+          ],
+          "mode": "bool",
+          "peak_rss_mib": [
+            55.17578125,
+            54.9140625,
+            55.33984375
+          ],
+          "samples": 3,
+          "solve_ms": [
+            22295.770694,
+            22284.536532,
+            22308.299044
+          ],
+          "time_is_lower_bound": true,
+          "timeouts": 0
+        },
+        "z3-int": {
+          "budgets_proved": [
+            15,
+            15
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            1,
+            1
+          ],
+          "external_ms": [
+            20537.71591,
+            20499.831675,
+            20582.176893
+          ],
+          "internal_ms": [
+            20512.845281,
+            20475.838943,
+            20553.791539
+          ],
+          "mode": "int",
+          "peak_rss_mib": [
+            50.42578125,
+            50.42578125,
+            50.42578125
+          ],
+          "samples": 3,
+          "solve_ms": [
+            20492.487369,
+            20456.196511,
+            20533.454824
+          ],
+          "time_is_lower_bound": true,
+          "timeouts": 0
+        }
+      },
+      "family": "rollout",
+      "optimum": [
+        13,
+        9,
+        9,
+        9,
+        13,
+        7,
+        6,
+        6,
+        13,
+        7,
+        5,
+        5,
+        13,
+        7,
+        5,
+        5
+      ],
+      "tasks": 19
+    },
+    "rollout-2x10": {
+      "arms": {
+        "cpsat-hinted-1": {
+          "not_run": "bound by the time limit on rollout-2x8"
+        },
+        "cpsat-hinted-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            1212.106081,
+            1173.610873,
+            1354.655328
+          ],
+          "internal_ms": [
+            1151.31591,
+            1114.628928,
+            1296.174295
+          ],
+          "mode": "hinted",
+          "peak_rss_mib": [
+            128.421875,
+            125.9296875,
+            132.53515625
+          ],
+          "samples": 7,
+          "solve_ms": [
+            1017.242904,
+            977.214911,
+            1111.320452
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0
+        },
+        "cpsat-separate-1": {
+          "not_run": "bound by the time limit on rollout-2x8"
+        },
+        "cpsat-separate-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            1721.908253,
+            1472.438808,
+            2398.604945
+          ],
+          "internal_ms": [
+            1668.530137,
+            1389.809696,
+            2342.472494
+          ],
+          "mode": "separate",
+          "peak_rss_mib": [
+            130.4296875,
+            128.9609375,
+            133.56640625
+          ],
+          "samples": 7,
+          "solve_ms": [
+            1533.330851,
+            1254.12856,
+            2208.269459
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0
+        },
+        "repair-dag": {
+          "not_run": "bound by the time limit on rollout-2x8"
+        },
+        "surface": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "external_ms": [
+            19.61344,
+            18.859628,
+            21.833001
+          ],
+          "internal_ms": [
+            16.197463,
+            16.016326,
+            18.88311
+          ],
+          "mode": "searched",
+          "open_cells": 2,
+          "peak_rss_mib": [
+            13.8984375,
+            13.8984375,
+            13.8984375
+          ],
+          "samples": 7,
+          "states": 7006,
+          "timeouts": 0
+        },
+        "surface-large": {
+          "not_run": "supplementary arm"
+        },
+        "z3-bool": {
+          "not_run": "bound by the time limit on rollout-2x8"
+        },
+        "z3-int": {
+          "not_run": "bound by the time limit on rollout-2x8"
+        }
+      },
+      "family": "rollout",
+      "optimum": [
+        32,
+        21,
+        21,
+        21,
+        32,
+        16,
+        11,
+        11,
+        32,
+        16,
+        11,
+        9,
+        32,
+        16,
+        11,
+        8
+      ],
+      "tasks": 52
+    },
+    "rollout-2x12": {
+      "arms": {
+        "cpsat-hinted-1": {
+          "not_run": "bound by the time limit on rollout-2x8"
+        },
+        "cpsat-hinted-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            1616.934705,
+            1555.781539,
+            1758.843853
+          ],
+          "internal_ms": [
+            1560.717822,
+            1493.180248,
+            1696.433107
+          ],
+          "mode": "hinted",
+          "peak_rss_mib": [
+            152.71875,
+            150.1328125,
+            155.41015625
+          ],
+          "samples": 7,
+          "solve_ms": [
+            1426.247377,
+            1357.359845,
+            1511.419482
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0
+        },
+        "cpsat-separate-1": {
+          "not_run": "bound by the time limit on rollout-2x8"
+        },
+        "cpsat-separate-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            1702.107506,
+            1647.306175,
+            2027.673017
+          ],
+          "internal_ms": [
+            1647.944439,
+            1591.923432,
+            1965.618393
+          ],
+          "mode": "separate",
+          "peak_rss_mib": [
+            152.71484375,
+            149.21484375,
+            154.28515625
+          ],
+          "samples": 7,
+          "solve_ms": [
+            1513.555082,
+            1453.694645,
+            1828.832241
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0
+        },
+        "repair-dag": {
+          "not_run": "bound by the time limit on rollout-2x8"
+        },
+        "surface": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "external_ms": [
+            348.539543,
+            345.102137,
+            350.744151
+          ],
+          "internal_ms": [
+            344.349292,
+            341.203051,
+            346.87998
+          ],
+          "mode": "searched",
+          "open_cells": 1,
+          "peak_rss_mib": [
+            23.8359375,
+            23.8359375,
+            23.8359375
+          ],
+          "samples": 7,
+          "states": 126228,
+          "timeouts": 0
+        },
+        "surface-large": {
+          "not_run": "supplementary arm"
+        },
+        "z3-bool": {
+          "not_run": "bound by the time limit on rollout-2x8"
+        },
+        "z3-int": {
+          "not_run": "bound by the time limit on rollout-2x8"
+        }
+      },
+      "family": "rollout",
+      "optimum": [
+        36,
+        25,
+        25,
+        25,
+        36,
+        18,
+        13,
+        13,
+        36,
+        18,
+        13,
+        10,
+        36,
+        18,
+        13,
+        10
+      ],
+      "tasks": 60
+    },
+    "rollout-2x8": {
+      "arms": {
+        "cpsat-hinted-1": {
+          "budgets_proved": [
+            3,
+            3
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            13,
+            13
+          ],
+          "external_ms": [
+            65335.862675,
+            65232.412284,
+            65388.03679
+          ],
+          "internal_ms": [
+            65275.855182,
+            65175.746401,
+            65295.239022
+          ],
+          "mode": "hinted",
+          "peak_rss_mib": [
+            104.7734375,
+            104.57421875,
+            106.6484375
+          ],
+          "samples": 3,
+          "solve_ms": [
+            65086.875381,
+            65024.074314,
+            65098.839699
+          ],
+          "time_is_lower_bound": true,
+          "timeouts": 0
+        },
+        "cpsat-hinted-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            1129.844632,
+            1023.327645,
+            1978.397874
+          ],
+          "internal_ms": [
+            1070.508199,
+            956.39241,
+            1920.198858
+          ],
+          "mode": "hinted",
+          "peak_rss_mib": [
+            122.21484375,
+            119.06640625,
+            123.6875
+          ],
+          "samples": 7,
+          "solve_ms": [
+            935.764752,
+            819.930871,
+            1785.993447
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0
+        },
+        "cpsat-separate-1": {
+          "budgets_proved": [
+            3,
+            3
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            13,
+            13
+          ],
+          "external_ms": [
+            66269.341482,
+            66229.978168,
+            66880.585356
+          ],
+          "internal_ms": [
+            66212.703017,
+            66053.076853,
+            66740.450842
+          ],
+          "mode": "separate",
+          "peak_rss_mib": [
+            111.37109375,
+            108.9296875,
+            113.03125
+          ],
+          "samples": 3,
+          "solve_ms": [
+            66065.728474,
+            65779.702032,
+            66282.221391
+          ],
+          "time_is_lower_bound": true,
+          "timeouts": 0
+        },
+        "cpsat-separate-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            1311.15222,
+            1143.620167,
+            1637.547588
+          ],
+          "internal_ms": [
+            1254.535007,
+            1088.382461,
+            1570.135572
+          ],
+          "mode": "separate",
+          "peak_rss_mib": [
+            118.078125,
+            115.609375,
+            121.5625
+          ],
+          "samples": 7,
+          "solve_ms": [
+            1078.091646,
+            920.563988,
+            1356.453858
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0
+        },
+        "repair-dag": {
+          "external_ms": [
+            140000.0,
+            140000.0,
+            140000.0
+          ],
+          "samples": 3,
+          "timeouts": 3
+        },
+        "surface": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "external_ms": [
+            10.412958,
+            9.654176,
+            16.398337
+          ],
+          "internal_ms": [
+            7.075407,
+            6.895943,
+            7.355338
+          ],
+          "mode": "searched",
+          "open_cells": 1,
+          "peak_rss_mib": [
+            13.3359375,
+            13.33203125,
+            13.3359375
+          ],
+          "samples": 7,
+          "states": 742,
+          "timeouts": 0
+        },
+        "surface-large": {
+          "not_run": "supplementary arm"
+        },
+        "z3-bool": {
+          "budgets_proved": [
+            0,
+            0
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            16,
+            16
+          ],
+          "external_ms": [
+            81602.146417,
+            81535.233075,
+            81795.805656
+          ],
+          "internal_ms": [
+            81575.389691,
+            81508.838469,
+            81733.54835
+          ],
+          "mode": "bool",
+          "peak_rss_mib": [
+            78.00390625,
+            75.4296875,
+            78.15234375
+          ],
+          "samples": 3,
+          "solve_ms": [
+            81552.558138,
+            81487.887417,
+            81704.713603
+          ],
+          "time_is_lower_bound": true,
+          "timeouts": 0
+        },
+        "z3-int": {
+          "budgets_proved": [
+            0,
+            0
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            16,
+            16
+          ],
+          "external_ms": [
+            81518.72945,
+            81425.171551,
+            81679.418981
+          ],
+          "internal_ms": [
+            81480.976614,
+            81400.069895,
+            81641.205023
+          ],
+          "mode": "int",
+          "peak_rss_mib": [
+            72.28515625,
+            72.265625,
+            72.609375
+          ],
+          "samples": 3,
+          "solve_ms": [
+            81448.013168,
+            81379.479673,
+            81565.163799
+          ],
+          "time_is_lower_bound": true,
+          "timeouts": 0
+        }
+      },
+      "family": "rollout",
+      "optimum": [
+        28,
+        17,
+        17,
+        17,
+        28,
+        14,
+        10,
+        10,
+        28,
+        14,
+        10,
+        8,
+        28,
+        14,
+        10,
+        7
+      ],
+      "tasks": 44
+    },
+    "rollout-3x12": {
+      "arms": {
+        "cpsat-hinted-1": {
+          "not_run": "bound by the time limit on rollout-3x6"
+        },
+        "cpsat-hinted-8": {
+          "budgets_proved": [
+            15,
+            15
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            1,
+            1
+          ],
+          "external_ms": [
+            10261.065379,
+            10083.14105,
+            10408.477377
+          ],
+          "internal_ms": [
+            10200.835363,
+            10022.318251,
+            10349.721002
+          ],
+          "mode": "hinted",
+          "peak_rss_mib": [
+            270.98828125,
+            267.203125,
+            274.83984375
+          ],
+          "samples": 3,
+          "solve_ms": [
+            10067.415967,
+            9835.768881,
+            10211.339016
+          ],
+          "time_is_lower_bound": true,
+          "timeouts": 0
+        },
+        "cpsat-separate-1": {
+          "not_run": "bound by the time limit on rollout-3x6"
+        },
+        "cpsat-separate-8": {
+          "budgets_proved": [
+            15,
+            15
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            1,
+            1
+          ],
+          "external_ms": [
+            9837.272515,
+            9788.486404,
+            9870.000528
+          ],
+          "internal_ms": [
+            9781.542873,
+            9726.603692,
+            9787.227193
+          ],
+          "mode": "separate",
+          "peak_rss_mib": [
+            271.6953125,
+            263.12890625,
+            272.5390625
+          ],
+          "samples": 3,
+          "solve_ms": [
+            9635.587888,
+            9594.307395,
+            9647.604439
+          ],
+          "time_is_lower_bound": true,
+          "timeouts": 0
+        },
+        "repair-dag": {
+          "not_run": "bound by the time limit on rollout-3x6"
+        },
+        "surface": {
+          "budgets_proved": [
+            14,
+            14
+          ],
+          "external_ms": [
+            3.054884,
+            2.533805,
+            4.123363
+          ],
+          "internal_ms": [
+            0.36503,
+            0.317511,
+            0.391579
+          ],
+          "mode": "bounds",
+          "peak_rss_mib": [
+            2.67578125,
+            2.67578125,
+            2.67578125
+          ],
+          "samples": 7,
+          "timeouts": 0
+        },
+        "surface-large": {
+          "not_run": "supplementary arm"
+        },
+        "z3-bool": {
+          "not_run": "bound by the time limit on rollout-3x6"
+        },
+        "z3-int": {
+          "not_run": "bound by the time limit on rollout-3x6"
+        }
+      },
+      "family": "rollout",
+      "optimum": [
+        55,
+        37,
+        37,
+        37,
+        55,
+        28,
+        19,
+        19,
+        55,
+        28,
+        19,
+        null,
+        55,
+        28,
+        19,
+        14
+      ],
+      "tasks": 91
+    },
+    "rollout-3x6": {
+      "arms": {
+        "cpsat-hinted-1": {
+          "budgets_proved": [
+            3,
+            3
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            13,
+            13
+          ],
+          "external_ms": [
+            65873.754066,
+            65415.823146,
+            65953.770029
+          ],
+          "internal_ms": [
+            65813.325422,
+            65362.138361,
+            65858.072354
+          ],
+          "mode": "hinted",
+          "peak_rss_mib": [
+            111.25390625,
+            111.21484375,
+            111.7734375
+          ],
+          "samples": 3,
+          "solve_ms": [
+            65656.402863,
+            65216.561785,
+            65705.203181
+          ],
+          "time_is_lower_bound": true,
+          "timeouts": 0
+        },
+        "cpsat-hinted-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            1499.463794,
+            1406.607219,
+            2896.999277
+          ],
+          "internal_ms": [
+            1443.42158,
+            1345.706639,
+            2779.396997
+          ],
+          "mode": "hinted",
+          "peak_rss_mib": [
+            141.46875,
+            138.76171875,
+            143.2109375
+          ],
+          "samples": 7,
+          "solve_ms": [
+            1306.920132,
+            1191.255263,
+            2437.244058
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0
+        },
+        "cpsat-separate-1": {
+          "budgets_proved": [
+            3,
+            3
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            13,
+            13
+          ],
+          "external_ms": [
+            65604.221239,
+            65600.025156,
+            65624.695594
+          ],
+          "internal_ms": [
+            65552.033535,
+            65545.159635,
+            65561.42657
+          ],
+          "mode": "separate",
+          "peak_rss_mib": [
+            111.22265625,
+            110.47265625,
+            111.30859375
+          ],
+          "samples": 3,
+          "solve_ms": [
+            65397.084874,
+            65391.618231,
+            65405.577266
+          ],
+          "time_is_lower_bound": true,
+          "timeouts": 0
+        },
+        "cpsat-separate-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            1614.840301,
+            1448.047188,
+            4443.861006
+          ],
+          "internal_ms": [
+            1561.827468,
+            1396.6125,
+            4335.102811
+          ],
+          "mode": "separate",
+          "peak_rss_mib": [
+            141.5234375,
+            137.89453125,
+            146.328125
+          ],
+          "samples": 7,
+          "solve_ms": [
+            1425.208514,
+            1254.619698,
+            3844.625812
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0
+        },
+        "repair-dag": {
+          "external_ms": [
+            140000.0,
+            140000.0,
+            140000.0
+          ],
+          "samples": 3,
+          "timeouts": 3
+        },
+        "surface": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "external_ms": [
+            5.870774,
+            4.840337,
+            17.56946
+          ],
+          "internal_ms": [
+            2.529045,
+            2.504791,
+            2.830277
+          ],
+          "mode": "searched",
+          "open_cells": 0,
+          "peak_rss_mib": [
+            13.33984375,
+            13.33203125,
+            13.33984375
+          ],
+          "samples": 7,
+          "states": 1,
+          "timeouts": 0
+        },
+        "surface-large": {
+          "not_run": "supplementary arm"
+        },
+        "z3-bool": {
+          "budgets_proved": [
+            0,
+            0
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            16,
+            16
+          ],
+          "external_ms": [
+            82518.41081,
+            82291.476126,
+            82881.792503
+          ],
+          "internal_ms": [
+            82480.343328,
+            82264.726188,
+            82843.418956
+          ],
+          "mode": "bool",
+          "peak_rss_mib": [
+            81.4609375,
+            80.78125,
+            81.85546875
+          ],
+          "samples": 3,
+          "solve_ms": [
+            82443.776639,
+            82242.968769,
+            82797.038384
+          ],
+          "time_is_lower_bound": true,
+          "timeouts": 0
+        },
+        "z3-int": {
+          "budgets_proved": [
+            0,
+            0
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            16,
+            16
+          ],
+          "external_ms": [
+            82294.426064,
+            82277.599465,
+            82670.821998
+          ],
+          "internal_ms": [
+            82268.698551,
+            82252.118192,
+            82470.04571
+          ],
+          "mode": "int",
+          "peak_rss_mib": [
+            103.8671875,
+            103.046875,
+            104.37890625
+          ],
+          "samples": 3,
+          "solve_ms": [
+            82248.402315,
+            82231.678911,
+            82435.896428
+          ],
+          "time_is_lower_bound": true,
+          "timeouts": 0
+        }
+      },
+      "family": "rollout",
+      "optimum": [
+        37,
+        19,
+        19,
+        19,
+        37,
+        19,
+        13,
+        11,
+        37,
+        19,
+        13,
+        10,
+        37,
+        19,
+        13,
+        10
+      ],
+      "tasks": 55
+    },
+    "rollout-3x8": {
+      "arms": {
+        "cpsat-hinted-1": {
+          "not_run": "bound by the time limit on rollout-3x6"
+        },
+        "cpsat-hinted-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            2189.350744,
+            2075.494656,
+            2317.410899
+          ],
+          "internal_ms": [
+            2132.09216,
+            2014.621394,
+            2264.002207
+          ],
+          "mode": "hinted",
+          "peak_rss_mib": [
+            175.51171875,
+            174.66015625,
+            178.0859375
+          ],
+          "samples": 7,
+          "solve_ms": [
+            1996.230614,
+            1876.133883,
+            2127.603098
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0
+        },
+        "cpsat-separate-1": {
+          "not_run": "bound by the time limit on rollout-3x6"
+        },
+        "cpsat-separate-8": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "cell_limit_s": 5.0,
+          "cells_at_limit": [
+            0,
+            0
+          ],
+          "external_ms": [
+            2291.745373,
+            2162.940806,
+            2355.946374
+          ],
+          "internal_ms": [
+            2232.159237,
+            2097.504026,
+            2301.217768
+          ],
+          "mode": "separate",
+          "peak_rss_mib": [
+            172.61328125,
+            169.98828125,
+            176.98828125
+          ],
+          "samples": 7,
+          "solve_ms": [
+            2074.252003,
+            1919.718364,
+            2170.762943
+          ],
+          "time_is_lower_bound": false,
+          "timeouts": 0
+        },
+        "repair-dag": {
+          "not_run": "bound by the time limit on rollout-3x6"
+        },
+        "surface": {
+          "budgets_proved": [
+            16,
+            16
+          ],
+          "external_ms": [
+            3.480667,
+            3.000633,
+            4.042873
+          ],
+          "internal_ms": [
+            0.336727,
+            0.324494,
+            0.345452
+          ],
+          "mode": "bounds",
+          "peak_rss_mib": [
+            2.67578125,
+            2.67578125,
+            2.67578125
+          ],
+          "samples": 7,
+          "timeouts": 0
+        },
+        "surface-large": {
+          "not_run": "supplementary arm"
+        },
+        "z3-bool": {
+          "not_run": "bound by the time limit on rollout-3x6"
+        },
+        "z3-int": {
+          "not_run": "bound by the time limit on rollout-3x6"
+        }
+      },
+      "family": "rollout",
+      "optimum": [
+        43,
+        25,
+        25,
+        25,
+        43,
+        22,
+        15,
+        14,
+        43,
+        22,
+        15,
+        11,
+        43,
+        22,
+        15,
+        11
+      ],
+      "tasks": 67
+    }
+  },
+  "schema_version": 1,
+  "z3_control": {
+    "name": "Z3 4.16.0 Optimize (z3-solver 4.16.0.0, the version the flake's nixpkgs provides)",
+    "sha256": "46cd7b7de23c9c09998eafde18bf98abb262a089618b31621b37f3e67e6607b0",
+    "source": "scripts/precedence_grid_z3.py"
+  }
+}

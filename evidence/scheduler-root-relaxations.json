@@ -1,0 +1,1583 @@
+{
+  "comparison_sha256": "4296ef6c65143951181d3dd1457c33b340d7ef999bd1ee947006bdaecbe85841",
+  "instances_sha256": "469dfe4565098c474adabfe9f12c0f62ce73d02044f7fb5ea6dcd9a5f349324c",
+  "rows": {
+    "L2": {
+      "demand_dual": [
+        "0",
+        "1978/8171",
+        "0",
+        "0",
+        "0",
+        "0",
+        "2894/8171",
+        "839/8171",
+        "1143/16342",
+        "212/8171",
+        "0",
+        "2539/8171",
+        "0",
+        "4671/16342",
+        "0",
+        "147/16342",
+        "661/8171",
+        "0"
+      ],
+      "exact_primal_dual_agreement": true,
+      "integer_optimum": 10,
+      "lp_floor": 10,
+      "lp_optimum": "178847/16342",
+      "primal": [
+        {
+          "demand": 1,
+          "option": 3,
+          "weight": "1"
+        },
+        {
+          "demand": 2,
+          "option": 0,
+          "weight": "9715/65368"
+        },
+        {
+          "demand": 3,
+          "option": 0,
+          "weight": "18501/32684"
+        },
+        {
+          "demand": 3,
+          "option": 2,
+          "weight": "22803/65368"
+        },
+        {
+          "demand": 4,
+          "option": 3,
+          "weight": "51495/65368"
+        },
+        {
+          "demand": 6,
+          "option": 3,
+          "weight": "1"
+        },
+        {
+          "demand": 7,
+          "option": 3,
+          "weight": "1"
+        },
+        {
+          "demand": 8,
+          "option": 1,
+          "weight": "1"
+        },
+        {
+          "demand": 9,
+          "option": 3,
+          "weight": "1"
+        },
+        {
+          "demand": 10,
+          "option": 2,
+          "weight": "6061/65368"
+        },
+        {
+          "demand": 11,
+          "option": 1,
+          "weight": "1"
+        },
+        {
+          "demand": 13,
+          "option": 3,
+          "weight": "1"
+        },
+        {
+          "demand": 15,
+          "option": 1,
+          "weight": "60841/65368"
+        },
+        {
+          "demand": 15,
+          "option": 3,
+          "weight": "4527/65368"
+        },
+        {
+          "demand": 16,
+          "option": 3,
+          "weight": "1"
+        }
+      ],
+      "quantized_bound": "11207/1024",
+      "quantized_floor": 10,
+      "quantized_prices": [
+        201,
+        98,
+        230,
+        105,
+        238,
+        97
+      ],
+      "resource_dual": [
+        "404/8171",
+        "395/16342",
+        "921/16342",
+        "207/8171",
+        "472/8171",
+        "192/8171"
+      ],
+      "root_certificate_possible": true
+    },
+    "schedule-12-9-109": {
+      "demand_dual": [
+        "1290/4441",
+        "948/57733",
+        "0",
+        "12381/115466",
+        "0",
+        "23443/115466",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1619/8882"
+      ],
+      "exact_primal_dual_agreement": true,
+      "integer_optimum": 6,
+      "lp_floor": 7,
+      "lp_optimum": "809855/115466",
+      "primal": [
+        {
+          "demand": 0,
+          "option": 0,
+          "weight": "1"
+        },
+        {
+          "demand": 1,
+          "option": 0,
+          "weight": "1"
+        },
+        {
+          "demand": 2,
+          "option": 3,
+          "weight": "13331/115466"
+        },
+        {
+          "demand": 3,
+          "option": 0,
+          "weight": "841/4441"
+        },
+        {
+          "demand": 3,
+          "option": 2,
+          "weight": "3600/4441"
+        },
+        {
+          "demand": 4,
+          "option": 3,
+          "weight": "28447/57733"
+        },
+        {
+          "demand": 5,
+          "option": 0,
+          "weight": "1"
+        },
+        {
+          "demand": 7,
+          "option": 0,
+          "weight": "8822/57733"
+        },
+        {
+          "demand": 7,
+          "option": 3,
+          "weight": "96659/115466"
+        },
+        {
+          "demand": 8,
+          "option": 0,
+          "weight": "47997/115466"
+        },
+        {
+          "demand": 11,
+          "option": 0,
+          "weight": "1"
+        }
+      ],
+      "quantized_bound": "7183/1024",
+      "quantized_floor": 7,
+      "quantized_prices": [
+        414,
+        9,
+        77,
+        88,
+        119,
+        272
+      ],
+      "resource_dual": [
+        "11717/115466",
+        "199/115466",
+        "2175/115466",
+        "1240/57733",
+        "3325/115466",
+        "3851/57733"
+      ],
+      "root_certificate_possible": false
+    },
+    "schedule-12-9-41": {
+      "demand_dual": [
+        "2369/15790",
+        "0",
+        "0",
+        "9471/15790",
+        "0",
+        "0",
+        "1301/15790",
+        "0",
+        "991/3158",
+        "0",
+        "0",
+        "5102/7895"
+      ],
+      "exact_primal_dual_agreement": true,
+      "integer_optimum": 7,
+      "lp_floor": 7,
+      "lp_optimum": "61327/7895",
+      "primal": [
+        {
+          "demand": 0,
+          "option": 0,
+          "weight": "1"
+        },
+        {
+          "demand": 1,
+          "option": 2,
+          "weight": "1242/1579"
+        },
+        {
+          "demand": 3,
+          "option": 3,
+          "weight": "1"
+        },
+        {
+          "demand": 4,
+          "option": 1,
+          "weight": "7712/7895"
+        },
+        {
+          "demand": 5,
+          "option": 3,
+          "weight": "3954/7895"
+        },
+        {
+          "demand": 6,
+          "option": 3,
+          "weight": "1"
+        },
+        {
+          "demand": 8,
+          "option": 1,
+          "weight": "1"
+        },
+        {
+          "demand": 9,
+          "option": 1,
+          "weight": "2008/7895"
+        },
+        {
+          "demand": 10,
+          "option": 2,
+          "weight": "1968/7895"
+        },
+        {
+          "demand": 11,
+          "option": 3,
+          "weight": "1"
+        }
+      ],
+      "quantized_bound": "7955/1024",
+      "quantized_floor": 7,
+      "quantized_prices": [
+        161,
+        159,
+        216,
+        0,
+        272,
+        133
+      ],
+      "resource_dual": [
+        "309/7895",
+        "306/7895",
+        "831/15790",
+        "0",
+        "527/7895",
+        "257/7895"
+      ],
+      "root_certificate_possible": true
+    },
+    "schedule-12-9-73": {
+      "demand_dual": [
+        "4255/59562",
+        "0",
+        "0",
+        "13327/59562",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "11845/29781",
+        "0"
+      ],
+      "exact_primal_dual_agreement": true,
+      "integer_optimum": 6,
+      "lp_floor": 6,
+      "lp_optimum": "196279/29781",
+      "primal": [
+        {
+          "demand": 0,
+          "option": 1,
+          "weight": "1"
+        },
+        {
+          "demand": 1,
+          "option": 1,
+          "weight": "16906/29781"
+        },
+        {
+          "demand": 1,
+          "option": 3,
+          "weight": "3986/9927"
+        },
+        {
+          "demand": 2,
+          "option": 1,
+          "weight": "12766/29781"
+        },
+        {
+          "demand": 3,
+          "option": 1,
+          "weight": "1"
+        },
+        {
+          "demand": 4,
+          "option": 0,
+          "weight": "4067/9927"
+        },
+        {
+          "demand": 8,
+          "option": 1,
+          "weight": "28570/29781"
+        },
+        {
+          "demand": 9,
+          "option": 0,
+          "weight": "24535/29781"
+        },
+        {
+          "demand": 10,
+          "option": 1,
+          "weight": "1"
+        }
+      ],
+      "quantized_bound": "13499/2048",
+      "quantized_floor": 6,
+      "quantized_prices": [
+        174,
+        130,
+        159,
+        190,
+        86,
+        190
+      ],
+      "resource_dual": [
+        "1268/29781",
+        "941/29781",
+        "1159/29781",
+        "1378/29781",
+        "625/29781",
+        "923/19854"
+      ],
+      "root_certificate_possible": true
+    },
+    "schedule-18-27-109": {
+      "demand_dual": [
+        "1555397/4194305",
+        "0",
+        "0",
+        "1695713/4194305",
+        "992978/4194305",
+        "0",
+        "0",
+        "561141/4194305",
+        "0",
+        "532447/4194305",
+        "918167/4194305",
+        "0",
+        "844571/4194305",
+        "0",
+        "230889/838861",
+        "71778/838861",
+        "528098/4194305",
+        "0"
+      ],
+      "exact_primal_dual_agreement": true,
+      "integer_optimum": 11,
+      "lp_floor": 11,
+      "lp_optimum": "48897607/4194305",
+      "primal": [
+        {
+          "demand": 0,
+          "option": 2,
+          "weight": "1"
+        },
+        {
+          "demand": 1,
+          "option": 0,
+          "weight": "690059/4194305"
+        },
+        {
+          "demand": 3,
+          "option": 2,
+          "weight": "1"
+        },
+        {
+          "demand": 4,
+          "option": 1,
+          "weight": "1"
+        },
+        {
+          "demand": 5,
+          "option": 2,
+          "weight": "719559/4194305"
+        },
+        {
+          "demand": 7,
+          "option": 1,
+          "weight": "477341/838861"
+        },
+        {
+          "demand": 7,
+          "option": 2,
+          "weight": "361520/838861"
+        },
+        {
+          "demand": 8,
+          "option": 3,
+          "weight": "4176311/4194305"
+        },
+        {
+          "demand": 9,
+          "option": 3,
+          "weight": "1"
+        },
+        {
+          "demand": 10,
+          "option": 3,
+          "weight": "1"
+        },
+        {
+          "demand": 12,
+          "option": 2,
+          "weight": "1"
+        },
+        {
+          "demand": 13,
+          "option": 3,
+          "weight": "1368628/4194305"
+        },
+        {
+          "demand": 14,
+          "option": 1,
+          "weight": "1"
+        },
+        {
+          "demand": 15,
+          "option": 2,
+          "weight": "1"
+        },
+        {
+          "demand": 16,
+          "option": 2,
+          "weight": "1"
+        }
+      ],
+      "quantized_bound": "47763/4096",
+      "quantized_floor": 11,
+      "quantized_prices": [
+        0,
+        41,
+        93,
+        70,
+        61,
+        59
+      ],
+      "resource_dual": [
+        "0",
+        "41219/4194305",
+        "96873/4194305",
+        "70701/4194305",
+        "12381/838861",
+        "12120/838861"
+      ],
+      "root_certificate_possible": true
+    },
+    "schedule-18-27-41": {
+      "demand_dual": [
+        "15365587/97926041",
+        "49497962/97926041",
+        "43278881/97926041",
+        "12703878/97926041",
+        "46644682/97926041",
+        "0",
+        "0",
+        "25201450/97926041",
+        "4384807/97926041",
+        "13013014/97926041",
+        "0",
+        "0",
+        "0",
+        "0",
+        "21753519/97926041",
+        "0",
+        "13335595/97926041",
+        "32363272/97926041"
+      ],
+      "exact_primal_dual_agreement": true,
+      "integer_optimum": 12,
+      "lp_floor": 12,
+      "lp_optimum": "1272308567/97926041",
+      "primal": [
+        {
+          "demand": 0,
+          "option": 1,
+          "weight": "1"
+        },
+        {
+          "demand": 1,
+          "option": 2,
+          "weight": "1"
+        },
+        {
+          "demand": 2,
+          "option": 1,
+          "weight": "1"
+        },
+        {
+          "demand": 3,
+          "option": 3,
+          "weight": "1"
+        },
+        {
+          "demand": 4,
+          "option": 1,
+          "weight": "1"
+        },
+        {
+          "demand": 5,
+          "option": 3,
+          "weight": "172212197/195852082"
+        },
+        {
+          "demand": 7,
+          "option": 1,
+          "weight": "1"
+        },
+        {
+          "demand": 8,
+          "option": 3,
+          "weight": "1"
+        },
+        {
+          "demand": 9,
+          "option": 0,
+          "weight": "1"
+        },
+        {
+          "demand": 11,
+          "option": 2,
+          "weight": "1304610/97926041"
+        },
+        {
+          "demand": 11,
+          "option": 3,
+          "weight": "14852026/97926041"
+        },
+        {
+          "demand": 12,
+          "option": 1,
+          "weight": "39272710/97926041"
+        },
+        {
+          "demand": 12,
+          "option": 3,
+          "weight": "8395141/97926041"
+        },
+        {
+          "demand": 14,
+          "option": 1,
+          "weight": "1"
+        },
+        {
+          "demand": 15,
+          "option": 0,
+          "weight": "90383061/195852082"
+        },
+        {
+          "demand": 16,
+          "option": 3,
+          "weight": "1"
+        },
+        {
+          "demand": 17,
+          "option": 3,
+          "weight": "1"
+        }
+      ],
+      "quantized_bound": "53225/4096",
+      "quantized_floor": 12,
+      "quantized_prices": [
+        42,
+        55,
+        65,
+        109,
+        2,
+        74
+      ],
+      "resource_dual": [
+        "996120/97926041",
+        "1320222/97926041",
+        "1561635/97926041",
+        "2600208/97926041",
+        "30905/97926041",
+        "1780626/97926041"
+      ],
+      "root_certificate_possible": true
+    },
+    "schedule-18-27-73": {
+      "demand_dual": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "270763/6886500",
+        "114219/1147750",
+        "0",
+        "0",
+        "114451/688650",
+        "476471/2295500",
+        "0",
+        "389/344325",
+        "0",
+        "854661/2295500",
+        "0",
+        "1468559/6886500",
+        "150602/1721625",
+        "636841/3443250"
+      ],
+      "exact_primal_dual_agreement": true,
+      "integer_optimum": 10,
+      "lp_floor": 10,
+      "lp_optimum": "6300531/573875",
+      "primal": [
+        {
+          "demand": 2,
+          "option": 2,
+          "weight": "2728/22955"
+        },
+        {
+          "demand": 2,
+          "option": 3,
+          "weight": "339607/573875"
+        },
+        {
+          "demand": 4,
+          "option": 1,
+          "weight": "1"
+        },
+        {
+          "demand": 5,
+          "option": 2,
+          "weight": "1"
+        },
+        {
+          "demand": 7,
+          "option": 2,
+          "weight": "346461/573875"
+        },
+        {
+          "demand": 8,
+          "option": 1,
+          "weight": "1"
+        },
+        {
+          "demand": 9,
+          "option": 2,
+          "weight": "1"
+        },
+        {
+          "demand": 10,
+          "option": 1,
+          "weight": "381388/573875"
+        },
+        {
+          "demand": 11,
+          "option": 2,
+          "weight": "373057/573875"
+        },
+        {
+          "demand": 11,
+          "option": 3,
+          "weight": "200818/573875"
+        },
+        {
+          "demand": 13,
+          "option": 0,
+          "weight": "1"
+        },
+        {
+          "demand": 15,
+          "option": 0,
+          "weight": "1"
+        },
+        {
+          "demand": 16,
+          "option": 3,
+          "weight": "1"
+        },
+        {
+          "demand": 17,
+          "option": 0,
+          "weight": "1"
+        }
+      ],
+      "quantized_bound": "22491/2048",
+      "quantized_floor": 10,
+      "quantized_prices": [
+        0,
+        68,
+        53,
+        54,
+        57,
+        96
+      ],
+      "resource_dual": [
+        "0",
+        "18947/1147750",
+        "29989/2295500",
+        "90853/6886500",
+        "47813/3443250",
+        "10747/459100"
+      ],
+      "root_certificate_possible": true
+    },
+    "schedule-18-9-109": {
+      "demand_dual": [
+        "41/99",
+        "0",
+        "0",
+        "3934/17523",
+        "32/1593",
+        "3884/17523",
+        "0",
+        "3034/17523",
+        "67/649",
+        "0",
+        "0",
+        "4718/17523",
+        "0",
+        "845/1947",
+        "499/17523",
+        "6740/17523",
+        "0",
+        "0"
+      ],
+      "exact_primal_dual_agreement": true,
+      "integer_optimum": 10,
+      "lp_floor": 11,
+      "lp_optimum": "192832/17523",
+      "primal": [
+        {
+          "demand": 0,
+          "option": 0,
+          "weight": "1"
+        },
+        {
+          "demand": 1,
+          "option": 0,
+          "weight": "2195/7788"
+        },
+        {
+          "demand": 1,
+          "option": 3,
+          "weight": "544/1593"
+        },
+        {
+          "demand": 3,
+          "option": 2,
+          "weight": "84035/140184"
+        },
+        {
+          "demand": 3,
+          "option": 3,
+          "weight": "56149/140184"
+        },
+        {
+          "demand": 4,
+          "option": 0,
+          "weight": "1709/12744"
+        },
+        {
+          "demand": 4,
+          "option": 3,
+          "weight": "11035/12744"
+        },
+        {
+          "demand": 5,
+          "option": 0,
+          "weight": "1"
+        },
+        {
+          "demand": 7,
+          "option": 3,
+          "weight": "1"
+        },
+        {
+          "demand": 8,
+          "option": 0,
+          "weight": "1"
+        },
+        {
+          "demand": 9,
+          "option": 0,
+          "weight": "901/12744"
+        },
+        {
+          "demand": 10,
+          "option": 0,
+          "weight": "43523/140184"
+        },
+        {
+          "demand": 11,
+          "option": 0,
+          "weight": "1"
+        },
+        {
+          "demand": 13,
+          "option": 0,
+          "weight": "1"
+        },
+        {
+          "demand": 14,
+          "option": 1,
+          "weight": "1"
+        },
+        {
+          "demand": 15,
+          "option": 1,
+          "weight": "1"
+        }
+      ],
+      "quantized_bound": "45077/4096",
+      "quantized_floor": 11,
+      "quantized_prices": [
+        367,
+        66,
+        95,
+        55,
+        124,
+        187
+      ],
+      "resource_dual": [
+        "1571/17523",
+        "284/17523",
+        "136/5841",
+        "79/5841",
+        "527/17523",
+        "266/5841"
+      ],
+      "root_certificate_possible": false
+    },
+    "schedule-18-9-41": {
+      "demand_dual": [
+        "41471/232802",
+        "0",
+        "0",
+        "67584/116401",
+        "0",
+        "8087/232802",
+        "44447/232802",
+        "0",
+        "72329/465604",
+        "0",
+        "0",
+        "289535/465604",
+        "20097/232802",
+        "0",
+        "81255/465604",
+        "38527/465604",
+        "0",
+        "108931/465604"
+      ],
+      "exact_primal_dual_agreement": true,
+      "integer_optimum": 11,
+      "lp_floor": 11,
+      "lp_optimum": "5473677/465604",
+      "primal": [
+        {
+          "demand": 0,
+          "option": 0,
+          "weight": "73067/232802"
+        },
+        {
+          "demand": 0,
+          "option": 1,
+          "weight": "159735/232802"
+        },
+        {
+          "demand": 3,
+          "option": 3,
+          "weight": "1"
+        },
+        {
+          "demand": 5,
+          "option": 3,
+          "weight": "1"
+        },
+        {
+          "demand": 6,
+          "option": 3,
+          "weight": "1"
+        },
+        {
+          "demand": 7,
+          "option": 2,
+          "weight": "153033/465604"
+        },
+        {
+          "demand": 8,
+          "option": 1,
+          "weight": "1"
+        },
+        {
+          "demand": 9,
+          "option": 1,
+          "weight": "116127/465604"
+        },
+        {
+          "demand": 11,
+          "option": 3,
+          "weight": "1"
+        },
+        {
+          "demand": 12,
+          "option": 3,
+          "weight": "1"
+        },
+        {
+          "demand": 13,
+          "option": 1,
+          "weight": "218009/465604"
+        },
+        {
+          "demand": 14,
+          "option": 0,
+          "weight": "1"
+        },
+        {
+          "demand": 15,
+          "option": 0,
+          "weight": "67411/116401"
+        },
+        {
+          "demand": 15,
+          "option": 2,
+          "weight": "48990/116401"
+        },
+        {
+          "demand": 16,
+          "option": 1,
+          "weight": "82617/116401"
+        },
+        {
+          "demand": 17,
+          "option": 1,
+          "weight": "1"
+        }
+      ],
+      "quantized_bound": "48157/4096",
+      "quantized_floor": 11,
+      "quantized_prices": [
+        232,
+        177,
+        257,
+        62,
+        210,
+        26
+      ],
+      "resource_dual": [
+        "6574/116401",
+        "20091/465604",
+        "29269/465604",
+        "3537/232802",
+        "23937/465604",
+        "2947/465604"
+      ],
+      "root_certificate_possible": true
+    },
+    "schedule-18-9-73": {
+      "demand_dual": [
+        "422/7877",
+        "0",
+        "0",
+        "1690/7877",
+        "0",
+        "0",
+        "0",
+        "0",
+        "17/7877",
+        "0",
+        "2936/7877",
+        "0",
+        "1881/7877",
+        "4718/7877",
+        "0",
+        "0",
+        "460/7877",
+        "795/7877"
+      ],
+      "exact_primal_dual_agreement": true,
+      "integer_optimum": 10,
+      "lp_floor": 10,
+      "lp_optimum": "85439/7877",
+      "primal": [
+        {
+          "demand": 0,
+          "option": 1,
+          "weight": "1"
+        },
+        {
+          "demand": 1,
+          "option": 1,
+          "weight": "16729/23631"
+        },
+        {
+          "demand": 2,
+          "option": 1,
+          "weight": "12533/23631"
+        },
+        {
+          "demand": 3,
+          "option": 1,
+          "weight": "1"
+        },
+        {
+          "demand": 8,
+          "option": 1,
+          "weight": "1"
+        },
+        {
+          "demand": 9,
+          "option": 0,
+          "weight": "6271/23631"
+        },
+        {
+          "demand": 10,
+          "option": 1,
+          "weight": "1"
+        },
+        {
+          "demand": 12,
+          "option": 2,
+          "weight": "1"
+        },
+        {
+          "demand": 13,
+          "option": 0,
+          "weight": "1"
+        },
+        {
+          "demand": 14,
+          "option": 0,
+          "weight": "6359/7877"
+        },
+        {
+          "demand": 15,
+          "option": 2,
+          "weight": "12659/23631"
+        },
+        {
+          "demand": 16,
+          "option": 1,
+          "weight": "3012/7877"
+        },
+        {
+          "demand": 16,
+          "option": 2,
+          "weight": "4865/7877"
+        },
+        {
+          "demand": 17,
+          "option": 0,
+          "weight": "1"
+        }
+      ],
+      "quantized_bound": "22215/2048",
+      "quantized_floor": 10,
+      "quantized_prices": [
+        177,
+        139,
+        165,
+        173,
+        117,
+        172
+      ],
+      "resource_dual": [
+        "339/7877",
+        "267/7877",
+        "315/7877",
+        "336/7877",
+        "224/7877",
+        "332/7877"
+      ],
+      "root_certificate_possible": true
+    },
+    "schedule-24-9-109": {
+      "demand_dual": [
+        "81528/210445",
+        "0",
+        "0",
+        "54394/210445",
+        "2109/42089",
+        "55439/210445",
+        "0",
+        "28012/210445",
+        "19001/210445",
+        "0",
+        "0",
+        "59631/210445",
+        "0",
+        "85427/210445",
+        "0",
+        "88826/210445",
+        "0",
+        "0",
+        "72999/210445",
+        "8070/42089",
+        "0",
+        "21748/42089",
+        "0",
+        "9602/210445"
+      ],
+      "exact_primal_dual_agreement": true,
+      "integer_optimum": 14,
+      "lp_floor": 14,
+      "lp_optimum": "3154084/210445",
+      "primal": [
+        {
+          "demand": 0,
+          "option": 0,
+          "weight": "1"
+        },
+        {
+          "demand": 1,
+          "option": 3,
+          "weight": "7756/210445"
+        },
+        {
+          "demand": 3,
+          "option": 2,
+          "weight": "1"
+        },
+        {
+          "demand": 4,
+          "option": 0,
+          "weight": "8589/210445"
+        },
+        {
+          "demand": 4,
+          "option": 3,
+          "weight": "201856/210445"
+        },
+        {
+          "demand": 5,
+          "option": 0,
+          "weight": "1"
+        },
+        {
+          "demand": 7,
+          "option": 3,
+          "weight": "1"
+        },
+        {
+          "demand": 8,
+          "option": 0,
+          "weight": "1"
+        },
+        {
+          "demand": 9,
+          "option": 2,
+          "weight": "114244/210445"
+        },
+        {
+          "demand": 11,
+          "option": 0,
+          "weight": "1"
+        },
+        {
+          "demand": 13,
+          "option": 0,
+          "weight": "1"
+        },
+        {
+          "demand": 14,
+          "option": 1,
+          "weight": "138094/210445"
+        },
+        {
+          "demand": 15,
+          "option": 1,
+          "weight": "1"
+        },
+        {
+          "demand": 17,
+          "option": 0,
+          "weight": "115373/210445"
+        },
+        {
+          "demand": 17,
+          "option": 1,
+          "weight": "42832/210445"
+        },
+        {
+          "demand": 18,
+          "option": 1,
+          "weight": "1"
+        },
+        {
+          "demand": 19,
+          "option": 1,
+          "weight": "1"
+        },
+        {
+          "demand": 21,
+          "option": 3,
+          "weight": "1"
+        },
+        {
+          "demand": 23,
+          "option": 0,
+          "weight": "1"
+        }
+      ],
+      "quantized_bound": "3837/256",
+      "quantized_floor": 14,
+      "quantized_prices": [
+        335,
+        73,
+        132,
+        85,
+        89,
+        183
+      ],
+      "resource_dual": [
+        "17182/210445",
+        "3748/210445",
+        "6807/210445",
+        "4301/210445",
+        "929/42089",
+        "9347/210445"
+      ],
+      "root_certificate_possible": true
+    },
+    "schedule-24-9-41": {
+      "demand_dual": [
+        "6967/31420",
+        "0",
+        "0",
+        "52727/94260",
+        "17/6284",
+        "1339/18852",
+        "4727/31420",
+        "0",
+        "14681/94260",
+        "0",
+        "0",
+        "4608/7855",
+        "0",
+        "0",
+        "2589/31420",
+        "14551/94260",
+        "0",
+        "4453/18852",
+        "3571/18852",
+        "0",
+        "0",
+        "1321/15710",
+        "1799/7855",
+        "0"
+      ],
+      "exact_primal_dual_agreement": true,
+      "integer_optimum": 15,
+      "lp_floor": 15,
+      "lp_optimum": "1465459/94260",
+      "primal": [
+        {
+          "demand": 0,
+          "option": 1,
+          "weight": "1"
+        },
+        {
+          "demand": 2,
+          "option": 3,
+          "weight": "49327/94260"
+        },
+        {
+          "demand": 3,
+          "option": 3,
+          "weight": "1"
+        },
+        {
+          "demand": 4,
+          "option": 1,
+          "weight": "1"
+        },
+        {
+          "demand": 5,
+          "option": 3,
+          "weight": "1"
+        },
+        {
+          "demand": 6,
+          "option": 3,
+          "weight": "1"
+        },
+        {
+          "demand": 8,
+          "option": 1,
+          "weight": "1"
+        },
+        {
+          "demand": 9,
+          "option": 1,
+          "weight": "73387/188520"
+        },
+        {
+          "demand": 11,
+          "option": 3,
+          "weight": "1"
+        },
+        {
+          "demand": 12,
+          "option": 3,
+          "weight": "32203/188520"
+        },
+        {
+          "demand": 13,
+          "option": 1,
+          "weight": "13454/23565"
+        },
+        {
+          "demand": 14,
+          "option": 0,
+          "weight": "1"
+        },
+        {
+          "demand": 15,
+          "option": 0,
+          "weight": "1"
+        },
+        {
+          "demand": 16,
+          "option": 1,
+          "weight": "4253/47130"
+        },
+        {
+          "demand": 17,
+          "option": 1,
+          "weight": "1"
+        },
+        {
+          "demand": 18,
+          "option": 3,
+          "weight": "1"
+        },
+        {
+          "demand": 21,
+          "option": 1,
+          "weight": "1"
+        },
+        {
+          "demand": 22,
+          "option": 1,
+          "weight": "1"
+        },
+        {
+          "demand": 23,
+          "option": 2,
+          "weight": "15127/18852"
+        }
+      ],
+      "quantized_bound": "15921/1024",
+      "quantized_floor": 15,
+      "quantized_prices": [
+        212,
+        237,
+        185,
+        117,
+        192,
+        48
+      ],
+      "resource_dual": [
+        "4873/94260",
+        "91/1571",
+        "4243/94260",
+        "667/23565",
+        "889/18852",
+        "559/47130"
+      ],
+      "root_certificate_possible": true
+    },
+    "schedule-24-9-73": {
+      "demand_dual": [
+        "5441/87828",
+        "291/29276",
+        "0",
+        "2807/14638",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1673/65871",
+        "0",
+        "92341/263484",
+        "0",
+        "42149/263484",
+        "12415/20268",
+        "1177/263484",
+        "0",
+        "27517/263484",
+        "11369/131742",
+        "19867/131742",
+        "0",
+        "0",
+        "16075/263484",
+        "0",
+        "0"
+      ],
+      "exact_primal_dual_agreement": true,
+      "integer_optimum": 13,
+      "lp_floor": 14,
+      "lp_optimum": "1239955/87828",
+      "primal": [
+        {
+          "demand": 0,
+          "option": 1,
+          "weight": "1"
+        },
+        {
+          "demand": 1,
+          "option": 1,
+          "weight": "81943/87828"
+        },
+        {
+          "demand": 1,
+          "option": 3,
+          "weight": "5885/87828"
+        },
+        {
+          "demand": 2,
+          "option": 1,
+          "weight": "847/2252"
+        },
+        {
+          "demand": 3,
+          "option": 1,
+          "weight": "1"
+        },
+        {
+          "demand": 8,
+          "option": 1,
+          "weight": "1"
+        },
+        {
+          "demand": 9,
+          "option": 1,
+          "weight": "47717/87828"
+        },
+        {
+          "demand": 10,
+          "option": 1,
+          "weight": "1"
+        },
+        {
+          "demand": 12,
+          "option": 1,
+          "weight": "11601/29276"
+        },
+        {
+          "demand": 12,
+          "option": 2,
+          "weight": "17675/29276"
+        },
+        {
+          "demand": 13,
+          "option": 0,
+          "weight": "1"
+        },
+        {
+          "demand": 14,
+          "option": 0,
+          "weight": "1"
+        },
+        {
+          "demand": 16,
+          "option": 2,
+          "weight": "1"
+        },
+        {
+          "demand": 17,
+          "option": 0,
+          "weight": "1"
+        },
+        {
+          "demand": 18,
+          "option": 1,
+          "weight": "1"
+        },
+        {
+          "demand": 20,
+          "option": 2,
+          "weight": "18916/21957"
+        },
+        {
+          "demand": 21,
+          "option": 2,
+          "weight": "1"
+        },
+        {
+          "demand": 22,
+          "option": 0,
+          "weight": "29605/87828"
+        }
+      ],
+      "quantized_bound": "57831/4096",
+      "quantized_floor": 14,
+      "quantized_prices": [
+        193,
+        157,
+        212,
+        122,
+        137,
+        129
+      ],
+      "resource_dual": [
+        "4139/87828",
+        "2539/65871",
+        "13615/263484",
+        "7837/263484",
+        "8843/263484",
+        "8275/263484"
+      ],
+      "root_certificate_possible": false
+    }
+  },
+  "solver": "OR-Tools 9.14.6206 GLOP; exact Fraction reconstruction and feasibility checks"
+}

@@ -1,0 +1,525 @@
+{
+  "source_revision": "b13e5e7",
+  "source_dirty": false,
+  "ergodis_build": {
+    "source_revision": "b13e5e7",
+    "source_dirty": false,
+    "sha256": "8d11572f82cde7c9c1ee1c9ad067b4f98f5a34fef2bd3105beb026628edff72b",
+    "compiler": "rustc 1.95.0 (59807616e 2026-04-14) (built from a source tarball)",
+    "profile": "release",
+    "features": "-",
+    "recipe": "nix develop -c cargo build --release --example negative_control_tier"
+  },
+  "runner_sha256": "bf1a02a10c9cd07125c5b8b97eb0a8c099b047c0f4e6467da4469b3b023b2007",
+  "control_sha256": "f90a907e564b392de73787c81e77769c0183dc2917c47b111cb8af64af90ada8",
+  "host": {
+    "host_id": "f461a508-9aa5-42b4-b445-770aa2f14576",
+    "system": "Linux",
+    "release": "7.2.4",
+    "version": "#1-NixOS SMP PREEMPT_DYNAMIC Mon Sep  7 15:37:28 UTC 2026",
+    "machine": "x86_64",
+    "processor": "",
+    "cpu_model": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+    "logical_cpus": 24,
+    "physical_cores": 12,
+    "total_memory_bytes": 28871450624
+  },
+  "cpu_controls_before": {
+    "cpu": 3,
+    "governor": "powersave",
+    "boost": "1",
+    "no_turbo": null
+  },
+  "cpu_controls_after": {
+    "cpu": 3,
+    "governor": "powersave",
+    "boost": "1",
+    "no_turbo": null
+  },
+  "binary_sha256": "8d11572f82cde7c9c1ee1c9ad067b4f98f5a34fef2bd3105beb026628edff72b",
+  "instances_sha256": "469dfe4565098c474adabfe9f12c0f62ce73d02044f7fb5ea6dcd9a5f349324c",
+  "raw_sha256": "586868159d047783420d334a1284f9120caafa3b46f8f666d0a2a717076d87ce",
+  "rounds": 7,
+  "solver_limit_seconds": 5,
+  "single_worker_cpu": 3,
+  "parallel_cpus": "0-7",
+  "timing": "parent process start to solver exit, including all imports, input loading, construction, solving, certificate replay and output",
+  "threads": "Configured worker budgets. Z3 Optimize may not use all requested workers.",
+  "z3_subset_encoding": "pseudo-Boolean equality; bit-vector encoding was slower on the primary fixture",
+  "rows": {
+    "schedule-18-27-41": {
+      "kind": "scheduler",
+      "input_sha256": "657c39695487e275e82a964cc50f773cc5e57476a0804f1ea9610efcaffda5af",
+      "arms": {
+        "ergodis": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 3322629,
+            "minimum": 2571701,
+            "maximum": 4448476
+          },
+          "elapsed_ns": {
+            "median": 690486,
+            "minimum": 418770,
+            "maximum": 761388
+          },
+          "peak_rss_kib": {
+            "median": 2312,
+            "minimum": 2244,
+            "maximum": 2380
+          },
+          "work": {
+            "median": 61,
+            "minimum": 61,
+            "maximum": 61
+          },
+          "answer": 12
+        },
+        "cp-sat-1": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 322985628,
+            "minimum": 312962798,
+            "maximum": 706426800
+          },
+          "elapsed_ns": {
+            "median": 20123445,
+            "minimum": 19782028,
+            "maximum": 55414133
+          },
+          "peak_rss_kib": {
+            "median": 75372,
+            "minimum": 74452,
+            "maximum": 75452
+          },
+          "answer": 12
+        },
+        "z3-pb-1": {
+          "samples": 3,
+          "completed": 0,
+          "status": "bounded",
+          "external_ns": {
+            "median": 5090028528,
+            "minimum": 5087551819,
+            "maximum": 5138369252
+          },
+          "elapsed_ns": {
+            "median": 5019452263,
+            "minimum": 5018243454,
+            "maximum": 5056426644
+          },
+          "peak_rss_kib": {
+            "median": 53176,
+            "minimum": 52876,
+            "maximum": 53308
+          },
+          "answer": null
+        },
+        "z3-int-1": {
+          "samples": 3,
+          "completed": 0,
+          "status": "bounded",
+          "external_ns": {
+            "median": 5107866716,
+            "minimum": 5075454448,
+            "maximum": 5110797562
+          },
+          "elapsed_ns": {
+            "median": 5035131886,
+            "minimum": 5020028664,
+            "maximum": 5035635478
+          },
+          "peak_rss_kib": {
+            "median": 53052,
+            "minimum": 52880,
+            "maximum": 56552
+          },
+          "answer": null
+        },
+        "cp-sat-8": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 429221541,
+            "minimum": 379363906,
+            "maximum": 521394352
+          },
+          "elapsed_ns": {
+            "median": 27318468,
+            "minimum": 22909985,
+            "maximum": 30301223
+          },
+          "peak_rss_kib": {
+            "median": 78388,
+            "minimum": 77980,
+            "maximum": 79424
+          },
+          "answer": 12
+        },
+        "z3-pb-8": {
+          "samples": 3,
+          "completed": 0,
+          "status": "bounded",
+          "external_ns": {
+            "median": 5114294773,
+            "minimum": 5089212111,
+            "maximum": 5147884460
+          },
+          "elapsed_ns": {
+            "median": 5023874233,
+            "minimum": 5019508450,
+            "maximum": 5034522866
+          },
+          "peak_rss_kib": {
+            "median": 52660,
+            "minimum": 52588,
+            "maximum": 53108
+          },
+          "answer": null
+        },
+        "z3-int-8": {
+          "samples": 3,
+          "completed": 0,
+          "status": "bounded",
+          "external_ns": {
+            "median": 5107109495,
+            "minimum": 5085965567,
+            "maximum": 5148848328
+          },
+          "elapsed_ns": {
+            "median": 5035590574,
+            "minimum": 5025204624,
+            "maximum": 5047618333
+          },
+          "peak_rss_kib": {
+            "median": 53136,
+            "minimum": 52724,
+            "maximum": 56580
+          },
+          "answer": null
+        }
+      }
+    },
+    "schedule-18-27-73": {
+      "kind": "scheduler",
+      "input_sha256": "9baa37dafa1b8df5af8b2f1df3d39dda8ecff7b7bb7f5ed3f49656be73151872",
+      "arms": {
+        "ergodis": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 3446079,
+            "minimum": 2692175,
+            "maximum": 6544640
+          },
+          "elapsed_ns": {
+            "median": 871744,
+            "minimum": 572657,
+            "maximum": 889367
+          },
+          "peak_rss_kib": {
+            "median": 2320,
+            "minimum": 2236,
+            "maximum": 2388
+          },
+          "work": {
+            "median": 5057,
+            "minimum": 5057,
+            "maximum": 5057
+          },
+          "answer": 10
+        },
+        "cp-sat-1": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 305361555,
+            "minimum": 301125284,
+            "maximum": 311494198
+          },
+          "elapsed_ns": {
+            "median": 11402650,
+            "minimum": 11294108,
+            "maximum": 11556146
+          },
+          "peak_rss_kib": {
+            "median": 75100,
+            "minimum": 75012,
+            "maximum": 75244
+          },
+          "answer": 10
+        },
+        "z3-pb-1": {
+          "samples": 3,
+          "completed": 0,
+          "status": "bounded",
+          "external_ns": {
+            "median": 5092166323,
+            "minimum": 5089651079,
+            "maximum": 5104667794
+          },
+          "elapsed_ns": {
+            "median": 5018817885,
+            "minimum": 5018656525,
+            "maximum": 5037024623
+          },
+          "peak_rss_kib": {
+            "median": 55720,
+            "minimum": 55704,
+            "maximum": 55832
+          },
+          "answer": null
+        },
+        "z3-int-1": {
+          "samples": 3,
+          "completed": 0,
+          "status": "bounded",
+          "external_ns": {
+            "median": 5103489400,
+            "minimum": 5076269160,
+            "maximum": 5110713517
+          },
+          "elapsed_ns": {
+            "median": 5035765859,
+            "minimum": 5019811695,
+            "maximum": 5036571641
+          },
+          "peak_rss_kib": {
+            "median": 55832,
+            "minimum": 55764,
+            "maximum": 55852
+          },
+          "answer": null
+        },
+        "cp-sat-8": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 387064095,
+            "minimum": 323987940,
+            "maximum": 528737393
+          },
+          "elapsed_ns": {
+            "median": 20115840,
+            "minimum": 14703349,
+            "maximum": 22513517
+          },
+          "peak_rss_kib": {
+            "median": 77836,
+            "minimum": 77356,
+            "maximum": 78228
+          },
+          "answer": 10
+        },
+        "z3-pb-8": {
+          "samples": 3,
+          "completed": 0,
+          "status": "bounded",
+          "external_ns": {
+            "median": 5119795280,
+            "minimum": 5115069645,
+            "maximum": 5121029601
+          },
+          "elapsed_ns": {
+            "median": 5025356075,
+            "minimum": 5023894343,
+            "maximum": 5025939679
+          },
+          "peak_rss_kib": {
+            "median": 54828,
+            "minimum": 54700,
+            "maximum": 55824
+          },
+          "answer": null
+        },
+        "z3-int-8": {
+          "samples": 3,
+          "completed": 0,
+          "status": "bounded",
+          "external_ns": {
+            "median": 5114551268,
+            "minimum": 5106946127,
+            "maximum": 5138165946
+          },
+          "elapsed_ns": {
+            "median": 5035531284,
+            "minimum": 5035028573,
+            "maximum": 5044785292
+          },
+          "peak_rss_kib": {
+            "median": 55612,
+            "minimum": 54968,
+            "maximum": 55624
+          },
+          "answer": null
+        }
+      }
+    },
+    "schedule-18-27-109": {
+      "kind": "scheduler",
+      "input_sha256": "f353c58ea709986d86691183a2eb7c9908ec462188aa4931755ec096c97aecb5",
+      "arms": {
+        "ergodis": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 3642648,
+            "minimum": 2935019,
+            "maximum": 3829116
+          },
+          "elapsed_ns": {
+            "median": 950241,
+            "minimum": 917990,
+            "maximum": 963115
+          },
+          "peak_rss_kib": {
+            "median": 2384,
+            "minimum": 2308,
+            "maximum": 2384
+          },
+          "work": {
+            "median": 6637,
+            "minimum": 6637,
+            "maximum": 6637
+          },
+          "answer": 11
+        },
+        "cp-sat-1": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 312095322,
+            "minimum": 307598533,
+            "maximum": 338366083
+          },
+          "elapsed_ns": {
+            "median": 11955778,
+            "minimum": 11873806,
+            "maximum": 12071675
+          },
+          "peak_rss_kib": {
+            "median": 75148,
+            "minimum": 75072,
+            "maximum": 75312
+          },
+          "answer": 11
+        },
+        "z3-pb-1": {
+          "samples": 3,
+          "completed": 0,
+          "status": "bounded",
+          "external_ns": {
+            "median": 5093054608,
+            "minimum": 5087787763,
+            "maximum": 5093814091
+          },
+          "elapsed_ns": {
+            "median": 5018945808,
+            "minimum": 5018640634,
+            "maximum": 5019825758
+          },
+          "peak_rss_kib": {
+            "median": 54344,
+            "minimum": 54304,
+            "maximum": 54564
+          },
+          "answer": null
+        },
+        "z3-int-1": {
+          "samples": 3,
+          "completed": 0,
+          "status": "bounded",
+          "external_ns": {
+            "median": 5106030402,
+            "minimum": 5105114723,
+            "maximum": 5109941387
+          },
+          "elapsed_ns": {
+            "median": 5034823097,
+            "minimum": 5033890721,
+            "maximum": 5035547382
+          },
+          "peak_rss_kib": {
+            "median": 54532,
+            "minimum": 54508,
+            "maximum": 54628
+          },
+          "answer": null
+        },
+        "cp-sat-8": {
+          "samples": 7,
+          "completed": 7,
+          "status": "ok",
+          "external_ns": {
+            "median": 381632110,
+            "minimum": 323521129,
+            "maximum": 448051738
+          },
+          "elapsed_ns": {
+            "median": 17218396,
+            "minimum": 10876900,
+            "maximum": 26955961
+          },
+          "peak_rss_kib": {
+            "median": 78148,
+            "minimum": 77644,
+            "maximum": 78944
+          },
+          "answer": 11
+        },
+        "z3-pb-8": {
+          "samples": 3,
+          "completed": 0,
+          "status": "bounded",
+          "external_ns": {
+            "median": 5110748792,
+            "minimum": 5069376715,
+            "maximum": 5142575429
+          },
+          "elapsed_ns": {
+            "median": 5023872812,
+            "minimum": 5010874152,
+            "maximum": 5034991751
+          },
+          "peak_rss_kib": {
+            "median": 54408,
+            "minimum": 54248,
+            "maximum": 54472
+          },
+          "answer": null
+        },
+        "z3-int-8": {
+          "samples": 3,
+          "completed": 0,
+          "status": "bounded",
+          "external_ns": {
+            "median": 5074237143,
+            "minimum": 5072287474,
+            "maximum": 5100890436
+          },
+          "elapsed_ns": {
+            "median": 5019872288,
+            "minimum": 5019133995,
+            "maximum": 5034767067
+          },
+          "peak_rss_kib": {
+            "median": 54444,
+            "minimum": 54264,
+            "maximum": 54580
+          },
+          "answer": null
+        }
+      }
+    }
+  }
+}

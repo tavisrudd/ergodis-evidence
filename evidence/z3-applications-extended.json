@@ -1,0 +1,215 @@
+{
+  "cpu_controls_after": {
+    "boost": "1",
+    "cpu": 3,
+    "governor": "powersave",
+    "no_turbo": null
+  },
+  "ergodis": {
+    "compiler": "rustc 1.95.0 (59807616e 2026-04-14) (built from a source tarball)",
+    "features": "-",
+    "profile": "release",
+    "recipe": "nix develop -c cargo build --release --bin bench_kernels",
+    "sha256": "bdb6111696e5e0161ee9e690a131339c9fe985b8ff1adc08db59f299f00aed54",
+    "source_dirty": true,
+    "source_revision": "1969f2e"
+  },
+  "host": {
+    "cpu_model": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+    "host_id": "f461a508-9aa5-42b4-b445-770aa2f14576",
+    "logical_cpus": 24,
+    "machine": "x86_64",
+    "physical_cores": 12,
+    "processor": "",
+    "release": "7.2.4",
+    "system": "Linux",
+    "total_memory_bytes": 28871450624,
+    "version": "#1-NixOS SMP PREEMPT_DYNAMIC Mon Sep  7 15:37:28 UTC 2026"
+  },
+  "protocol": "fresh process, CPU 3, rotated arms, choom -n 1000; cold one query and warm eight-query batch; startup, model construction and every solve included; 10-second process limit; current shared host; older comparisons remain historical",
+  "results": {
+    "hamming_outer_lrc:cold": {
+      "arms": {
+        "ergodis": {
+          "cpu_ms": {
+            "max": 225.177,
+            "median": 223.603,
+            "min": 222.64899999999997,
+            "n": 7
+          },
+          "peak_rss_kib": {
+            "max": 2616,
+            "median": 2496,
+            "min": 2384,
+            "n": 7
+          },
+          "samples": 7,
+          "wall_ms": {
+            "ci95": [
+              223.73082468321746,
+              225.37824369974544
+            ],
+            "geometric_mean": 224.55302342342046,
+            "max": 225.898412,
+            "median": 224.375666,
+            "min": 223.654444,
+            "n": 7
+          }
+        },
+        "z3": {
+          "status": "timeout"
+        }
+      },
+      "checksum": 5,
+      "repetitions": 1,
+      "variant": "jin-fu-hamming:rust:6",
+      "z3_parameters": [
+        "hamming",
+        6,
+        1
+      ]
+    },
+    "hamming_outer_lrc:warm_batch": {
+      "arms": {
+        "ergodis": {
+          "cpu_ms": {
+            "max": 1755.618,
+            "median": 1751.7930000000001,
+            "min": 1714.208,
+            "n": 7
+          },
+          "peak_rss_kib": {
+            "max": 2552,
+            "median": 2488,
+            "min": 2352,
+            "n": 7
+          },
+          "samples": 7,
+          "wall_ms": {
+            "ci95": [
+              1736.8681433076645,
+              1764.5027046273406
+            ],
+            "geometric_mean": 1750.6308966905165,
+            "max": 1760.146746,
+            "median": 1755.433027,
+            "min": 1717.38431,
+            "n": 7
+          }
+        },
+        "z3": {
+          "status": "timeout"
+        }
+      },
+      "checksum": 40,
+      "repetitions": 8,
+      "variant": "jin-fu-hamming:rust:6",
+      "z3_parameters": [
+        "hamming",
+        6,
+        1
+      ]
+    },
+    "represented_gf4_tower:cold": {
+      "arms": {
+        "ergodis": {
+          "cpu_ms": {
+            "max": 5.223999999999999,
+            "median": 3.5549999999999997,
+            "min": 3.34,
+            "n": 7
+          },
+          "peak_rss_kib": {
+            "max": 3144,
+            "median": 3096,
+            "min": 2936,
+            "n": 7
+          },
+          "samples": 7,
+          "wall_ms": {
+            "ci95": [
+              3.4616622253259233,
+              5.142974160731314
+            ],
+            "geometric_mean": 4.219388507595726,
+            "max": 6.397592,
+            "median": 3.803993,
+            "min": 3.612696,
+            "n": 7
+          }
+        },
+        "z3": {
+          "status": "timeout"
+        }
+      },
+      "checksum": 2,
+      "repetitions": 1,
+      "variant": "transfer-tower:rust:6:4",
+      "z3_parameters": [
+        "tower",
+        6,
+        4
+      ]
+    },
+    "represented_gf4_tower:warm_batch": {
+      "arms": {
+        "ergodis": {
+          "cpu_ms": {
+            "max": 7.549,
+            "median": 6.860999999999999,
+            "min": 6.687,
+            "n": 7
+          },
+          "peak_rss_kib": {
+            "max": 3188,
+            "median": 3072,
+            "min": 2872,
+            "n": 7
+          },
+          "samples": 7,
+          "wall_ms": {
+            "ci95": [
+              6.9649649022634,
+              7.461662684967642
+            ],
+            "geometric_mean": 7.209037294488641,
+            "max": 7.793632,
+            "median": 7.114628,
+            "min": 6.998952,
+            "n": 7
+          }
+        },
+        "z3": {
+          "status": "timeout"
+        }
+      },
+      "checksum": 16,
+      "repetitions": 8,
+      "variant": "transfer-tower:rust:6:4",
+      "z3_parameters": [
+        "tower",
+        6,
+        4
+      ]
+    }
+  },
+  "schema": "ergodis-z3-applications-v1",
+  "z3_binary_sha256": "532ca758be3dd97befb3104acadc8501dc114a3ea7a153a1a2aec0ee4377beb9",
+  "z3_build": {
+    "binary_sha256": "532ca758be3dd97befb3104acadc8501dc114a3ea7a153a1a2aec0ee4377beb9",
+    "compiler": "g++ (GCC) 15.2.0",
+    "flags": [
+      "-std=c++17",
+      "-O3",
+      "-Wall",
+      "-Wextra",
+      "-Werror"
+    ],
+    "flake_lock_sha256": "74e82887c605bf915315abfe5fe722cb45dcda293f6808de48375b75a68862d5",
+    "library_sha256": "7d8507589c3f5cd194c156d70bfcdc935a713784f7df36553c8f0b8d22347fc8",
+    "recipe": "scripts/build-z3-datalog.sh <build-directory>",
+    "source_sha256": "887af5ef51d6711b8738522753878d3cc1d22dd2b04387087240747d02b7d864",
+    "z3_package": "z3-solver==4.16.0.0"
+  },
+  "z3_source_sha256": "887af5ef51d6711b8738522753878d3cc1d22dd2b04387087240747d02b7d864"
+}

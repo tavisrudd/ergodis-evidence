@@ -1,0 +1,304 @@
+{
+  "candidate_revision": "83b8afc5",
+  "measurement": {
+    "candidate_sha256": "0ba296a6cccba1ea6dd827cd2fd6c5d7580d45970f236d4cb8f3b147f1d3bc4f",
+    "codegen_units": 1,
+    "compiler": "rustc 1.95.0 (59807616e 2026-04-14)",
+    "control_revision": "51f2eecd",
+    "control_sha256": "e085ea638b078256453af7ddc900e1f500ea4964a885b0a4cf1a603025041ce7",
+    "cpu": 8,
+    "enabled_percent": 100,
+    "features": [
+      "parallel",
+      "large-css",
+      "control-plane"
+    ],
+    "lto": "thin",
+    "profile": "release",
+    "rounds": 3,
+    "scope": "whole-process instructions, including dense output and JSON projection; refusal costs are not solver speed comparisons",
+    "source_dirty": false
+  },
+  "outcome": "rejected: every frozen ladder row exceeds the half-sum entry bound before allocation",
+  "representation": "disjoint original-item halves; all equal-sum masks retained; matching run lengths multiply; smallest original-position witness",
+  "rows": [
+    {
+      "expected_count": "7777162806637",
+      "expected_witness": "137438428913",
+      "instruction_guard": {
+        "control_median": 30546028,
+        "dense_median": 30552940,
+        "dense_over_control_range": [
+          1.0002091237401014,
+          1.0002359413015232
+        ],
+        "halves_median": 1111573,
+        "null_median": 30546261,
+        "null_over_control_range": [
+          0.9999827148818451,
+          1.0000225890797907
+        ]
+      },
+      "maximum_half_sums": 16777216,
+      "required_half_sums": 1073741824,
+      "result": {
+        "feasible": null,
+        "item_count": 60,
+        "query": "count",
+        "refusal": "bounded subset-sum work exceeds its configured cap",
+        "status": "refused",
+        "subset_count": null,
+        "target": "16886",
+        "witness_words": []
+      },
+      "row": "C1",
+      "transitions": null,
+      "width": 52886,
+      "workspace_bytes": null
+    },
+    {
+      "expected_count": "1735352910881",
+      "expected_witness": "17179836367",
+      "instruction_guard": {
+        "control_median": 116885841,
+        "dense_median": 116892125,
+        "dense_over_control_range": [
+          1.0000465921352202,
+          1.0000537618581193
+        ],
+        "halves_median": 1112130,
+        "null_median": 116885980,
+        "null_over_control_range": [
+          0.9999976045174694,
+          1.0000019848442088
+        ]
+      },
+      "maximum_half_sums": 16777216,
+      "required_half_sums": 1073741824,
+      "result": {
+        "feasible": null,
+        "item_count": 60,
+        "query": "count",
+        "refusal": "bounded subset-sum work exceeds its configured cap",
+        "status": "refused",
+        "subset_count": null,
+        "target": "63030",
+        "witness_words": []
+      },
+      "row": "C2",
+      "transitions": null,
+      "width": 195557,
+      "workspace_bytes": null
+    },
+    {
+      "expected_count": "1388998726810",
+      "expected_witness": "133143982078",
+      "instruction_guard": {
+        "control_median": 162356223,
+        "dense_median": 162362239,
+        "dense_over_control_range": [
+          1.0000337898121794,
+          1.0000419386450004
+        ],
+        "halves_median": 1112029,
+        "null_median": 162356114,
+        "null_over_control_range": [
+          0.9999978257675701,
+          1.0000002032562527
+        ]
+      },
+      "maximum_half_sums": 16777216,
+      "required_half_sums": 1073741824,
+      "result": {
+        "feasible": null,
+        "item_count": 60,
+        "query": "count",
+        "refusal": "bounded subset-sum work exceeds its configured cap",
+        "status": "refused",
+        "subset_count": null,
+        "target": "91434",
+        "witness_words": []
+      },
+      "row": "C3",
+      "transitions": null,
+      "width": 285576,
+      "workspace_bytes": null
+    },
+    {
+      "expected_count": "603232181483",
+      "expected_witness": "25769795576",
+      "instruction_guard": {
+        "control_median": 361472968,
+        "dense_median": 361479212,
+        "dense_over_control_range": [
+          1.0000162972006532,
+          1.0000178270592008
+        ],
+        "halves_median": 1112240,
+        "null_median": 361472544,
+        "null_over_control_range": [
+          0.9999984009876121,
+          1.0000015464503558
+        ]
+      },
+      "maximum_half_sums": 16777216,
+      "required_half_sums": 1073741824,
+      "result": {
+        "feasible": null,
+        "item_count": 60,
+        "query": "count",
+        "refusal": "bounded subset-sum work exceeds its configured cap",
+        "status": "refused",
+        "subset_count": null,
+        "target": "202881",
+        "witness_words": []
+      },
+      "row": "C4",
+      "transitions": null,
+      "width": 625002,
+      "workspace_bytes": null
+    },
+    {
+      "expected_count": "410276597468",
+      "expected_witness": "33822867325",
+      "instruction_guard": {
+        "control_median": 499090661,
+        "dense_median": 499097074,
+        "dense_over_control_range": [
+          1.0000124145727223,
+          1.0000139794337344
+        ],
+        "halves_median": 1112663,
+        "null_median": 499090282,
+        "null_over_control_range": [
+          0.9999987697631292,
+          1.0000025766879437
+        ]
+      },
+      "maximum_half_sums": 16777216,
+      "required_half_sums": 1073741824,
+      "result": {
+        "feasible": null,
+        "item_count": 60,
+        "query": "count",
+        "refusal": "bounded subset-sum work exceeds its configured cap",
+        "status": "refused",
+        "subset_count": null,
+        "target": "279092",
+        "witness_words": []
+      },
+      "row": "C5",
+      "transitions": null,
+      "width": 866296,
+      "workspace_bytes": null
+    },
+    {
+      "expected_count": "327937162906",
+      "expected_witness": "17171480566",
+      "instruction_guard": {
+        "control_median": 635577376,
+        "dense_median": 635583916,
+        "dense_over_control_range": [
+          1.0000091617402291,
+          1.0000110891370435
+        ],
+        "halves_median": 1112262,
+        "null_median": 635577432,
+        "null_over_control_range": [
+          0.9999982645716172,
+          1.0000011202419943
+        ]
+      },
+      "maximum_half_sums": 16777216,
+      "required_half_sums": 1073741824,
+      "result": {
+        "feasible": null,
+        "item_count": 60,
+        "query": "count",
+        "refusal": "bounded subset-sum work exceeds its configured cap",
+        "status": "refused",
+        "subset_count": null,
+        "target": "356449",
+        "witness_words": []
+      },
+      "row": "C6",
+      "transitions": null,
+      "width": 1097493,
+      "workspace_bytes": null
+    },
+    {
+      "expected_count": "234318960675",
+      "expected_witness": "12884899675",
+      "instruction_guard": {
+        "control_median": 762903008,
+        "dense_median": 762909603,
+        "dense_over_control_range": [
+          1.0000078987760395,
+          1.000009909516818
+        ],
+        "halves_median": 1112447,
+        "null_median": 762903463,
+        "null_over_control_range": [
+          0.9999996473994766,
+          1.0000006213109751
+        ]
+      },
+      "maximum_half_sums": 16777216,
+      "required_half_sums": 1073741824,
+      "result": {
+        "feasible": null,
+        "item_count": 60,
+        "query": "count",
+        "refusal": "bounded subset-sum work exceeds its configured cap",
+        "status": "refused",
+        "subset_count": null,
+        "target": "426566",
+        "witness_words": []
+      },
+      "row": "C7",
+      "transitions": null,
+      "width": 1317625,
+      "workspace_bytes": null
+    },
+    {
+      "expected_count": "163987961313",
+      "expected_witness": "25761406975",
+      "instruction_guard": {
+        "control_median": 1114051996,
+        "dense_median": 1114058629,
+        "dense_over_control_range": [
+          1.0000058695644896,
+          1.0000061208967206
+        ],
+        "halves_median": 1112270,
+        "null_median": 1114053103,
+        "null_over_control_range": [
+          1.0000005026693304,
+          1.000001175887671
+        ]
+      },
+      "maximum_half_sums": 16777216,
+      "required_half_sums": 1073741824,
+      "result": {
+        "feasible": null,
+        "item_count": 60,
+        "query": "count",
+        "refusal": "bounded subset-sum work exceeds its configured cap",
+        "status": "refused",
+        "subset_count": null,
+        "target": "634550",
+        "witness_words": []
+      },
+      "row": "C8",
+      "transitions": null,
+      "width": 1966503,
+      "workspace_bytes": null
+    }
+  ],
+  "workspace_model": {
+    "arrays": 3,
+    "maximum_bytes": 805306368,
+    "record_bytes": 16,
+    "required_bytes_each_ladder_row": 51539607552
+  }
+}

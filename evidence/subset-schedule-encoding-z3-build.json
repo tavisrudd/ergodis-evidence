@@ -1,0 +1,39 @@
+{
+  "binary_sha256": "7959a4aa4a2bda5aad1b6a0b1f6295ffef2fa194fa704699c4b6225245ed6d46",
+  "build_script_sha256": "3c9f65b6a71dc59dba075c56a61f8576da83250a0bde3a00c167f3e3c27d6936",
+  "compiler": "g++ (GCC) 15.2.0",
+  "flags": [
+    "-std=c++17",
+    "-O3",
+    "-DNDEBUG",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-Wl,--disable-new-dtags"
+  ],
+  "flake_lock_sha256": "74e82887c605bf915315abfe5fe722cb45dcda293f6808de48375b75a68862d5",
+  "libraries_sha256": {
+    "ld-linux-x86-64.so.2": "5e6250bc71797bc3f75f8c3cee9d4f35e7ddd25ed07d8925ad9c2932d276182c",
+    "libc.so.6": "47462289165b3273a441819431453b13068aeecb718afa39d8c5f904e49f2519",
+    "libgcc_s.so.1": "ae044ece9877d38a4a4bcee7b9c15eed9b50d0dad24d41617eec8fff8bbd262d",
+    "libm.so.6": "95aafdf744c5bd6df251264d6a0b864159ba6f77c1f21997dd79dfb8ecc2e2bf",
+    "libpthread.so.0": "99dcacbf25209219bcb289e91b4d68d0e267a98db6cfa4445fbe960877092c4f",
+    "libstdc++.so.6": "596bed480091e75c87f3d40fbb4b76180d67bd0aedfeb54f7d5bcf24c1cabc90",
+    "libz3.so.4.16": "7d8507589c3f5cd194c156d70bfcdc935a713784f7df36553c8f0b8d22347fc8"
+  },
+  "link_flags": [
+    "-I Z3/include",
+    "-L Z3/lib",
+    "-Wl,-rpath,Z3/lib",
+    "-lz3"
+  ],
+  "ortools_acquisition": "https://github.com/google/or-tools/releases/download/v9.14/or-tools_amd64_debian-12_cpp_v9.14.6206.tar.gz",
+  "ortools_archive_sha256": "285e8ec3a3399e45cdb4f67f48d4b65dbfa9c013b29036d409c72f96f0f34ab9",
+  "recipe": "scripts/build-subset-schedule-controls.sh BUILD_DIR ORTOOLS_ROOT Z3_PACKAGE_ROOT",
+  "sources": {
+    "benches/subset_schedule_common.hpp": "c845021a7d72b1f87dbd77673026e2069a57df64b976fc24647dc7e8341c0ee3",
+    "benches/subset_schedule_z3.cpp": "3588491aae052d40163ae0cb995808f4e9776bbe89e5124f10823282cd677e0c"
+  },
+  "version": "4.16.0",
+  "z3_acquisition": "uv pip install z3-solver==4.16.0.0"
+}

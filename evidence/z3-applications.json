@@ -1,0 +1,540 @@
+{
+  "cpu_controls_after": {
+    "boost": "1",
+    "cpu": 3,
+    "governor": "powersave",
+    "no_turbo": null
+  },
+  "ergodis": {
+    "compiler": "rustc 1.95.0 (59807616e 2026-04-14) (built from a source tarball)",
+    "features": "-",
+    "profile": "release",
+    "recipe": "nix develop -c cargo build --release --bin bench_kernels",
+    "sha256": "bdb6111696e5e0161ee9e690a131339c9fe985b8ff1adc08db59f299f00aed54",
+    "source_dirty": true,
+    "source_revision": "1969f2e"
+  },
+  "host": {
+    "cpu_model": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+    "host_id": "f461a508-9aa5-42b4-b445-770aa2f14576",
+    "logical_cpus": 24,
+    "machine": "x86_64",
+    "physical_cores": 12,
+    "processor": "",
+    "release": "7.2.4",
+    "system": "Linux",
+    "total_memory_bytes": 28871450624,
+    "version": "#1-NixOS SMP PREEMPT_DYNAMIC Mon Sep  7 15:37:28 UTC 2026"
+  },
+  "protocol": "fresh process, CPU 3, rotated arms, choom -n 1000; cold one query and warm eight-query batch; startup, model construction and every solve included; 10-second process limit; current shared host; older comparisons remain historical",
+  "results": {
+    "azure_lrc_batch:cold": {
+      "arms": {
+        "ergodis": {
+          "cpu_ms": {
+            "max": 2.98,
+            "median": 2.199,
+            "min": 1.9689999999999999,
+            "n": 7
+          },
+          "peak_rss_kib": {
+            "max": 2200,
+            "median": 2116,
+            "min": 1864,
+            "n": 7
+          },
+          "samples": 7,
+          "wall_ms": {
+            "ci95": [
+              2.0717343013348,
+              2.94108529032075
+            ],
+            "geometric_mean": 2.4684301244128255,
+            "max": 3.623667,
+            "median": 2.33068,
+            "min": 2.095341,
+            "n": 7
+          }
+        },
+        "z3": {
+          "cpu_ms": {
+            "max": 26.325999999999997,
+            "median": 10.164,
+            "min": 10.082,
+            "n": 7
+          },
+          "peak_rss_kib": {
+            "max": 25508,
+            "median": 25428,
+            "min": 25368,
+            "n": 7
+          },
+          "samples": 7,
+          "wall_ms": {
+            "ci95": [
+              7.911623236226276,
+              22.46539788947249
+            ],
+            "geometric_mean": 13.331832730477055,
+            "max": 47.514663,
+            "median": 10.477809,
+            "min": 10.362495,
+            "n": 7
+          }
+        }
+      },
+      "checksum": 100000,
+      "repetitions": 1,
+      "variant": "application:azure:rust:100000:100000",
+      "z3_parameters": [
+        "azure",
+        100000,
+        100000
+      ]
+    },
+    "azure_lrc_batch:warm_batch": {
+      "arms": {
+        "ergodis": {
+          "cpu_ms": {
+            "max": 2.64,
+            "median": 2.404,
+            "min": 2.1879999999999997,
+            "n": 7
+          },
+          "peak_rss_kib": {
+            "max": 2116,
+            "median": 2096,
+            "min": 1940,
+            "n": 7
+          },
+          "samples": 7,
+          "wall_ms": {
+            "ci95": [
+              2.4054062869575583,
+              2.725735854032075
+            ],
+            "geometric_mean": 2.560566765361603,
+            "max": 2.833867,
+            "median": 2.573592,
+            "min": 2.334077,
+            "n": 7
+          }
+        },
+        "z3": {
+          "cpu_ms": {
+            "max": 20.490000000000002,
+            "median": 19.833999999999996,
+            "min": 19.512999999999998,
+            "n": 7
+          },
+          "peak_rss_kib": {
+            "max": 25944,
+            "median": 25836,
+            "min": 25712,
+            "n": 7
+          },
+          "samples": 7,
+          "wall_ms": {
+            "ci95": [
+              19.97076602146557,
+              20.663705830746963
+            ],
+            "geometric_mean": 20.314281534975372,
+            "max": 20.833322,
+            "median": 20.244055,
+            "min": 19.86563,
+            "n": 7
+          }
+        }
+      },
+      "checksum": 800000,
+      "repetitions": 8,
+      "variant": "application:azure:rust:100000:100000",
+      "z3_parameters": [
+        "azure",
+        100000,
+        100000
+      ]
+    },
+    "qc_ldpc_codeword:cold": {
+      "arms": {
+        "ergodis": {
+          "cpu_ms": {
+            "max": 6.182,
+            "median": 5.826,
+            "min": 5.613999999999999,
+            "n": 7
+          },
+          "peak_rss_kib": {
+            "max": 4048,
+            "median": 3936,
+            "min": 3748,
+            "n": 7
+          },
+          "samples": 7,
+          "wall_ms": {
+            "ci95": [
+              5.84165718309191,
+              6.391418670270363
+            ],
+            "geometric_mean": 6.110358155242015,
+            "max": 6.429111,
+            "median": 6.173455,
+            "min": 5.777447,
+            "n": 7
+          }
+        },
+        "z3": {
+          "cpu_ms": {
+            "max": 993.054,
+            "median": 975.3929999999999,
+            "min": 926.917,
+            "n": 7
+          },
+          "peak_rss_kib": {
+            "max": 239604,
+            "median": 239492,
+            "min": 239368,
+            "n": 7
+          },
+          "samples": 7,
+          "wall_ms": {
+            "ci95": [
+              950.4353106666296,
+              994.3122174722207
+            ],
+            "geometric_mean": 972.1262476205626,
+            "max": 995.972827,
+            "median": 981.191434,
+            "min": 929.866197,
+            "n": 7
+          }
+        }
+      },
+      "checksum": 0,
+      "repetitions": 1,
+      "variant": "application:qc:rust:50000:4",
+      "z3_parameters": [
+        "qc",
+        50000,
+        4
+      ]
+    },
+    "qc_ldpc_codeword:warm_batch": {
+      "arms": {
+        "ergodis": {
+          "cpu_ms": {
+            "max": 25.755,
+            "median": 25.104,
+            "min": 20.529999999999998,
+            "n": 7
+          },
+          "peak_rss_kib": {
+            "max": 4040,
+            "median": 3944,
+            "min": 3784,
+            "n": 7
+          },
+          "samples": 7,
+          "wall_ms": {
+            "ci95": [
+              23.155980472474344,
+              27.317458173785685
+            ],
+            "geometric_mean": 25.150795773291467,
+            "max": 28.11995,
+            "median": 25.45096,
+            "min": 21.019628,
+            "n": 7
+          }
+        },
+        "z3": {
+          "cpu_ms": {
+            "max": 5269.37,
+            "median": 4871.945999999999,
+            "min": 4558.785,
+            "n": 7
+          },
+          "peak_rss_kib": {
+            "max": 276468,
+            "median": 276368,
+            "min": 276316,
+            "n": 7
+          },
+          "samples": 7,
+          "wall_ms": {
+            "ci95": [
+              4726.84207264969,
+              5201.349628030305
+            ],
+            "geometric_mean": 4958.4229606130275,
+            "max": 5288.560326,
+            "median": 5001.048357,
+            "min": 4570.760252,
+            "n": 7
+          }
+        }
+      },
+      "checksum": 0,
+      "repetitions": 8,
+      "variant": "application:qc:rust:50000:4",
+      "z3_parameters": [
+        "qc",
+        50000,
+        4
+      ]
+    },
+    "repair_dag:cold": {
+      "arms": {
+        "ergodis": {
+          "cpu_ms": {
+            "max": 3.0309999999999997,
+            "median": 2.5460000000000003,
+            "min": 2.236,
+            "n": 7
+          },
+          "peak_rss_kib": {
+            "max": 2156,
+            "median": 2104,
+            "min": 1968,
+            "n": 7
+          },
+          "samples": 7,
+          "wall_ms": {
+            "ci95": [
+              2.42709405130549,
+              3.7370582077019265
+            ],
+            "geometric_mean": 3.011675903097095,
+            "max": 4.817831,
+            "median": 2.745903,
+            "min": 2.382957,
+            "n": 7
+          }
+        },
+        "z3": {
+          "cpu_ms": {
+            "max": 7656.104,
+            "median": 5975.026000000001,
+            "min": 4630.097999999999,
+            "n": 7
+          },
+          "peak_rss_kib": {
+            "max": 92848,
+            "median": 92708,
+            "min": 92544,
+            "n": 7
+          },
+          "samples": 7,
+          "wall_ms": {
+            "ci95": [
+              5250.953761106657,
+              7161.630403601482
+            ],
+            "geometric_mean": 6132.323385426358,
+            "max": 7681.109255,
+            "median": 6032.822832,
+            "min": 4642.187584,
+            "n": 7
+          }
+        }
+      },
+      "checksum": 3,
+      "repetitions": 1,
+      "variant": "application:rdag:rust:21:3",
+      "z3_parameters": [
+        "rdag",
+        21,
+        3
+      ]
+    },
+    "repair_dag:warm_batch": {
+      "arms": {
+        "ergodis": {
+          "cpu_ms": {
+            "max": 3.427,
+            "median": 2.521,
+            "min": 2.211,
+            "n": 7
+          },
+          "peak_rss_kib": {
+            "max": 2152,
+            "median": 2120,
+            "min": 1888,
+            "n": 7
+          },
+          "samples": 7,
+          "wall_ms": {
+            "ci95": [
+              2.584317206328564,
+              5.050325829555161
+            ],
+            "geometric_mean": 3.6127059026282473,
+            "max": 7.160774,
+            "median": 3.635149,
+            "min": 2.331621,
+            "n": 7
+          }
+        },
+        "z3": {
+          "status": "timeout"
+        }
+      },
+      "checksum": 24,
+      "repetitions": 8,
+      "variant": "application:rdag:rust:21:3",
+      "z3_parameters": [
+        "rdag",
+        21,
+        3
+      ]
+    },
+    "vector_node_span:cold": {
+      "arms": {
+        "ergodis": {
+          "cpu_ms": {
+            "max": 4.165,
+            "median": 3.1799999999999997,
+            "min": 2.5300000000000002,
+            "n": 7
+          },
+          "peak_rss_kib": {
+            "max": 2232,
+            "median": 2136,
+            "min": 1972,
+            "n": 7
+          },
+          "samples": 7,
+          "wall_ms": {
+            "ci95": [
+              2.848649907639382,
+              3.809161318921567
+            ],
+            "geometric_mean": 3.294080606076516,
+            "max": 4.38216,
+            "median": 3.393028,
+            "min": 2.697573,
+            "n": 7
+          }
+        },
+        "z3": {
+          "cpu_ms": {
+            "max": 159.632,
+            "median": 148.694,
+            "min": 145.07399999999998,
+            "n": 7
+          },
+          "peak_rss_kib": {
+            "max": 39072,
+            "median": 38980,
+            "min": 38840,
+            "n": 7
+          },
+          "samples": 7,
+          "wall_ms": {
+            "ci95": [
+              145.47408189864146,
+              158.6081850612979
+            ],
+            "geometric_mean": 151.8992432614532,
+            "max": 167.456434,
+            "median": 149.528753,
+            "min": 145.895738,
+            "n": 7
+          }
+        }
+      },
+      "checksum": 4,
+      "repetitions": 1,
+      "variant": "application:vector:rust:64:2",
+      "z3_parameters": [
+        "vector",
+        64,
+        2
+      ]
+    },
+    "vector_node_span:warm_batch": {
+      "arms": {
+        "ergodis": {
+          "cpu_ms": {
+            "max": 3.4739999999999998,
+            "median": 3.397,
+            "min": 2.638,
+            "n": 7
+          },
+          "peak_rss_kib": {
+            "max": 2328,
+            "median": 2128,
+            "min": 2112,
+            "n": 7
+          },
+          "samples": 7,
+          "wall_ms": {
+            "ci95": [
+              3.0176690071471635,
+              3.7303217544968716
+            ],
+            "geometric_mean": 3.355126874684777,
+            "max": 3.688318,
+            "median": 3.61461,
+            "min": 2.786108,
+            "n": 7
+          }
+        },
+        "z3": {
+          "cpu_ms": {
+            "max": 1003.526,
+            "median": 994.986,
+            "min": 981.506,
+            "n": 7
+          },
+          "peak_rss_kib": {
+            "max": 40540,
+            "median": 40460,
+            "min": 40352,
+            "n": 7
+          },
+          "samples": 7,
+          "wall_ms": {
+            "ci95": [
+              991.4913078284843,
+              1005.5173825975152
+            ],
+            "geometric_mean": 998.4797167273277,
+            "max": 1007.116965,
+            "median": 998.619923,
+            "min": 985.152296,
+            "n": 7
+          }
+        }
+      },
+      "checksum": 32,
+      "repetitions": 8,
+      "variant": "application:vector:rust:64:2",
+      "z3_parameters": [
+        "vector",
+        64,
+        2
+      ]
+    }
+  },
+  "schema": "ergodis-z3-applications-v1",
+  "z3_binary_sha256": "567f2ad3f2af6ac4f3ee5a361dba298d81df4d07bb0016cc67040f26c11ff1cc",
+  "z3_build": {
+    "binary_sha256": "567f2ad3f2af6ac4f3ee5a361dba298d81df4d07bb0016cc67040f26c11ff1cc",
+    "compiler": "g++ (GCC) 15.2.0",
+    "flags": [
+      "-std=c++17",
+      "-O3",
+      "-Wall",
+      "-Wextra",
+      "-Werror"
+    ],
+    "flake_lock_sha256": "74e82887c605bf915315abfe5fe722cb45dcda293f6808de48375b75a68862d5",
+    "library_sha256": "7d8507589c3f5cd194c156d70bfcdc935a713784f7df36553c8f0b8d22347fc8",
+    "recipe": "scripts/build-z3-datalog.sh <build-directory>",
+    "source_sha256": "93687afa41a77376f0408ee23d4924e7e6e59722958f3a5d3a7a1be83f0e7736",
+    "z3_package": "z3-solver==4.16.0.0"
+  },
+  "z3_source_sha256": "93687afa41a77376f0408ee23d4924e7e6e59722958f3a5d3a7a1be83f0e7736"
+}

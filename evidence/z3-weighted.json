@@ -1,0 +1,292 @@
+{
+  "control_sha256": "f90a907e564b392de73787c81e77769c0183dc2917c47b111cb8af64af90ada8",
+  "control_source": "scripts/subset_schedule_control.py",
+  "cpu_controls_after": {
+    "boost": "1",
+    "cpu": 3,
+    "governor": "powersave",
+    "no_turbo": null
+  },
+  "ergodis": {
+    "compiler": "rustc 1.95.0 (59807616e 2026-04-14) (built from a source tarball)",
+    "features": "-",
+    "profile": "release",
+    "recipe": "nix develop -c cargo build --release --example negative_control_tier",
+    "sha256": "a144fdc64a4cfe70d3ffd9201225741ca9b93b6bdd401b741019b6ddea8af7af",
+    "source_dirty": false,
+    "source_revision": "498ed69"
+  },
+  "host": {
+    "cpu_model": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+    "host_id": "f461a508-9aa5-42b4-b445-770aa2f14576",
+    "logical_cpus": 24,
+    "machine": "x86_64",
+    "physical_cores": 12,
+    "processor": "",
+    "release": "7.2.4",
+    "system": "Linux",
+    "total_memory_bytes": 28871450624,
+    "version": "#1-NixOS SMP PREEMPT_DYNAMIC Mon Sep  7 15:37:28 UTC 2026"
+  },
+  "protocol": "fresh process, CPU 3, rotated arms; startup, model construction, solve and output included; seven completed rounds, three bounded rounds; Z3 solve limit 5 seconds and process limit 30 seconds; shared host",
+  "results": {
+    "W1": {
+      "answer": 1,
+      "arms": {
+        "ergodis": {
+          "cpu_ms": {
+            "max": 3.065,
+            "median": 2.7479999999999998,
+            "min": 2.32,
+            "n": 7
+          },
+          "peak_rss_kib": {
+            "max": 2140,
+            "median": 2100,
+            "min": 2004,
+            "n": 7
+          },
+          "samples": 7,
+          "status": "ok",
+          "wall_ms": {
+            "ci95": [
+              2.486997478819001,
+              4.261229225187381
+            ],
+            "geometric_mean": 3.2554057104623477,
+            "max": 5.997658,
+            "median": 3.186924,
+            "min": 2.50784,
+            "n": 7
+          }
+        },
+        "z3_pb": {
+          "cpu_ms": {
+            "max": 125.76599999999999,
+            "median": 73.276,
+            "min": 72.50699999999999,
+            "n": 7
+          },
+          "peak_rss_kib": {
+            "max": 41936,
+            "median": 41880,
+            "min": 41756,
+            "n": 7
+          },
+          "samples": 7,
+          "status": "ok",
+          "wall_ms": {
+            "ci95": [
+              65.88673999662768,
+              97.35644655266232
+            ],
+            "geometric_mean": 80.09056674172584,
+            "max": 129.228082,
+            "median": 73.959202,
+            "min": 73.177186,
+            "n": 7
+          }
+        }
+      },
+      "input_kind": "subset_sum",
+      "input_recipe": [
+        "negative_control_tier",
+        "emit",
+        "W1"
+      ],
+      "input_sha256": "7585b819d5fd9d5cc3ee690d53c116e6388a9bd6ed76c5b8405a3766daf31b5a"
+    },
+    "W2": {
+      "answer": 60,
+      "arms": {
+        "ergodis": {
+          "cpu_ms": {
+            "max": 3.878,
+            "median": 3.745,
+            "min": 3.006,
+            "n": 7
+          },
+          "peak_rss_kib": {
+            "max": 2556,
+            "median": 2528,
+            "min": 2408,
+            "n": 7
+          },
+          "samples": 7,
+          "status": "ok",
+          "wall_ms": {
+            "ci95": [
+              3.361591196028015,
+              4.077627165383698
+            ],
+            "geometric_mean": 3.702339203778945,
+            "max": 4.092299,
+            "median": 3.956166,
+            "min": 3.160114,
+            "n": 7
+          }
+        },
+        "z3_int": {
+          "completed_samples": 0,
+          "cpu_ms": {
+            "max": 5361.018999999999,
+            "median": 5360.675,
+            "min": 5359.238,
+            "n": 3
+          },
+          "peak_rss_kib": {
+            "max": 70184,
+            "median": 69572,
+            "min": 69528,
+            "n": 3
+          },
+          "samples": 3,
+          "status": "bounded",
+          "wall_ms": {
+            "ci95": [
+              5372.694212034167,
+              5378.536455856458
+            ],
+            "geometric_mean": 5375.6145402730235,
+            "max": 5376.618538,
+            "median": 5375.904223,
+            "min": 5374.321117,
+            "n": 3
+          }
+        },
+        "z3_pb": {
+          "completed_samples": 0,
+          "cpu_ms": {
+            "max": 5247.988,
+            "median": 5244.608,
+            "min": 5240.102,
+            "n": 3
+          },
+          "peak_rss_kib": {
+            "max": 69592,
+            "median": 69508,
+            "min": 69380,
+            "n": 3
+          },
+          "samples": 3,
+          "status": "bounded",
+          "wall_ms": {
+            "ci95": [
+              5251.842571104422,
+              5266.168640904765
+            ],
+            "geometric_mean": 5259.000727792188,
+            "max": 5261.097884,
+            "median": 5260.192147,
+            "min": 5255.713733,
+            "n": 3
+          }
+        }
+      },
+      "input_kind": "scheduler",
+      "input_recipe": [
+        "negative_control_tier",
+        "emit",
+        "W2"
+      ],
+      "input_sha256": "d59f3ac15358ce46fec9058317aada925648892f41e6dbda0861a3d476079866"
+    },
+    "W3": {
+      "answer": 300,
+      "arms": {
+        "ergodis": {
+          "cpu_ms": {
+            "max": 6.225999999999999,
+            "median": 5.521999999999999,
+            "min": 5.345,
+            "n": 7
+          },
+          "peak_rss_kib": {
+            "max": 3356,
+            "median": 3256,
+            "min": 3144,
+            "n": 7
+          },
+          "samples": 7,
+          "status": "ok",
+          "wall_ms": {
+            "ci95": [
+              5.59652844268973,
+              6.294353353648692
+            ],
+            "geometric_mean": 5.935193979309724,
+            "max": 6.457314,
+            "median": 5.75715,
+            "min": 5.494611,
+            "n": 7
+          }
+        },
+        "z3_int": {
+          "completed_samples": 0,
+          "cpu_ms": {
+            "max": 7383.59,
+            "median": 7370.119,
+            "min": 7369.475,
+            "n": 3
+          },
+          "peak_rss_kib": {
+            "max": 145560,
+            "median": 145460,
+            "min": 145264,
+            "n": 3
+          },
+          "samples": 3,
+          "status": "bounded",
+          "wall_ms": {
+            "ci95": [
+              7378.279982237316,
+              7413.267448697037
+            ],
+            "geometric_mean": 7395.753025871865,
+            "max": 7403.697521,
+            "median": 7393.299458,
+            "min": 7390.268804,
+            "n": 3
+          }
+        },
+        "z3_pb": {
+          "completed_samples": 0,
+          "cpu_ms": {
+            "max": 6484.411,
+            "median": 6472.15,
+            "min": 6454.855,
+            "n": 3
+          },
+          "peak_rss_kib": {
+            "max": 141776,
+            "median": 141716,
+            "min": 141284,
+            "n": 3
+          },
+          "samples": 3,
+          "status": "bounded",
+          "wall_ms": {
+            "ci95": [
+              6451.060568686344,
+              6525.363652088761
+            ],
+            "geometric_mean": 6488.105744539689,
+            "max": 6502.2298,
+            "median": 6489.673474,
+            "min": 6472.448423,
+            "n": 3
+          }
+        }
+      },
+      "input_kind": "scheduler",
+      "input_recipe": [
+        "negative_control_tier",
+        "emit",
+        "W3"
+      ],
+      "input_sha256": "0ad34bf970ededa2cbdc10427833666ff8bd1b05c177c4392a4a99ca5f699209"
+    }
+  },
+  "schema": "ergodis-weighted-z3-v1",
+  "z3_package": "z3-solver==4.16.0.0"
+}

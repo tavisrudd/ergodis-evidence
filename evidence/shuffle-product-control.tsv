@@ -1,0 +1,10 @@
+round	raw_states	classes	identity_classes	front	reachable_classes	peak_live_classes	peak_live_entries	compile_ns	query_plan_ns	identity_ns	quotient_ns	factorized_ns	identity_quotient	quotient_factorized	order	repetitions
+1	5184	153	5184	3	96	22	26	172241	7334	26378	5355	5272	4.926	1.016	identity quotient factorized	1000
+2	5184	153	5184	3	96	22	26	313714	7243	26268	5378	5215	4.884	1.031	factorized quotient identity	1000
+3	5184	153	5184	3	96	22	26	404934	7234	26622	5408	5168	4.923	1.046	identity quotient factorized	1000
+4	5184	153	5184	3	96	22	26	393633	7333	26319	5344	5257	4.925	1.017	factorized quotient identity	1000
+5	5184	153	5184	3	96	22	26	384596	7173	26170	5391	5209	4.854	1.035	identity quotient factorized	1000
+6	5184	153	5184	3	96	22	26	294769	7124	26623	5389	5180	4.940	1.040	factorized quotient identity	1000
+7	5184	153	5184	3	96	22	26	185516	7555	26798	6303	5216	4.252	1.208	identity quotient factorized	1000
+8	5184	153	5184	3	96	22	26	160719	7374	26690	5448	5264	4.899	1.035	factorized quotient identity	1000
+9	5184	153	5184	3	96	22	26	165168	7324	26899	5417	5491	4.966	0.987	identity quotient factorized	1000

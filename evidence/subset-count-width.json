@@ -1,0 +1,164 @@
+{
+  "rows": [
+    {
+      "expected_count": "7777162806637",
+      "expected_witness": "137438428913",
+      "result": {
+        "feasible": true,
+        "item_count": 60,
+        "query": "count",
+        "refusal": null,
+        "status": "complete",
+        "subset_count": "7777162806637",
+        "target": "16886",
+        "witness_words": [
+          "137438428913"
+        ]
+      },
+      "row": "C1",
+      "transitions": 999334,
+      "width": 52886,
+      "workspace_bytes": 1249752
+    },
+    {
+      "expected_count": "1735352910881",
+      "expected_witness": "17179836367",
+      "result": {
+        "feasible": true,
+        "item_count": 60,
+        "query": "count",
+        "refusal": null,
+        "status": "complete",
+        "subset_count": "1735352910881",
+        "target": "63030",
+        "witness_words": [
+          "17179836367"
+        ]
+      },
+      "row": "C2",
+      "transitions": 4050778,
+      "width": 195557,
+      "workspace_bytes": 4620240
+    },
+    {
+      "expected_count": "1388998726810",
+      "expected_witness": "133143982078",
+      "result": {
+        "feasible": true,
+        "item_count": 60,
+        "query": "count",
+        "refusal": null,
+        "status": "complete",
+        "subset_count": "1388998726810",
+        "target": "91434",
+        "witness_words": [
+          "133143982078"
+        ]
+      },
+      "row": "C3",
+      "transitions": 5630364,
+      "width": 285576,
+      "workspace_bytes": 6747160
+    },
+    {
+      "expected_count": "603232181483",
+      "expected_witness": "25769795576",
+      "result": {
+        "feasible": true,
+        "item_count": 60,
+        "query": "count",
+        "refusal": null,
+        "status": "complete",
+        "subset_count": "603232181483",
+        "target": "202881",
+        "witness_words": [
+          "25769795576"
+        ]
+      },
+      "row": "C4",
+      "transitions": 12955810,
+      "width": 625002,
+      "workspace_bytes": 14765840
+    },
+    {
+      "expected_count": "410276597468",
+      "expected_witness": "33822867325",
+      "result": {
+        "feasible": true,
+        "item_count": 60,
+        "query": "count",
+        "refusal": null,
+        "status": "complete",
+        "subset_count": "410276597468",
+        "target": "279092",
+        "witness_words": [
+          "33822867325"
+        ]
+      },
+      "row": "C5",
+      "transitions": 18082606,
+      "width": 866296,
+      "workspace_bytes": 20466304
+    },
+    {
+      "expected_count": "327937162906",
+      "expected_witness": "17171480566",
+      "result": {
+        "feasible": true,
+        "item_count": 60,
+        "query": "count",
+        "refusal": null,
+        "status": "complete",
+        "subset_count": "327937162906",
+        "target": "356449",
+        "witness_words": [
+          "17171480566"
+        ]
+      },
+      "row": "C6",
+      "transitions": 23163540,
+      "width": 1097493,
+      "workspace_bytes": 25928600
+    },
+    {
+      "expected_count": "234318960675",
+      "expected_witness": "12884899675",
+      "result": {
+        "feasible": true,
+        "item_count": 60,
+        "query": "count",
+        "refusal": null,
+        "status": "complete",
+        "subset_count": "234318960675",
+        "target": "426566",
+        "witness_words": [
+          "12884899675"
+        ]
+      },
+      "row": "C7",
+      "transitions": 29007082,
+      "width": 1317625,
+      "workspace_bytes": 31128944
+    },
+    {
+      "expected_count": "163987961313",
+      "expected_witness": "25761406975",
+      "result": {
+        "feasible": true,
+        "item_count": 60,
+        "query": "count",
+        "refusal": null,
+        "status": "complete",
+        "subset_count": "163987961313",
+        "target": "634550",
+        "witness_words": [
+          "25761406975"
+        ]
+      },
+      "row": "C8",
+      "transitions": 41927650,
+      "width": 1966503,
+      "workspace_bytes": 46458824
+    }
+  ]
+}
