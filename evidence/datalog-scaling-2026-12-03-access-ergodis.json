@@ -1,0 +1,1909 @@
+{
+  "artifacts": {
+    "benches/datalog-scaling/access.dl": "b55df14153b1aecd1632969bec812081b96d811a9d5c0707ddc942244fe527e3",
+    "benches/datalog-scaling/access.query.tql": "963a0b5169b68d8220ef4e581576f648ce646d06c9ecf9ee059fdfca037fc7fb",
+    "benches/datalog-scaling/access.sql": "1b0261904b0da5060bbbd98660b7605256ade0a0f36efeb7527838e130ecacc8",
+    "benches/datalog-scaling/access.tql": "f466f1f0a6d62cbe938f711697526887c7e7d51f06e3d33e236fb88f5d5f99a0",
+    "benches/datalog-scaling/blast.dl": "27c52df6fc24da06432331dcbfdc6ef5f050ec7cd943179966ebe1abf49cb16c",
+    "benches/datalog-scaling/blast.query.tql": "3111ba6eddfd5e7dbce10dbb49ee2958ca24404ad4cb579bccefe0240b227457",
+    "benches/datalog-scaling/blast.sql": "739bf4c8d041546de0c81264bf601117f0735943777814090abe484960871f2a",
+    "benches/datalog-scaling/blast.tql": "2826bf2352c3ec6548661827e0857c939f94779e3cfd616608e9283d6e15bc66",
+    "benches/datalog-scaling/blast_closure.dl": "d9ffe311e49cd09a93a64da6a6dbe944f1656b9bbd43507dda18fd782defbc3f",
+    "benches/datalog-scaling/blast_closure.query.tql": "d06f94aca7f6655adc5b384d0e027e4fd89388bd1bc1dd97d3e14d5518f6c738",
+    "benches/datalog-scaling/blast_closure.sql": "75591a11c41175ed0ff0bf12bf8a4d02ec218907b940d0c98ee6c1cfb33927c3",
+    "benches/datalog-scaling/blast_closure.tql": "037ac0360e67610e51d0ade36981dcdc4e0972a08cc1dbf7f36f1683aa51bd55",
+    "benches/datalog-scaling/lower_bound.c": "2e0898e7c1b6946f16968193a9f63b2ccd60b038527d5e0df7c73fcccd94bbeb",
+    "benches/datalog-scaling/z3.cpp": "db21d38ec1202b2b4ac85a27ffabde0253438fcad369f69d727507344376b052",
+    "crates/rules/examples/datalog_process.rs": "8b98f25c1ffd25edb875434a6f2ea458575989618ce1cf2600fa371ed3e9d9b3",
+    "raw_jsonl": {
+      "bytes": 92814,
+      "path": "evidence/datalog-scaling-2026-12-03-access-ergodis.raw.jsonl",
+      "sha256": "8708fd343b00d516d9123eabcfebcf6526ccc65334d0bfcdae8a51e2bbf12ce5"
+    },
+    "scripts/datalog-scaling.sh": "10161680b316ac4aaa9ecb55c50943eaa348d362f95591857de7d43fd8daf57a",
+    "scripts/datalog_scaling_facts.mjs": "4b709758571979eeb0018241698e634757307ac1dd0c8463d2ade2202cdcdccb",
+    "scripts/datalog_scaling_run.py": "cf420897fcbd4e8ca06dc24b7bb8aeb188a41ee04a72fb7d0c990b36ff910462",
+    "scripts/datalog_souffle_run.py": "fac5e75effee21c97b5c8382878d63ce92aee125d2973913b36a42f2137f4118",
+    "scripts/datalog_typedb_client.py": "043f2da0a808d75df93940ff741c3abd800f8240ea1e178611d50aaa5cd21764",
+    "wasm/www/access-model.js": "237e196beaa53f45069abe1f14de3b64e1cf4a0cd0a57ecf9fea0c24d0da63e1",
+    "wasm/www/blast-model.js": "78ef05ed907711c5125c9bfc7b7df9d74911dd3b81fb78359c28510e74db5c38"
+  },
+  "historical_reference": {
+    "comparators_rerun": false,
+    "measurement_month": "2026-10",
+    "path": "evidence/datalog-scaling.json",
+    "sha256": "48e2cb7c22873e6662ec6d629e91cc70f2e2a3e54c88b3220648a5557cfbffd2"
+  },
+  "host": {
+    "cpu_model": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+    "cpu_note": "logical CPUs 0-3 are full-size cores, 4-11 compact cores; 12-23 are their SMT siblings and are not used",
+    "host_id": "f461a508-9aa5-42b4-b445-770aa2f14576",
+    "loadavg_after": "2.63 2.60 2.52 1/5439 1954978",
+    "loadavg_before": "2.59 2.59 2.51 6/5458 1876590",
+    "logical_cpus": 24,
+    "machine": "x86_64",
+    "physical_cores": 12,
+    "processor": "",
+    "release": "7.2.14",
+    "system": "Linux",
+    "total_memory_bytes": 28871585792,
+    "version": "#1-NixOS SMP PREEMPT_DYNAMIC Fri Oct 30 12:08:34 UTC 2026"
+  },
+  "implementations": {
+    "ergodis": {
+      "binary_revision": "47c0fa14",
+      "binary_sha256": "5af9bd2171de70a0711f14d07ffe1234f68e54ab3bfd583c310a903b32f1109e",
+      "build": "cargo build --release -p ergodis-rules --example datalog_process",
+      "dirty": false,
+      "driver": "crates/rules/examples/datalog_process.rs",
+      "parallel_evaluation": false,
+      "profile": "release (opt-level 3, thin LTO, one codegen unit, panic abort)",
+      "revision": "8c0c7fd1a3f9",
+      "rustc": "rustc version 1.95.0 (59807616e 2026-04-14) (built from a source tarball)",
+      "source_form": "prepared: one integer array per relation, Demand::prepared_builder",
+      "threads": 1
+    },
+    "ergodis_n": {
+      "binary_revision": "8c0c7fd1",
+      "binary_sha256": "f1e18d236f07fa656040c55b1562880529bb11d02e44c9a3cbee73a7815db0fd",
+      "build": "cargo build --release -p ergodis-rules --example datalog_process --features parallel",
+      "driver": "crates/rules/examples/datalog_process.rs run --threads N",
+      "parallel_evaluation": true,
+      "rustc": "rustc version 1.95.0 (59807616e 2026-04-14) (built from a source tarball)"
+    },
+    "node": "v24.22.1"
+  },
+  "measurement_date": "2026-12-03",
+  "measurement_revision": "8c0c7fd1a3f9",
+  "post_run_annotations": [
+    "historical_reference",
+    "implementations.ergodis.binary_revision",
+    "implementations.ergodis_n.binary_revision",
+    "measurement_date",
+    "measurement_revision",
+    "protocol.rotated_order",
+    "reproduction",
+    "results.*.comparison_threads",
+    "retained_builds",
+    "runner_dirty",
+    "runner_revision"
+  ],
+  "protocol": {
+    "certificate_rounds": 3,
+    "closure_row_bound": "the Ergodis arms pass 67108864 rows above 500000 packages, where the default capacity of 2^24 rows is too small",
+    "cpu_order": "0,1,2,3,4,5,6,7,8,9,10,11",
+    "cpu_time": "user plus system time from wait4 for the engine and its children; for TypeDB plus the server's own time during the timed region, from /proc",
+    "engines": [
+      "ergodis"
+    ],
+    "exactness": "sorted distinct output lines hashed on each arm's first sample, equal to Ergodis's, no duplicate lines; any later sample whose raw bytes differ is canonicalised again and must match",
+    "fresh_process_per_sample": true,
+    "large_facts_threshold": 20000000,
+    "large_rounds": 5,
+    "multi_thread_cpus": "the first N of cpu_order, one logical CPU per physical core",
+    "oom_guard": "choom -n 1000",
+    "page_cache": "every fact file (and TypeDB's comma-separated copy) is mapped and each page touched before each sample",
+    "peak_rss": "GNU time %M wrapped directly around the engine; for TypeDB the server's VmHWM plus the client's %M",
+    "ratio": "geometric mean of per-round arm/Ergodis wall ratios, 95% t interval; ratio_over_ergodis_n the same against the Ergodis N-thread arm",
+    "rotated_order": "arm order rotated by the round number; TypeDB was absent from the rotation",
+    "rounds": 7,
+    "single_thread_cpu": 3,
+    "thread_probe": {
+      "engines": [
+        "typedb"
+      ],
+      "reps": 3,
+      "rule": "lowest median wall",
+      "threads": "2,4,8,12",
+      "typedb_instances": "blast-core:64000,access:50000,blast-closure:16000"
+    },
+    "thread_sweep": {
+      "counts": [
+        1,
+        4
+      ],
+      "engines": [
+        "ergodis",
+        "souffle",
+        "duckdb"
+      ],
+      "rule": "at each input size, an engine's fastest arm is the lowest geometric mean wall time among its one-thread arm and every count that completed; every count's time is kept",
+      "souffle": "one thread: souffle -o, run with -j 1; N threads: souffle -j 4 -o, run with -j N; the serial generated source has no OpenMP parallel region and the threaded one has at least one"
+    },
+    "timed_region": "spawn to reap: process startup, reading tab-separated fact files, evaluation, writing the complete output relation as tab-separated text, exit",
+    "timeout_s": 300.0,
+    "typedb_rounds": 3,
+    "typedb_timed_region": "after a fresh server on an empty data directory answers its health check (reported separately as server_start_ms): create the database, define schema and functions, bulk-load with typedb loader, run the read query over HTTP with no answer limit, write the rows as tab-separated text; the comma-separated loader inputs and the id list are written once per instance, outside the timed region",
+    "typedb_timeout_s": 300.0,
+    "wall_clock": "monotonic, parent process, around spawn and wait4",
+    "wall_summary": "geometric mean with 95% t interval on log wall times; median, min, max"
+  },
+  "replay": "scripts/datalog-scaling.sh",
+  "reproduction": {
+    "check_rounds": 3,
+    "command": "python3 scripts/datalog_scaling_run.py --engines ergodis --ergodis <retained-serial-driver> --ergodis-parallel <retained-parallel-driver> --programs benches/datalog-scaling --facts-script scripts/datalog_scaling_facts.mjs --work <fresh-work-directory> --output <December-summary.json> --raw-jsonl <December-raw.jsonl> --ladder \"access:1000,10000,50000,300000,1000000,1500000\" --thread-counts 4 --rounds 7 --large-rounds 5 --check-rounds 3 --cpu 3 --cpu-order 0,1,2,3,4,5,6,7,8,9,10,11 --timeout 300 --gnu-time <gnu-time-1.10> --reference evidence/datalog-scaling.json --reference-month 2026-10",
+    "cpu": 3,
+    "cpu_order": "0,1,2,3,4,5,6,7,8,9,10,11",
+    "engines": [
+      "ergodis"
+    ],
+    "gnu_time_version": "1.10",
+    "ladder_keys": [
+      "access:1000",
+      "access:10000",
+      "access:1000000",
+      "access:1500000",
+      "access:300000",
+      "access:50000"
+    ],
+    "large_rounds": 5,
+    "note": "Use the existing runner with these original ladder keys and fixed thread count, retained serial and parallel drivers, benches/datalog-scaling, and scripts/datalog_scaling_facts.mjs. Comparison columns use ergodis_tN at comparison_threads, not the fastest-arm alias.",
+    "rounds": 7,
+    "runner": "scripts/datalog_scaling_run.py",
+    "thread_counts": "4",
+    "timeout_s": 300
+  },
+  "results": {
+    "access:1000": {
+      "certificate": {
+        "certificate_build_ms": {
+          "max": 0.081442,
+          "median": 0.077704,
+          "min": 0.077304,
+          "n": 3
+        },
+        "checker_agrees": true,
+        "derivations": 6763,
+        "independent_check_ms": {
+          "max": 3.526017,
+          "median": 2.656708,
+          "min": 2.629447,
+          "n": 3
+        },
+        "process_peak_rss_kib": {
+          "max": 17496,
+          "median": 17496,
+          "min": 17496,
+          "n": 3
+        },
+        "process_wall_ms": {
+          "max": 6.238719,
+          "median": 5.355394,
+          "min": 5.343332,
+          "n": 3
+        },
+        "rounds": 3,
+        "source_bytes": 11684,
+        "source_encoding_ms": {
+          "max": 0.013275,
+          "median": 0.012463,
+          "min": 0.012443,
+          "n": 3
+        }
+      },
+      "comparison_threads": 4,
+      "domain": 1280,
+      "engines": {
+        "ergodis": {
+          "cpu_ms": {
+            "max": 3.633,
+            "median": 2.0309999999999997,
+            "min": 1.655,
+            "n": 7
+          },
+          "cpu_per_wall": {
+            "max": 0.939503677102522,
+            "median": 0.9232057562284377,
+            "min": 0.8272387190528355,
+            "n": 7
+          },
+          "cpus": "3",
+          "major_faults_max": 3,
+          "peak_rss_kib": {
+            "max": 3096,
+            "median": 3096,
+            "min": 3096,
+            "n": 7
+          },
+          "ratio_over_ergodis": null,
+          "ratio_over_ergodis_n": null,
+          "rounds": 7,
+          "wall_ms": {
+            "ci95": [
+              1.7376483164419647,
+              3.058017828933314
+            ],
+            "geometric_mean": 2.305159329004285,
+            "max": 4.391719,
+            "median": 2.173618,
+            "min": 1.79347,
+            "n": 7
+          }
+        },
+        "ergodis_default_bound": {
+          "cpu_ms": {
+            "max": 2.6449999999999996,
+            "median": 2.1009999999999995,
+            "min": 1.6449999999999998,
+            "n": 7
+          },
+          "cpu_per_wall": {
+            "max": 0.9520213780013188,
+            "median": 0.9300647822630708,
+            "min": 0.9054684130168359,
+            "n": 7
+          },
+          "cpus": "3",
+          "major_faults_max": 0,
+          "peak_rss_kib": {
+            "max": 3096,
+            "median": 3096,
+            "min": 3096,
+            "n": 7
+          },
+          "ratio_over_ergodis": {
+            "ci95": [
+              0.8033431778273608,
+              1.20656595133549
+            ],
+            "geometric_mean": 0.9845235018038652,
+            "n": 7
+          },
+          "ratio_over_ergodis_n": {
+            "ci95": [
+              0.8033431778273608,
+              1.20656595133549
+            ],
+            "geometric_mean": 0.9845235018038652,
+            "n": 7
+          },
+          "rounds": 7,
+          "wall_ms": {
+            "ci95": [
+              1.9684378993094607,
+              2.6165699799661377
+            ],
+            "geometric_mean": 2.2694835348071467,
+            "max": 2.92114,
+            "median": 2.219273,
+            "min": 1.768694,
+            "n": 7
+          }
+        },
+        "ergodis_n": {
+          "arm": "ergodis",
+          "cpu_ms": {
+            "max": 3.633,
+            "median": 2.0309999999999997,
+            "min": 1.655,
+            "n": 7
+          },
+          "cpu_per_wall": {
+            "max": 0.939503677102522,
+            "median": 0.9232057562284377,
+            "min": 0.8272387190528355,
+            "n": 7
+          },
+          "cpus": "3",
+          "major_faults_max": 3,
+          "peak_rss_kib": {
+            "max": 3096,
+            "median": 3096,
+            "min": 3096,
+            "n": 7
+          },
+          "ratio_over_ergodis": null,
+          "ratio_over_ergodis_n": null,
+          "rounds": 7,
+          "threads": 1,
+          "wall_ms": {
+            "ci95": [
+              1.7376483164419647,
+              3.058017828933314
+            ],
+            "geometric_mean": 2.305159329004285,
+            "max": 4.391719,
+            "median": 2.173618,
+            "min": 1.79347,
+            "n": 7
+          },
+          "wall_ms_by_threads": {
+            "1": 2.305159329004285,
+            "4": 3.1079046194481528
+          }
+        },
+        "ergodis_t4": {
+          "cpu_ms": {
+            "max": 5.237,
+            "median": 2.783,
+            "min": 2.558,
+            "n": 7
+          },
+          "cpu_per_wall": {
+            "max": 1.0120644571904251,
+            "median": 0.9963414842957785,
+            "min": 0.8919440116840499,
+            "n": 7
+          },
+          "cpus": "0,1,2,3",
+          "major_faults_max": 9,
+          "peak_rss_kib": {
+            "max": 3588,
+            "median": 3588,
+            "min": 3184,
+            "n": 7
+          },
+          "ratio_over_ergodis": {
+            "ci95": [
+              1.1570254941857039,
+              1.571051922570758
+            ],
+            "geometric_mean": 1.3482385275253899,
+            "n": 7
+          },
+          "ratio_over_ergodis_n": {
+            "ci95": [
+              1.1570254941857039,
+              1.571051922570758
+            ],
+            "geometric_mean": 1.3482385275253899,
+            "n": 7
+          },
+          "rounds": 7,
+          "stage_ms": {
+            "eval": 0.38655,
+            "prepare": 0.138198,
+            "read": 0.047558,
+            "total": 0.679906,
+            "write": 0.075882
+          },
+          "wall_ms": {
+            "ci95": [
+              2.477007822049094,
+              3.8994915710830265
+            ],
+            "geometric_mean": 3.1079046194481528,
+            "max": 5.25623,
+            "median": 2.989788,
+            "min": 2.527507,
+            "n": 7
+          }
+        }
+      },
+      "ergodis_row_bound": 8248,
+      "ergodis_stage_ms": {
+        "eval": 0.174244,
+        "prepare": 0.046366,
+        "read": 0.035596,
+        "total": 0.310187,
+        "write": 0.052788
+      },
+      "evaluation_rounds": 6,
+      "exact_agreement": [
+        "ergodis",
+        "ergodis_default_bound",
+        "ergodis_t4"
+      ],
+      "fact_files_sha256": {
+        "grants.facts": "19ab07d1ddde3c5e7cd5419a195b2a49cba7b637d8e5b6d56f29b8f14cba96a6",
+        "in_group.facts": "98990430475f4b10fafea755434272a049ccda74dfefe5af1192429f0c6df094",
+        "role_of.facts": "b70009d9d11ce234f655ffff8681879cb0914ee232281e73c030968c4b35d7cd",
+        "subgroup.facts": "f38f66711751ae95f1405b88c40a01ab5d254f3d1074c32b8988ea83832e01a3",
+        "user_role.facts": "38d214f63f465715955db202f65483a5c991a602d38f30fec8a8d66f0794bd45"
+      },
+      "fact_total": 1420,
+      "facts": {
+        "grants": 27,
+        "in_group": 1114,
+        "role_of": 15,
+        "subgroup": 223,
+        "user_role": 41
+      },
+      "generator": "wasm/www/access-model.js organisation(total), source(org)",
+      "instance": {
+        "domain": 1280,
+        "groups": 227,
+        "max_rows": 8248,
+        "users": 1031
+      },
+      "loadavg_range": [
+        2.59,
+        2.59
+      ],
+      "output_canonical_sha256": "0f8e8db12c149760f81eea89051801079a41143c8b2d37112e438b2c71cf1b1f",
+      "output_relation": "can_access",
+      "output_tuples": 2383,
+      "program": "benches/datalog-scaling/access.dl",
+      "query": "access",
+      "rounds": 7,
+      "size": 1000,
+      "sql": "benches/datalog-scaling/access.sql",
+      "threads": {
+        "ergodis": 1
+      },
+      "typeql": [
+        "benches/datalog-scaling/access.tql",
+        "benches/datalog-scaling/access.query.tql"
+      ]
+    },
+    "access:10000": {
+      "certificate": {
+        "certificate_build_ms": {
+          "max": 0.815038,
+          "median": 0.807484,
+          "min": 0.780453,
+          "n": 3
+        },
+        "checker_agrees": true,
+        "derivations": 68049,
+        "independent_check_ms": {
+          "max": 8.686918,
+          "median": 7.711582,
+          "min": 7.635129,
+          "n": 3
+        },
+        "process_peak_rss_kib": {
+          "max": 35940,
+          "median": 35940,
+          "min": 35940,
+          "n": 3
+        },
+        "process_wall_ms": {
+          "max": 23.44823,
+          "median": 22.945143,
+          "min": 22.502017,
+          "n": 3
+        },
+        "rounds": 3,
+        "source_bytes": 106828,
+        "source_encoding_ms": {
+          "max": 0.080781,
+          "median": 0.079869,
+          "min": 0.079548,
+          "n": 3
+        }
+      },
+      "comparison_threads": 4,
+      "domain": 12199,
+      "engines": {
+        "ergodis": {
+          "cpu_ms": {
+            "max": 14.863999999999999,
+            "median": 11.568999999999999,
+            "min": 10.947,
+            "n": 7
+          },
+          "cpu_per_wall": {
+            "max": 0.9819093896604755,
+            "median": 0.9804883973300477,
+            "min": 0.9036414665595638,
+            "n": 7
+          },
+          "cpus": "3",
+          "major_faults_max": 0,
+          "peak_rss_kib": {
+            "max": 32100,
+            "median": 32100,
+            "min": 32100,
+            "n": 7
+          },
+          "ratio_over_ergodis": null,
+          "ratio_over_ergodis_n": null,
+          "rounds": 7,
+          "wall_ms": {
+            "ci95": [
+              11.218932440283075,
+              13.69269891885059
+            ],
+            "geometric_mean": 12.394251251920057,
+            "max": 15.137853,
+            "median": 12.074478,
+            "min": 11.164844,
+            "n": 7
+          }
+        },
+        "ergodis_default_bound": {
+          "cpu_ms": {
+            "max": 12.91,
+            "median": 11.806000000000001,
+            "min": 10.755,
+            "n": 7
+          },
+          "cpu_per_wall": {
+            "max": 0.982766914368177,
+            "median": 0.9765492139488285,
+            "min": 0.7836899870028856,
+            "n": 7
+          },
+          "cpus": "3",
+          "major_faults_max": 0,
+          "peak_rss_kib": {
+            "max": 32100,
+            "median": 32100,
+            "min": 32100,
+            "n": 7
+          },
+          "ratio_over_ergodis": {
+            "ci95": [
+              0.9310365102677681,
+              1.1399792008866754
+            ],
+            "geometric_mean": 1.030224372149761,
+            "n": 7
+          },
+          "ratio_over_ergodis_n": {
+            "ci95": [
+              0.9310365102677681,
+              1.1399792008866754
+            ],
+            "geometric_mean": 1.030224372149761,
+            "n": 7
+          },
+          "rounds": 7,
+          "wall_ms": {
+            "ci95": [
+              11.167862152429214,
+              14.599372393523742
+            ],
+            "geometric_mean": 12.768859714275731,
+            "max": 15.675734,
+            "median": 12.173792,
+            "min": 10.987183,
+            "n": 7
+          }
+        },
+        "ergodis_n": {
+          "arm": "ergodis",
+          "cpu_ms": {
+            "max": 14.863999999999999,
+            "median": 11.568999999999999,
+            "min": 10.947,
+            "n": 7
+          },
+          "cpu_per_wall": {
+            "max": 0.9819093896604755,
+            "median": 0.9804883973300477,
+            "min": 0.9036414665595638,
+            "n": 7
+          },
+          "cpus": "3",
+          "major_faults_max": 0,
+          "peak_rss_kib": {
+            "max": 32100,
+            "median": 32100,
+            "min": 32100,
+            "n": 7
+          },
+          "ratio_over_ergodis": null,
+          "ratio_over_ergodis_n": null,
+          "rounds": 7,
+          "threads": 1,
+          "wall_ms": {
+            "ci95": [
+              11.218932440283075,
+              13.69269891885059
+            ],
+            "geometric_mean": 12.394251251920057,
+            "max": 15.137853,
+            "median": 12.074478,
+            "min": 11.164844,
+            "n": 7
+          },
+          "wall_ms_by_threads": {
+            "1": 12.394251251920057,
+            "4": 13.73045485404227
+          }
+        },
+        "ergodis_t4": {
+          "cpu_ms": {
+            "max": 15.396999999999997,
+            "median": 13.512,
+            "min": 12.668,
+            "n": 7
+          },
+          "cpu_per_wall": {
+            "max": 1.0019356149593384,
+            "median": 0.9949910139399895,
+            "min": 0.9606594365390975,
+            "n": 7
+          },
+          "cpus": "0,1,2,3",
+          "major_faults_max": 0,
+          "peak_rss_kib": {
+            "max": 32620,
+            "median": 32552,
+            "min": 32360,
+            "n": 7
+          },
+          "ratio_over_ergodis": {
+            "ci95": [
+              1.0242174925798013,
+              1.1982213914206497
+            ],
+            "geometric_mean": 1.1078083358940474,
+            "n": 7
+          },
+          "ratio_over_ergodis_n": {
+            "ci95": [
+              1.0242174925798013,
+              1.1982213914206497
+            ],
+            "geometric_mean": 1.1078083358940474,
+            "n": 7
+          },
+          "rounds": 7,
+          "stage_ms": {
+            "eval": 9.034466,
+            "prepare": 0.261296,
+            "read": 0.179404,
+            "total": 9.799561,
+            "write": 0.383584
+          },
+          "wall_ms": {
+            "ci95": [
+              12.898034488055838,
+              14.616598418423829
+            ],
+            "geometric_mean": 13.73045485404227,
+            "max": 15.455424,
+            "median": 13.543253,
+            "min": 12.643527,
+            "n": 7
+          }
+        }
+      },
+      "ergodis_row_bound": 82712,
+      "ergodis_stage_ms": {
+        "eval": 8.076773,
+        "prepare": 0.182039,
+        "read": 0.143767,
+        "total": 8.706344,
+        "write": 0.308986
+      },
+      "evaluation_rounds": 6,
+      "exact_agreement": [
+        "ergodis",
+        "ergodis_default_bound",
+        "ergodis_t4"
+      ],
+      "fact_files_sha256": {
+        "grants.facts": "0a1bdaf52d703c4f82f5e0b82076047fe075cc8e146954272214e85b94eef176",
+        "in_group.facts": "6e2d0e37cfc5227c41bfed2808503e8b0e532d07c3c341adaef2e28425153fc1",
+        "role_of.facts": "a219d4c7137c889acea4508c25084bf8c7f33dfc20b66d0af1867f2cc420aff1",
+        "subgroup.facts": "b4576f5f2413fe9baa6cf9d26ff4c1010ede54e9e3b94924afedd5850aafab5a",
+        "user_role.facts": "5a9a383c4f4b2e34daf5b7382ae7e74b3db61e1e74ac94b9680a350b2a49e929"
+      },
+      "fact_total": 13313,
+      "facts": {
+        "grants": 27,
+        "in_group": 11089,
+        "role_of": 15,
+        "subgroup": 1834,
+        "user_role": 348
+      },
+      "generator": "wasm/www/access-model.js organisation(total), source(org)",
+      "instance": {
+        "domain": 12199,
+        "groups": 1838,
+        "max_rows": 82712,
+        "users": 10339
+      },
+      "loadavg_range": [
+        2.59,
+        2.59
+      ],
+      "output_canonical_sha256": "2c9d2b750c3c38f1e978697bdfe3b6e571bb6056a84485599ac8de778a230832",
+      "output_relation": "can_access",
+      "output_tuples": 23713,
+      "program": "benches/datalog-scaling/access.dl",
+      "query": "access",
+      "rounds": 7,
+      "size": 10000,
+      "sql": "benches/datalog-scaling/access.sql",
+      "threads": {
+        "ergodis": 1
+      },
+      "typeql": [
+        "benches/datalog-scaling/access.tql",
+        "benches/datalog-scaling/access.query.tql"
+      ]
+    },
+    "access:1000000": {
+      "certificate": {
+        "certificate_build_ms": {
+          "max": 73.254029,
+          "median": 72.456382,
+          "min": 70.943285,
+          "n": 3
+        },
+        "checker_agrees": true,
+        "derivations": 6807189,
+        "independent_check_ms": {
+          "max": 917.545123,
+          "median": 902.465518,
+          "min": 896.17328,
+          "n": 3
+        },
+        "process_peak_rss_kib": {
+          "max": 649168,
+          "median": 649168,
+          "min": 649168,
+          "n": 3
+        },
+        "process_wall_ms": {
+          "max": 2132.99851,
+          "median": 2106.142351,
+          "min": 2100.069832,
+          "n": 3
+        },
+        "rounds": 3,
+        "source_bytes": 10557204,
+        "source_encoding_ms": {
+          "max": 7.546775,
+          "median": 7.474821,
+          "min": 7.174542,
+          "n": 3
+        }
+      },
+      "comparison_threads": 4,
+      "domain": 1211276,
+      "engines": {
+        "ergodis": {
+          "cpu_ms": {
+            "max": 947.064,
+            "median": 937.4369999999999,
+            "min": 919.4480000000001,
+            "n": 7
+          },
+          "cpu_per_wall": {
+            "max": 0.9975729573732052,
+            "median": 0.9958350693228425,
+            "min": 0.9935380107904935,
+            "n": 7
+          },
+          "cpus": "3",
+          "major_faults_max": 0,
+          "peak_rss_kib": {
+            "max": 253456,
+            "median": 253456,
+            "min": 253456,
+            "n": 7
+          },
+          "ratio_over_ergodis": null,
+          "rounds": 7,
+          "wall_ms": {
+            "ci95": [
+              928.2934599773548,
+              947.0641885428581
+            ],
+            "geometric_mean": 937.6318533428222,
+            "max": 951.221988,
+            "median": 939.717735,
+            "min": 924.349744,
+            "n": 7
+          }
+        },
+        "ergodis_default_bound": {
+          "cpu_ms": {
+            "max": 945.617,
+            "median": 916.0109999999999,
+            "min": 890.9289999999999,
+            "n": 7
+          },
+          "cpu_per_wall": {
+            "max": 0.9968504312069072,
+            "median": 0.9960833753790972,
+            "min": 0.9942055595917444,
+            "n": 7
+          },
+          "cpus": "3",
+          "major_faults_max": 0,
+          "peak_rss_kib": {
+            "max": 319120,
+            "median": 319120,
+            "min": 319120,
+            "n": 7
+          },
+          "ratio_over_ergodis": {
+            "ci95": [
+              0.961041614193342,
+              1.0039834691669207
+            ],
+            "geometric_mean": 0.9822779106910675,
+            "n": 7
+          },
+          "ratio_over_ergodis_n": {
+            "ci95": [
+              4.438298086460239,
+              4.8805344874911984
+            ],
+            "geometric_mean": 4.654166614629883,
+            "n": 7
+          },
+          "rounds": 7,
+          "wall_ms": {
+            "ci95": [
+              904.2261067469383,
+              938.1157329425183
+            ],
+            "geometric_mean": 921.0150578989812,
+            "max": 951.128256,
+            "median": 918.905155,
+            "min": 894.432155,
+            "n": 7
+          }
+        },
+        "ergodis_n": {
+          "arm": "ergodis_t4",
+          "cpu_ms": {
+            "max": 771.1949999999999,
+            "median": 674.824,
+            "min": 656.9359999999999,
+            "n": 7
+          },
+          "cpu_per_wall": {
+            "max": 3.5086524261922403,
+            "median": 3.4899822492514985,
+            "min": 3.331813827317456,
+            "n": 7
+          },
+          "cpus": "0,1,2,3",
+          "major_faults_max": 0,
+          "peak_rss_kib": {
+            "max": 258952,
+            "median": 258740,
+            "min": 258460,
+            "n": 7
+          },
+          "ratio_over_ergodis": {
+            "ci95": [
+              0.1995930010594846,
+              0.223171942879992
+            ],
+            "geometric_mean": 0.2110534478081168,
+            "n": 7
+          },
+          "ratio_over_ergodis_n": null,
+          "rounds": 7,
+          "stage_ms": {
+            "eval": 152.584543,
+            "prepare": 12.016319,
+            "read": 3.631533,
+            "total": 177.287008,
+            "write": 9.29951
+          },
+          "threads": 4,
+          "wall_ms": {
+            "ci95": [
+              187.84520989775916,
+              208.47284023429228
+            ],
+            "geometric_mean": 197.8904354227173,
+            "max": 219.798061,
+            "median": 192.529346,
+            "min": 187.453772,
+            "n": 7
+          },
+          "wall_ms_by_threads": {
+            "1": 937.6318533428222,
+            "4": 197.8904354227173
+          }
+        },
+        "ergodis_t4": {
+          "cpu_ms": {
+            "max": 771.1949999999999,
+            "median": 674.824,
+            "min": 656.9359999999999,
+            "n": 7
+          },
+          "cpu_per_wall": {
+            "max": 3.5086524261922403,
+            "median": 3.4899822492514985,
+            "min": 3.331813827317456,
+            "n": 7
+          },
+          "cpus": "0,1,2,3",
+          "major_faults_max": 0,
+          "peak_rss_kib": {
+            "max": 258952,
+            "median": 258740,
+            "min": 258460,
+            "n": 7
+          },
+          "ratio_over_ergodis": {
+            "ci95": [
+              0.1995930010594846,
+              0.223171942879992
+            ],
+            "geometric_mean": 0.2110534478081168,
+            "n": 7
+          },
+          "ratio_over_ergodis_n": null,
+          "rounds": 7,
+          "stage_ms": {
+            "eval": 152.584543,
+            "prepare": 12.016319,
+            "read": 3.631533,
+            "total": 177.287008,
+            "write": 9.29951
+          },
+          "wall_ms": {
+            "ci95": [
+              187.84520989775916,
+              208.47284023429228
+            ],
+            "geometric_mean": 197.8904354227173,
+            "max": 219.798061,
+            "median": 192.529346,
+            "min": 187.453772,
+            "n": 7
+          }
+        }
+      },
+      "ergodis_row_bound": 8273224,
+      "ergodis_stage_ms": {
+        "eval": 877.825577,
+        "prepare": 14.783382,
+        "read": 8.882492,
+        "total": 927.194552,
+        "write": 25.781225
+      },
+      "evaluation_rounds": 6,
+      "exact_agreement": [
+        "ergodis",
+        "ergodis_default_bound",
+        "ergodis_t4"
+      ],
+      "fact_files_sha256": {
+        "grants.facts": "4d9aa9902247a877d48e123865e1ad1ad350ef464d84ca3f6f33a374d250e7eb",
+        "in_group.facts": "86dcad0dcc7f9cd7d83eaa5616baff318dbc8b05b373696a3ce32fbfb3357980",
+        "role_of.facts": "9402dab9ddd9134d379314688109d8c256cc6cc1bebefb97e63e417a6a70eb6e",
+        "subgroup.facts": "1e9a2b3e8e9bf9d4c7fb6e1684684fb76c8e7b0ea9a84376f050162442b94d29",
+        "user_role.facts": "77a24c6d9cc1cd316c63d43d804f532aebf2a33f6778d5a8b6ee303382a8b7d8"
+      },
+      "fact_total": 1319610,
+      "facts": {
+        "grants": 27,
+        "in_group": 1108313,
+        "role_of": 15,
+        "subgroup": 177097,
+        "user_role": 34158
+      },
+      "generator": "wasm/www/access-model.js organisation(total), source(org)",
+      "instance": {
+        "domain": 1211276,
+        "groups": 177101,
+        "max_rows": 8273224,
+        "users": 1034153
+      },
+      "loadavg_range": [
+        2.5,
+        2.7
+      ],
+      "output_canonical_sha256": "bf4e554ae6d95ae9fda0a5d69ae92f647e86ff2be0482c3698a0648f68eb9e92",
+      "output_relation": "can_access",
+      "output_tuples": 2371240,
+      "program": "benches/datalog-scaling/access.dl",
+      "query": "access",
+      "rounds": 7,
+      "size": 1000000,
+      "sql": "benches/datalog-scaling/access.sql",
+      "threads": {
+        "ergodis": 4
+      },
+      "typeql": [
+        "benches/datalog-scaling/access.tql",
+        "benches/datalog-scaling/access.query.tql"
+      ]
+    },
+    "access:1500000": {
+      "certificate": {
+        "certificate_build_ms": {
+          "max": 107.874827,
+          "median": 107.762137,
+          "min": 107.339219,
+          "n": 3
+        },
+        "checker_agrees": true,
+        "derivations": 10210800,
+        "independent_check_ms": {
+          "max": 1399.786571,
+          "median": 1395.961325,
+          "min": 1390.005353,
+          "n": 3
+        },
+        "process_peak_rss_kib": {
+          "max": 1004388,
+          "median": 1004388,
+          "min": 1004388,
+          "n": 3
+        },
+        "process_wall_ms": {
+          "max": 3247.632053,
+          "median": 3239.621818,
+          "min": 3226.677604,
+          "n": 3
+        },
+        "rounds": 3,
+        "source_bytes": 15835148,
+        "source_encoding_ms": {
+          "max": 11.359386,
+          "median": 11.132052,
+          "min": 10.415117,
+          "n": 3
+        }
+      },
+      "comparison_threads": 4,
+      "domain": 1816869,
+      "engines": {
+        "ergodis": {
+          "cpu_ms": {
+            "max": 1451.92,
+            "median": 1438.214,
+            "min": 1424.191,
+            "n": 7
+          },
+          "cpu_per_wall": {
+            "max": 0.9964797133896266,
+            "median": 0.9962555843238408,
+            "min": 0.9939545626714649,
+            "n": 7
+          },
+          "cpus": "3",
+          "major_faults_max": 0,
+          "peak_rss_kib": {
+            "max": 407652,
+            "median": 407652,
+            "min": 407652,
+            "n": 7
+          },
+          "ratio_over_ergodis": null,
+          "rounds": 7,
+          "wall_ms": {
+            "ci95": [
+              1433.089133427425,
+              1453.6189625455434
+            ],
+            "geometric_mean": 1443.317546269034,
+            "max": 1459.559781,
+            "median": 1443.485087,
+            "min": 1431.022738,
+            "n": 7
+          }
+        },
+        "ergodis_default_bound": {
+          "cpu_ms": {
+            "max": 1463.314,
+            "median": 1431.145,
+            "min": 1425.913,
+            "n": 7
+          },
+          "cpu_per_wall": {
+            "max": 0.9968559861041238,
+            "median": 0.9960707962694083,
+            "min": 0.9930616946234873,
+            "n": 7
+          },
+          "cpus": "3",
+          "major_faults_max": 0,
+          "peak_rss_kib": {
+            "max": 407652,
+            "median": 407652,
+            "min": 407652,
+            "n": 7
+          },
+          "ratio_over_ergodis": {
+            "ci95": [
+              0.9933726994677338,
+              1.0075815327844684
+            ],
+            "geometric_mean": 1.0004518914750196,
+            "n": 7
+          },
+          "ratio_over_ergodis_n": {
+            "ci95": [
+              4.297824243733899,
+              4.819340169856802
+            ],
+            "geometric_mean": 4.5511182165278035,
+            "n": 7
+          },
+          "rounds": 7,
+          "wall_ms": {
+            "ci95": [
+              1431.0790582001714,
+              1456.9765956058827
+            ],
+            "geometric_mean": 1443.9697691639387,
+            "max": 1473.12828,
+            "median": 1436.016401,
+            "min": 1433.038313,
+            "n": 7
+          }
+        },
+        "ergodis_n": {
+          "arm": "ergodis_t4",
+          "cpu_ms": {
+            "max": 1174.3729999999998,
+            "median": 1077.699,
+            "min": 1022.603,
+            "n": 7
+          },
+          "cpu_per_wall": {
+            "max": 3.4990060703004757,
+            "median": 3.4655295765971723,
+            "min": 3.337887780901375,
+            "n": 7
+          },
+          "cpus": "0,1,2,3",
+          "major_faults_max": 1,
+          "peak_rss_kib": {
+            "max": 414148,
+            "median": 414044,
+            "min": 413788,
+            "n": 7
+          },
+          "ratio_over_ergodis": {
+            "ci95": [
+              0.20803069791521475,
+              0.23228906189305443
+            ],
+            "geometric_mean": 0.21982551185811583,
+            "n": 7
+          },
+          "ratio_over_ergodis_n": null,
+          "rounds": 7,
+          "stage_ms": {
+            "eval": 246.15018,
+            "prepare": 17.378786,
+            "read": 6.058474,
+            "total": 286.19002,
+            "write": 13.244697
+          },
+          "threads": 4,
+          "wall_ms": {
+            "ci95": [
+              300.7599619180971,
+              334.70326404705867
+            ],
+            "geometric_mean": 317.2780183823899,
+            "max": 351.831181,
+            "median": 312.631014,
+            "min": 293.567661,
+            "n": 7
+          },
+          "wall_ms_by_threads": {
+            "1": 1443.317546269034,
+            "4": 317.2780183823899
+          }
+        },
+        "ergodis_t4": {
+          "cpu_ms": {
+            "max": 1174.3729999999998,
+            "median": 1077.699,
+            "min": 1022.603,
+            "n": 7
+          },
+          "cpu_per_wall": {
+            "max": 3.4990060703004757,
+            "median": 3.4655295765971723,
+            "min": 3.337887780901375,
+            "n": 7
+          },
+          "cpus": "0,1,2,3",
+          "major_faults_max": 1,
+          "peak_rss_kib": {
+            "max": 414148,
+            "median": 414044,
+            "min": 413788,
+            "n": 7
+          },
+          "ratio_over_ergodis": {
+            "ci95": [
+              0.20803069791521475,
+              0.23228906189305443
+            ],
+            "geometric_mean": 0.21982551185811583,
+            "n": 7
+          },
+          "ratio_over_ergodis_n": null,
+          "rounds": 7,
+          "stage_ms": {
+            "eval": 246.15018,
+            "prepare": 17.378786,
+            "read": 6.058474,
+            "total": 286.19002,
+            "write": 13.244697
+          },
+          "wall_ms": {
+            "ci95": [
+              300.7599619180971,
+              334.70326404705867
+            ],
+            "geometric_mean": 317.2780183823899,
+            "max": 351.831181,
+            "median": 312.631014,
+            "min": 293.567661,
+            "n": 7
+          }
+        }
+      },
+      "ergodis_row_bound": 12409832,
+      "ergodis_stage_ms": {
+        "eval": 1345.749093,
+        "prepare": 22.908906,
+        "read": 14.2773,
+        "total": 1420.517431,
+        "write": 38.330026
+      },
+      "evaluation_rounds": 6,
+      "exact_agreement": [
+        "ergodis",
+        "ergodis_default_bound",
+        "ergodis_t4"
+      ],
+      "fact_files_sha256": {
+        "grants.facts": "9c6526218b1b9628d059eb7a03f1f5e47b28d481e0da0babf9e3a09cb444f92e",
+        "in_group.facts": "5871d34dc90739b3f59adf3da7798944ebd9fbcaf3e17f60473991c822bf1941",
+        "role_of.facts": "3bd8f29cbfbe5a21d539dd4f608b6d7049f5ab55ef54dc937b3c33c030132533",
+        "subgroup.facts": "7d39438ecd5f0676b024840ca9a04cc4428469de105c000bdad2b92dff9935e9",
+        "user_role.facts": "8fd1f8adfb42570abf8e9e632a52fb7c057614bffa3e6618b7870cf7a741fb97"
+      },
+      "fact_total": 1979353,
+      "facts": {
+        "grants": 27,
+        "in_group": 1662464,
+        "role_of": 15,
+        "subgroup": 265614,
+        "user_role": 51233
+      },
+      "generator": "wasm/www/access-model.js organisation(total), source(org)",
+      "instance": {
+        "domain": 1816869,
+        "groups": 265618,
+        "max_rows": 12409832,
+        "users": 1551229
+      },
+      "loadavg_range": [
+        2.46,
+        2.73
+      ],
+      "output_canonical_sha256": "b084596eb46ec8c259d5f23d36e45a5a6a1871b011d95c501d555f048eb6d03d",
+      "output_relation": "can_access",
+      "output_tuples": 3556858,
+      "program": "benches/datalog-scaling/access.dl",
+      "query": "access",
+      "rounds": 7,
+      "size": 1500000,
+      "sql": "benches/datalog-scaling/access.sql",
+      "threads": {
+        "ergodis": 4
+      },
+      "typeql": [
+        "benches/datalog-scaling/access.tql",
+        "benches/datalog-scaling/access.query.tql"
+      ]
+    },
+    "access:300000": {
+      "certificate": {
+        "certificate_build_ms": {
+          "max": 23.385303,
+          "median": 23.132071,
+          "min": 22.450401,
+          "n": 3
+        },
+        "checker_agrees": true,
+        "derivations": 2042159,
+        "independent_check_ms": {
+          "max": 265.415698,
+          "median": 263.131664,
+          "min": 262.906815,
+          "n": 3
+        },
+        "process_peak_rss_kib": {
+          "max": 212680,
+          "median": 212680,
+          "min": 212680,
+          "n": 3
+        },
+        "process_wall_ms": {
+          "max": 576.515466,
+          "median": 571.810054,
+          "min": 569.339783,
+          "n": 3
+        },
+        "rounds": 3,
+        "source_bytes": 3168076,
+        "source_encoding_ms": {
+          "max": 2.030512,
+          "median": 1.997931,
+          "min": 1.988263,
+          "n": 3
+        }
+      },
+      "comparison_threads": 4,
+      "domain": 363447,
+      "engines": {
+        "ergodis": {
+          "cpu_ms": {
+            "max": 240.37900000000002,
+            "median": 229.105,
+            "min": 218.95199999999997,
+            "n": 7
+          },
+          "cpu_per_wall": {
+            "max": 0.9959493169062692,
+            "median": 0.9950795706423888,
+            "min": 0.9761579996756294,
+            "n": 7
+          },
+          "cpus": "3",
+          "major_faults_max": 0,
+          "peak_rss_kib": {
+            "max": 96596,
+            "median": 96596,
+            "min": 96596,
+            "n": 7
+          },
+          "ratio_over_ergodis": null,
+          "rounds": 7,
+          "wall_ms": {
+            "ci95": [
+              225.13656109161434,
+              238.15486182530591
+            ],
+            "geometric_mean": 231.55424115873575,
+            "max": 241.487805,
+            "median": 231.641777,
+            "min": 220.120851,
+            "n": 7
+          }
+        },
+        "ergodis_default_bound": {
+          "cpu_ms": {
+            "max": 289.559,
+            "median": 284.691,
+            "min": 280.977,
+            "n": 7
+          },
+          "cpu_per_wall": {
+            "max": 0.9967374833557242,
+            "median": 0.995650385562868,
+            "min": 0.9932709230064359,
+            "n": 7
+          },
+          "cpus": "3",
+          "major_faults_max": 0,
+          "peak_rss_kib": {
+            "max": 194900,
+            "median": 194900,
+            "min": 194900,
+            "n": 7
+          },
+          "ratio_over_ergodis": {
+            "ci95": [
+              1.2003276559169924,
+              1.2761830400506142
+            ],
+            "geometric_mean": 1.2376743501361636,
+            "n": 7
+          },
+          "ratio_over_ergodis_n": {
+            "ci95": [
+              4.061302714538372,
+              4.568204200271136
+            ],
+            "geometric_mean": 4.307303114377575,
+            "n": 7
+          },
+          "rounds": 7,
+          "wall_ms": {
+            "ci95": [
+              283.8615530018638,
+              289.34213831343664
+            ],
+            "geometric_mean": 286.588744947411,
+            "max": 291.520665,
+            "median": 285.824747,
+            "min": 281.938159,
+            "n": 7
+          }
+        },
+        "ergodis_n": {
+          "arm": "ergodis_t4",
+          "cpu_ms": {
+            "max": 226.214,
+            "median": 200.323,
+            "min": 196.509,
+            "n": 7
+          },
+          "cpu_per_wall": {
+            "max": 3.153453865021496,
+            "median": 3.0900201540893093,
+            "min": 2.9432033469046686,
+            "n": 7
+          },
+          "cpus": "0,1,2,3",
+          "major_faults_max": 0,
+          "peak_rss_kib": {
+            "max": 101276,
+            "median": 101276,
+            "min": 100820,
+            "n": 7
+          },
+          "ratio_over_ergodis": {
+            "ci95": [
+              0.26400818890003275,
+              0.31274077869435185
+            ],
+            "geometric_mean": 0.28734322086710484,
+            "n": 7
+          },
+          "ratio_over_ergodis_n": null,
+          "rounds": 7,
+          "stage_ms": {
+            "eval": 47.382335,
+            "prepare": 3.762657,
+            "read": 2.112314,
+            "total": 57.128225,
+            "write": 3.749884
+          },
+          "threads": 4,
+          "wall_ms": {
+            "ci95": [
+              62.49411633336048,
+              70.83832106304673
+            ],
+            "geometric_mean": 66.5355414599895,
+            "max": 76.859793,
+            "median": 65.636641,
+            "min": 62.668112,
+            "n": 7
+          },
+          "wall_ms_by_threads": {
+            "1": 231.55424115873575,
+            "4": 66.5355414599895
+          }
+        },
+        "ergodis_t4": {
+          "cpu_ms": {
+            "max": 226.214,
+            "median": 200.323,
+            "min": 196.509,
+            "n": 7
+          },
+          "cpu_per_wall": {
+            "max": 3.153453865021496,
+            "median": 3.0900201540893093,
+            "min": 2.9432033469046686,
+            "n": 7
+          },
+          "cpus": "0,1,2,3",
+          "major_faults_max": 0,
+          "peak_rss_kib": {
+            "max": 101276,
+            "median": 101276,
+            "min": 100820,
+            "n": 7
+          },
+          "ratio_over_ergodis": {
+            "ci95": [
+              0.26400818890003275,
+              0.31274077869435185
+            ],
+            "geometric_mean": 0.28734322086710484,
+            "n": 7
+          },
+          "ratio_over_ergodis_n": null,
+          "rounds": 7,
+          "stage_ms": {
+            "eval": 47.382335,
+            "prepare": 3.762657,
+            "read": 2.112314,
+            "total": 57.128225,
+            "write": 3.749884
+          },
+          "wall_ms": {
+            "ci95": [
+              62.49411633336048,
+              70.83832106304673
+            ],
+            "geometric_mean": 66.5355414599895,
+            "max": 76.859793,
+            "median": 65.636641,
+            "min": 62.668112,
+            "n": 7
+          }
+        }
+      },
+      "ergodis_row_bound": 2481976,
+      "ergodis_stage_ms": {
+        "eval": 208.238742,
+        "prepare": 4.522934,
+        "read": 3.162009,
+        "total": 224.530563,
+        "write": 8.657724
+      },
+      "evaluation_rounds": 6,
+      "exact_agreement": [
+        "ergodis",
+        "ergodis_default_bound",
+        "ergodis_t4"
+      ],
+      "fact_files_sha256": {
+        "grants.facts": "17163014795a93c03b04abf726aa7d629092fc8e097cbfad9a0a8b54bfc22c95",
+        "in_group.facts": "56342fa5a7c86c30ce329a6119f8d4bfac78a03788f1a22740411deffcba8980",
+        "role_of.facts": "beaa3115f4af297440e37d413b03185d8ffe864f892716a201e7906e759413a9",
+        "subgroup.facts": "eb69b30c619b8deaa02ec9d171f7ed7255ba57eb813c907cb12025e38543de15",
+        "user_role.facts": "8ffe7f4b176169c0684333457919489ee1299a1b4250188f4ce2f7cc6ccb50fe"
+      },
+      "fact_total": 395969,
+      "facts": {
+        "grants": 27,
+        "in_group": 332501,
+        "role_of": 15,
+        "subgroup": 53174,
+        "user_role": 10252
+      },
+      "generator": "wasm/www/access-model.js organisation(total), source(org)",
+      "instance": {
+        "domain": 363447,
+        "groups": 53178,
+        "max_rows": 2481976,
+        "users": 310247
+      },
+      "loadavg_range": [
+        2.54,
+        2.59
+      ],
+      "output_canonical_sha256": "2caf480e16b36aab2f155cfb662aa1da7443b32f5b42db393ec74bef816e5ab8",
+      "output_relation": "can_access",
+      "output_tuples": 711377,
+      "program": "benches/datalog-scaling/access.dl",
+      "query": "access",
+      "rounds": 7,
+      "size": 300000,
+      "sql": "benches/datalog-scaling/access.sql",
+      "threads": {
+        "ergodis": 4
+      },
+      "typeql": [
+        "benches/datalog-scaling/access.tql",
+        "benches/datalog-scaling/access.query.tql"
+      ]
+    },
+    "access:50000": {
+      "certificate": {
+        "certificate_build_ms": {
+          "max": 3.777535,
+          "median": 3.764541,
+          "min": 3.744964,
+          "n": 3
+        },
+        "checker_agrees": true,
+        "derivations": 340346,
+        "independent_check_ms": {
+          "max": 38.436434,
+          "median": 38.398102,
+          "min": 38.078437,
+          "n": 3
+        },
+        "process_peak_rss_kib": {
+          "max": 36144,
+          "median": 36144,
+          "min": 36144,
+          "n": 3
+        },
+        "process_wall_ms": {
+          "max": 72.340005,
+          "median": 68.659461,
+          "min": 68.090691,
+          "n": 3
+        },
+        "rounds": 3,
+        "source_bytes": 529076,
+        "source_encoding_ms": {
+          "max": 0.3438,
+          "median": 0.341897,
+          "min": 0.33308,
+          "n": 3
+        }
+      },
+      "comparison_threads": 4,
+      "domain": 60648,
+      "engines": {
+        "ergodis": {
+          "cpu_ms": {
+            "max": 23.579,
+            "median": 21.564999999999998,
+            "min": 18.113999999999997,
+            "n": 7
+          },
+          "cpu_per_wall": {
+            "max": 0.9870666178670988,
+            "median": 0.9847906387455784,
+            "min": 0.9707363244559423,
+            "n": 7
+          },
+          "cpus": "3",
+          "major_faults_max": 2,
+          "peak_rss_kib": {
+            "max": 17304,
+            "median": 17304,
+            "min": 17304,
+            "n": 7
+          },
+          "ratio_over_ergodis": null,
+          "rounds": 7,
+          "wall_ms": {
+            "ci95": [
+              19.925130015873535,
+              23.57227317291799
+            ],
+            "geometric_mean": 21.672115903623226,
+            "max": 23.97466,
+            "median": 21.870011,
+            "min": 18.660062,
+            "n": 7
+          }
+        },
+        "ergodis_default_bound": {
+          "cpu_ms": {
+            "max": 82.403,
+            "median": 79.989,
+            "min": 77.951,
+            "n": 7
+          },
+          "cpu_per_wall": {
+            "max": 0.9933424861543595,
+            "median": 0.9930556124640332,
+            "min": 0.9927416508296495,
+            "n": 7
+          },
+          "cpus": "3",
+          "major_faults_max": 0,
+          "peak_rss_kib": {
+            "max": 144216,
+            "median": 144216,
+            "min": 144216,
+            "n": 7
+          },
+          "ratio_over_ergodis": {
+            "ci95": [
+              3.4020381240513955,
+              4.080332989285443
+            ],
+            "geometric_mean": 3.725781580873156,
+            "n": 7
+          },
+          "ratio_over_ergodis_n": {
+            "ci95": [
+              3.9920932087617427,
+              6.6292769805176395
+            ],
+            "geometric_mean": 5.144384473668839,
+            "n": 7
+          },
+          "rounds": 7,
+          "wall_ms": {
+            "ci95": [
+              79.5019357984943,
+              82.00865865567212
+            ],
+            "geometric_mean": 80.74557025226758,
+            "max": 82.97924,
+            "median": 80.565344,
+            "min": 78.473438,
+            "n": 7
+          }
+        },
+        "ergodis_n": {
+          "arm": "ergodis_t4",
+          "cpu_ms": {
+            "max": 73.95,
+            "median": 38.931999999999995,
+            "min": 30.884999999999994,
+            "n": 7
+          },
+          "cpu_per_wall": {
+            "max": 2.703944415205197,
+            "median": 2.691980771242004,
+            "min": 2.539798966285093,
+            "n": 7
+          },
+          "cpus": "0,1,2,3",
+          "major_faults_max": 16,
+          "peak_rss_kib": {
+            "max": 20816,
+            "median": 20616,
+            "min": 20432,
+            "n": 7
+          },
+          "ratio_over_ergodis": {
+            "ci95": [
+              0.559384591141958,
+              0.9376860304925222
+            ],
+            "geometric_mean": 0.7242424433755489,
+            "n": 7
+          },
+          "ratio_over_ergodis_n": null,
+          "rounds": 7,
+          "stage_ms": {
+            "eval": 8.146613,
+            "prepare": 0.856996,
+            "read": 0.693091,
+            "total": 11.072652,
+            "write": 1.205054
+          },
+          "threads": 4,
+          "wall_ms": {
+            "ci95": [
+              12.150667975835947,
+              20.275446212373797
+            ],
+            "geometric_mean": 15.695866175158177,
+            "max": 27.465161,
+            "median": 14.982733,
+            "min": 11.940147,
+            "n": 7
+          },
+          "wall_ms_by_threads": {
+            "1": 21.672115903623226,
+            "4": 15.695866175158177
+          }
+        },
+        "ergodis_t4": {
+          "cpu_ms": {
+            "max": 73.95,
+            "median": 38.931999999999995,
+            "min": 30.884999999999994,
+            "n": 7
+          },
+          "cpu_per_wall": {
+            "max": 2.703944415205197,
+            "median": 2.691980771242004,
+            "min": 2.539798966285093,
+            "n": 7
+          },
+          "cpus": "0,1,2,3",
+          "major_faults_max": 16,
+          "peak_rss_kib": {
+            "max": 20816,
+            "median": 20616,
+            "min": 20432,
+            "n": 7
+          },
+          "ratio_over_ergodis": {
+            "ci95": [
+              0.559384591141958,
+              0.9376860304925222
+            ],
+            "geometric_mean": 0.7242424433755489,
+            "n": 7
+          },
+          "ratio_over_ergodis_n": null,
+          "rounds": 7,
+          "stage_ms": {
+            "eval": 8.146613,
+            "prepare": 0.856996,
+            "read": 0.693091,
+            "total": 11.072652,
+            "write": 1.205054
+          },
+          "wall_ms": {
+            "ci95": [
+              12.150667975835947,
+              20.275446212373797
+            ],
+            "geometric_mean": 15.695866175158177,
+            "max": 27.465161,
+            "median": 14.982733,
+            "min": 11.940147,
+            "n": 7
+          }
+        }
+      },
+      "ergodis_row_bound": 413656,
+      "ergodis_stage_ms": {
+        "eval": 16.420411,
+        "prepare": 0.795091,
+        "read": 0.582495,
+        "total": 19.312327,
+        "write": 1.505754
+      },
+      "evaluation_rounds": 6,
+      "exact_agreement": [
+        "ergodis",
+        "ergodis_default_bound",
+        "ergodis_t4"
+      ],
+      "fact_files_sha256": {
+        "grants.facts": "100b07fba5c528f1d5691e91de91510e1a5685c29071fdabec87fe07734ed0db",
+        "in_group.facts": "0b004c13575e44f952c2a4806589753f1b96daf4f9ed61a4bc00c0f633579489",
+        "role_of.facts": "e8e9fba94b29823ab41b94e32c19e9bbe0f334d14b2fb290093d4c2ff1d60bc0",
+        "subgroup.facts": "bc44271f80a2aafd1cbf4b36337ad06242f39ece4b650d451f83f020e451f647",
+        "user_role.facts": "98ea612a7854fccb7e3b0c1e79f5226124f9bae9cc633aabf399645128e75f27"
+      },
+      "fact_total": 66094,
+      "facts": {
+        "grants": 27,
+        "in_group": 55423,
+        "role_of": 15,
+        "subgroup": 8915,
+        "user_role": 1714
+      },
+      "generator": "wasm/www/access-model.js organisation(total), source(org)",
+      "instance": {
+        "domain": 60648,
+        "groups": 8919,
+        "max_rows": 413656,
+        "users": 51707
+      },
+      "loadavg_range": [
+        2.59,
+        2.59
+      ],
+      "output_canonical_sha256": "05306376b5493f193164fa350b2704838d119f3c667084f69a782baf1e0f91f3",
+      "output_relation": "can_access",
+      "output_tuples": 118564,
+      "program": "benches/datalog-scaling/access.dl",
+      "query": "access",
+      "rounds": 7,
+      "size": 50000,
+      "sql": "benches/datalog-scaling/access.sql",
+      "threads": {
+        "ergodis": 4
+      },
+      "typeql": [
+        "benches/datalog-scaling/access.tql",
+        "benches/datalog-scaling/access.query.tql"
+      ]
+    }
+  },
+  "retained_builds": {
+    "datalog_process-47c0fa1-set-production": {
+      "dirty": "clean",
+      "features": "-",
+      "git_rev": "47c0fa1",
+      "profile": "release",
+      "rustc": "rustc 1.95.0 (59807616e 2026-04-14) (built from a source tarball)",
+      "sha256": "5af9bd2171de70a0711f14d07ffe1234f68e54ab3bfd583c310a903b32f1109e",
+      "timestamp": "2026-12-03T15:24:20-07:00"
+    },
+    "datalog_process-8c0c7fd-variant-parallel-parallel": {
+      "dirty": "clean",
+      "features": "parallel",
+      "git_rev": "8c0c7fd",
+      "profile": "release",
+      "rustc": "rustc 1.95.0 (59807616e 2026-04-14) (built from a source tarball)",
+      "sha256": "f1e18d236f07fa656040c55b1562880529bb11d02e44c9a3cbee73a7815db0fd",
+      "timestamp": "2026-12-03T15:32:15-07:00"
+    }
+  },
+  "runner_dirty": false,
+  "runner_revision": "8c0c7fd1a3f9",
+  "schema": "ergodis-datalog-scaling-v2",
+  "thread_probe": {},
+  "what_this_certifies": "Fresh-process measurements of the selected engines only, with the original per-arm clocks, inputs and answer checks. Omitted engines were not run and have no measurements in this summary."
+}

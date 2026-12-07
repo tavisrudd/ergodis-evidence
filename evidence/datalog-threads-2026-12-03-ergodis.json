@@ -1,0 +1,3779 @@
+{
+  "artifacts": {
+    "benches/datalog-souffle/affected.dl": "127081c4ccc8561ea4c16e132ca4527175387c82c2e1051e9cf0308ce0bd0e9b",
+    "benches/datalog-souffle/closure.dl": "f9ba4f83312851a271ef6ed19d95f323df4af69c8a514ab3eba651ec1c6f4af6",
+    "benches/datalog-souffle/samegen.dl": "8181f44cee9f2917808874576a8a24ebbbe8d2e4b2da66adc173dd14d34b1953",
+    "benches/datalog-souffle/triangle.dl": "283ac5953146a9daab01db8cf3ec9369e53d92321f0485031fb3bbd80e8e7b56",
+    "benches/datalog-souffle/triangle3.dl": "8c9feb52e67bf8cc7a0bddd9e6462d0f6d03964e1cd96777e5eca947f67ddbc6",
+    "crates/rules/examples/datalog_process.rs": "8b98f25c1ffd25edb875434a6f2ea458575989618ce1cf2600fa371ed3e9d9b3",
+    "raw_jsonl": {
+      "bytes": 454285,
+      "path": "evidence/datalog-threads-2026-12-03-ergodis.raw.jsonl",
+      "sha256": "49e3e4a03d50d14403bfb4a4cb11693ae5c60147782229cd3963ca2cc05e54f5"
+    },
+    "scripts/datalog-souffle.sh": "93f60c9d898bba2eb303fb42a69b0620a7c3642843e53e33f593bb7c41339781",
+    "scripts/datalog_scaling_run.py": "cf420897fcbd4e8ca06dc24b7bb8aeb188a41ee04a72fb7d0c990b36ff910462",
+    "scripts/datalog_souffle_run.py": "fac5e75effee21c97b5c8382878d63ce92aee125d2973913b36a42f2137f4118"
+  },
+  "comparison_dates": {
+    "comparators": "2026-10-16",
+    "ergodis": "2026-12-03",
+    "note": "Comparator values are retained from the original October runs; no comparator was run."
+  },
+  "host": {
+    "cpu_controls_after": {
+      "boost": "1",
+      "cpu": 3,
+      "governor": "performance",
+      "no_turbo": null
+    },
+    "cpu_controls_before": {
+      "boost": "1",
+      "cpu": 3,
+      "governor": "performance",
+      "no_turbo": null
+    },
+    "cpu_model": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+    "cpu_note": "logical CPUs 0-3 are full-size cores, 4-11 compact cores; 12-23 are their SMT siblings and are not used",
+    "host_id": "f461a508-9aa5-42b4-b445-770aa2f14576",
+    "loadavg_after": "8.45 6.25 6.71 3/5440 2891970",
+    "loadavg_before": "2.50 4.88 6.41 3/5423 2745278",
+    "logical_cpus": 24,
+    "machine": "x86_64",
+    "physical_cores": 12,
+    "processor": "",
+    "release": "7.2.14",
+    "system": "Linux",
+    "total_memory_bytes": 28871585792,
+    "version": "#1-NixOS SMP PREEMPT_DYNAMIC Fri Oct 30 12:08:34 UTC 2026"
+  },
+  "implementations": {
+    "ergodis": {
+      "binary_revision": "47c0fa1",
+      "binary_sha256": "5af9bd2171de70a0711f14d07ffe1234f68e54ab3bfd583c310a903b32f1109e",
+      "build": "cargo build --release -p ergodis-rules --example datalog_process",
+      "dirty": false,
+      "driver": "crates/rules/examples/datalog_process.rs",
+      "profile": "release (opt-level 3, thin LTO, one codegen unit, panic abort)",
+      "retained_build": {
+        "compiler": "rustc 1.95.0 (59807616e 2026-04-14) (built from a source tarball)",
+        "features": "-",
+        "profile": "release",
+        "sha256": "5af9bd2171de70a0711f14d07ffe1234f68e54ab3bfd583c310a903b32f1109e",
+        "source_dirty": false,
+        "source_revision": "47c0fa1"
+      },
+      "revision": "bf7973a5ae8c",
+      "rustc": "rustc version 1.95.0 (59807616e 2026-04-14) (built from a source tarball)"
+    },
+    "ergodis_parallel": {
+      "binary_revision": "8c0c7fd",
+      "binary_sha256": "f1e18d236f07fa656040c55b1562880529bb11d02e44c9a3cbee73a7815db0fd",
+      "build": "cargo build --release -p ergodis-rules --example datalog_process --features parallel",
+      "driver": "crates/rules/examples/datalog_process.rs run --threads N",
+      "retained_build": {
+        "compiler": "rustc 1.95.0 (59807616e 2026-04-14) (built from a source tarball)",
+        "features": "parallel",
+        "profile": "release",
+        "sha256": "f1e18d236f07fa656040c55b1562880529bb11d02e44c9a3cbee73a7815db0fd",
+        "source_dirty": false,
+        "source_revision": "8c0c7fd"
+      },
+      "rustc": "rustc version 1.95.0 (59807616e 2026-04-14) (built from a source tarball)"
+    }
+  },
+  "measurement_date": "2026-12-03",
+  "measurement_revision": "bf7973a5ae8c",
+  "protocol": {
+    "cpu_order": "0,1,2,3,4,5,6,7,8,9,10,11",
+    "cpu_time": "user plus system time from wait4 for the engine and its children",
+    "engines": [
+      "ergodis"
+    ],
+    "ergodis_threads": "one thread: default build; N threads: build with the parallel feature, run --threads N",
+    "exactness": "canonical output digest and distinct tuple count match the reference cohort; subsequent samples retain the original answer checks",
+    "fastest": "lowest geometric mean wall time among an engine's complete thread counts",
+    "fresh_process_per_sample": true,
+    "inputs": "facts emitted again and required to hash to the one-thread cohort's fact files",
+    "multi_thread_cpus": "the first N of cpu_order, one logical CPU per physical core",
+    "oom_guard": "choom -n 1000",
+    "page_cache": "touch every input file before every sample",
+    "peak_rss": "GNU time %M wrapped directly around the engine, inside the affinity wrapper",
+    "rotated_order": "arm order rotated by the round number",
+    "rounds": 9,
+    "single_thread_cpu": 3,
+    "thread_counts": [
+      1,
+      2,
+      4,
+      8,
+      12
+    ],
+    "timed_region": "spawn to reap: process startup, reading tab-separated fact files, evaluation, writing the complete output relation as tab-separated text, exit",
+    "timeout_s": 300.0,
+    "wall_clock": "monotonic, parent process, around spawn and wait4",
+    "wall_summary": "geometric mean with 95% t interval on log wall times; median, min, max"
+  },
+  "provenance_annotation": "Measurement date, runner and binary provenance, reference month, comparator context and reproduction details were annotated after the run; the runner revision records the measured checkout.",
+  "reference_cohort": {
+    "measurement_month": "2026-10",
+    "path": "evidence/datalog-souffle.json",
+    "sha256": "3cbec1e6d3ce12431dff6bbc63c7c486269f31ebb7457d2bf8dd865c21257175"
+  },
+  "runner_dirty": false,
+  "runner_revision": "bf7973a5ae8c",
+  "scenarios": {
+    "affected-dag:4000": {
+      "domain": 4000,
+      "engines": {
+        "ergodis": {
+          "fastest": {
+            "ci95": [
+              2.0614470929593955,
+              2.9065567922621134
+            ],
+            "counts_with_overlapping_interval": [
+              1,
+              2,
+              4,
+              8
+            ],
+            "rule": "lowest geometric mean wall time over complete thread counts",
+            "threads": 2,
+            "wall_ms": 2.4477975916995502
+          },
+          "threads": {
+            "1": {
+              "cpu_ms": {
+                "max": 2.6149999999999998,
+                "median": 2.065,
+                "min": 1.936,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 0.9465127843928915,
+                "median": 0.8933857310091912,
+                "min": 0.3962441209267354,
+                "n": 9
+              },
+              "cpus": "3",
+              "major_faults_max": 1,
+              "peak_rss_kib": {
+                "max": 3296,
+                "median": 3296,
+                "min": 3296,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": null,
+              "samples": 9,
+              "stage_ms": {
+                "eval": 0.025397,
+                "prepare": 0.159827,
+                "read": 0.103743,
+                "total": 0.325928,
+                "write": 0.035376
+              },
+              "wall_ms": {
+                "ci95": [
+                  2.1142545222807114,
+                  3.7276339010355644
+                ],
+                "geometric_mean": 2.807341595294618,
+                "max": 6.599467,
+                "median": 2.330884,
+                "min": 2.068705,
+                "n": 9
+              }
+            },
+            "12": {
+              "cpu_ms": {
+                "max": 4.201,
+                "median": 3.766,
+                "min": 3.463,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 1.2773108605893781,
+                "median": 1.2105272465086818,
+                "min": 1.0812271580789623,
+                "n": 9
+              },
+              "cpus": "0,1,2,3,4,5,6,7,8,9,10,11",
+              "major_faults_max": 0,
+              "peak_rss_kib": {
+                "max": 3580,
+                "median": 3580,
+                "min": 3196,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": {
+                "ci95": [
+                  0.9194873506349209,
+                  1.4442985906735222
+                ],
+                "geometric_mean": 1.1523950211035048,
+                "n": 9
+              },
+              "samples": 9,
+              "stage_ms": {
+                "eval": 0.372674,
+                "prepare": 0.277677,
+                "read": 0.16101,
+                "total": 0.913613,
+                "write": 0.089397
+              },
+              "wall_ms": {
+                "ci95": [
+                  3.016938206165673,
+                  3.46918014834344
+                ],
+                "geometric_mean": 3.235166476954288,
+                "max": 3.8854,
+                "median": 3.196676,
+                "min": 2.822539,
+                "n": 9
+              }
+            },
+            "2": {
+              "cpu_ms": {
+                "max": 3.748,
+                "median": 2.185,
+                "min": 2.075,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 0.9813794734885607,
+                "median": 0.958125970246841,
+                "min": 0.8546361502882687,
+                "n": 9
+              },
+              "cpus": "0,1",
+              "major_faults_max": 3,
+              "peak_rss_kib": {
+                "max": 3580,
+                "median": 3580,
+                "min": 3580,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": {
+                "ci95": [
+                  0.7427347106257984,
+                  1.0235917216188892
+                ],
+                "geometric_mean": 0.8719272338650562,
+                "n": 9
+              },
+              "samples": 9,
+              "stage_ms": {
+                "eval": 0.099215,
+                "prepare": 0.187009,
+                "read": 0.099195,
+                "total": 0.430823,
+                "write": 0.039333
+              },
+              "wall_ms": {
+                "ci95": [
+                  2.0614470929593955,
+                  2.9065567922621134
+                ],
+                "geometric_mean": 2.4477975916995502,
+                "max": 4.385492,
+                "median": 2.244623,
+                "min": 2.165686,
+                "n": 9
+              }
+            },
+            "4": {
+              "cpu_ms": {
+                "max": 2.4909999999999997,
+                "median": 2.4019999999999997,
+                "min": 2.0469999999999997,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 0.9992857075001618,
+                "median": 0.9491169585831718,
+                "min": 0.8064269745458476,
+                "n": 9
+              },
+              "cpus": "0,1,2,3",
+              "major_faults_max": 0,
+              "peak_rss_kib": {
+                "max": 3580,
+                "median": 3580,
+                "min": 3388,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": {
+                "ci95": [
+                  0.6647066510107179,
+                  1.1868493445091344
+                ],
+                "geometric_mean": 0.8882041730609762,
+                "n": 9
+              },
+              "samples": 9,
+              "stage_ms": {
+                "eval": 0.142486,
+                "prepare": 0.186066,
+                "read": 0.103423,
+                "total": 0.4833,
+                "write": 0.041367
+              },
+              "wall_ms": {
+                "ci95": [
+                  2.307904177463979,
+                  2.694004806936032
+                ],
+                "geometric_mean": 2.4934925201483376,
+                "max": 2.978571,
+                "median": 2.564489,
+                "min": 2.111625,
+                "n": 9
+              }
+            },
+            "8": {
+              "cpu_ms": {
+                "max": 3.616,
+                "median": 3.139,
+                "min": 2.622,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 1.1555427600119104,
+                "median": 1.0795905684857245,
+                "min": 0.9390365785243188,
+                "n": 9
+              },
+              "cpus": "0,1,2,3,4,5,6,7",
+              "major_faults_max": 0,
+              "peak_rss_kib": {
+                "max": 3580,
+                "median": 3580,
+                "min": 3204,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": {
+                "ci95": [
+                  0.8003621206797181,
+                  1.3254238384028347
+                ],
+                "geometric_mean": 1.029960695416842,
+                "n": 9
+              },
+              "samples": 9,
+              "stage_ms": {
+                "eval": 0.254204,
+                "prepare": 0.242632,
+                "read": 0.147525,
+                "total": 0.740159,
+                "write": 0.052168
+              },
+              "wall_ms": {
+                "ci95": [
+                  2.6711761791818303,
+                  3.129891563200476
+                ],
+                "geometric_mean": 2.8914515017622713,
+                "max": 3.393904,
+                "median": 2.941702,
+                "min": 2.535605,
+                "n": 9
+              }
+            }
+          }
+        }
+      },
+      "exact_agreement": [
+        "ergodis-1",
+        "ergodis-12",
+        "ergodis-2",
+        "ergodis-4",
+        "ergodis-8"
+      ],
+      "fact_files_sha256": {
+        "changed.facts": "e4df891c484d7abb985dadf539fa1883a646dab6337af5cae4159c587b7050cc",
+        "dep.facts": "585e2a7acd1f6bd431030078e41326392dd7574fe40cbb02900d352fb91cf7b1"
+      },
+      "loadavg_range": [
+        8.45,
+        8.45
+      ],
+      "output_canonical_sha256": "3dd1f9365ed47183c13d9e96d04f8a139c81f74413d1e779ddbdb68bc165808f",
+      "output_relation": "affected",
+      "output_tuples": 1054,
+      "program": "benches/datalog-souffle/affected.dl",
+      "rounds": 9,
+      "scenario": "affected-dag"
+    },
+    "closure-dense:1024": {
+      "domain": 1024,
+      "engines": {
+        "ergodis": {
+          "fastest": {
+            "ci95": [
+              1061.8053564497561,
+              1091.567609347601
+            ],
+            "counts_with_overlapping_interval": [
+              1
+            ],
+            "rule": "lowest geometric mean wall time over complete thread counts",
+            "threads": 1,
+            "wall_ms": 1076.5836402864097
+          },
+          "threads": {
+            "1": {
+              "cpu_ms": {
+                "max": 1097.8759999999997,
+                "median": 1072.6979999999999,
+                "min": 1040.75,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 0.9972851884860248,
+                "median": 0.9969039148172958,
+                "min": 0.9866641574528726,
+                "n": 9
+              },
+              "cpus": "3",
+              "major_faults_max": 25,
+              "peak_rss_kib": {
+                "max": 32172,
+                "median": 32172,
+                "min": 32172,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": null,
+              "samples": 9,
+              "stage_ms": {
+                "eval": 1058.296607,
+                "prepare": 2.795079,
+                "read": 1.932992,
+                "total": 1072.346739,
+                "write": 9.645253
+              },
+              "wall_ms": {
+                "ci95": [
+                  1061.8053564497561,
+                  1091.567609347601
+                ],
+                "geometric_mean": 1076.5836402864097,
+                "max": 1106.609571,
+                "median": 1075.992382,
+                "min": 1043.982258,
+                "n": 9
+              }
+            },
+            "12": {
+              "cpu_ms": {
+                "max": 18093.875,
+                "median": 16360.783000000001,
+                "min": 13191.277999999998,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 11.73988215488856,
+                "median": 11.702141098130506,
+                "min": 11.478769606689257,
+                "n": 9
+              },
+              "cpus": "0,1,2,3,4,5,6,7,8,9,10,11",
+              "major_faults_max": 0,
+              "peak_rss_kib": {
+                "max": 48560,
+                "median": 45900,
+                "min": 45568,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": {
+                "ci95": [
+                  1.1546119543641877,
+                  1.3678473579891848
+                ],
+                "geometric_mean": 1.256715127337848,
+                "n": 9
+              },
+              "samples": 9,
+              "stage_ms": {
+                "eval": 1381.928398,
+                "prepare": 3.589148,
+                "read": 1.665444,
+                "total": 1390.028953,
+                "write": 3.233025
+              },
+              "wall_ms": {
+                "ci95": [
+                  1253.6324446368344,
+                  1460.155182641783
+                ],
+                "geometric_mean": 1352.9589465923798,
+                "max": 1546.202088,
+                "median": 1395.415881,
+                "min": 1123.90978,
+                "n": 9
+              }
+            },
+            "2": {
+              "cpu_ms": {
+                "max": 2943.166,
+                "median": 2837.824,
+                "min": 2749.4729999999995,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 1.9900268702266248,
+                "median": 1.9892930237493023,
+                "min": 1.983594881671487,
+                "n": 9
+              },
+              "cpus": "0,1",
+              "major_faults_max": 10,
+              "peak_rss_kib": {
+                "max": 30948,
+                "median": 30936,
+                "min": 30844,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": {
+                "ci95": [
+                  1.2964991406769188,
+                  1.3539177323146179
+                ],
+                "geometric_mean": 1.3248974211210258,
+                "n": 9
+              },
+              "samples": 9,
+              "stage_ms": {
+                "eval": 1413.19474,
+                "prepare": 2.006148,
+                "read": 1.097295,
+                "total": 1422.12919,
+                "write": 5.915504
+              },
+              "wall_ms": {
+                "ci95": [
+                  1402.7201956651888,
+                  1450.404076569818
+                ],
+                "geometric_mean": 1426.3628886365498,
+                "max": 1479.521066,
+                "median": 1426.022956,
+                "min": 1382.044658,
+                "n": 9
+              }
+            },
+            "4": {
+              "cpu_ms": {
+                "max": 5267.693,
+                "median": 4494.968,
+                "min": 4337.183999999999,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 3.9662086014333773,
+                "median": 3.9555167770572495,
+                "min": 3.8870421461360367,
+                "n": 9
+              },
+              "cpus": "0,1,2,3",
+              "major_faults_max": 0,
+              "peak_rss_kib": {
+                "max": 34656,
+                "median": 33624,
+                "min": 33212,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": {
+                "ci95": [
+                  1.0233400951615212,
+                  1.1231994394896887
+                ],
+                "geometric_mean": 1.0721077470537863,
+                "n": 9
+              },
+              "samples": 9,
+              "stage_ms": {
+                "eval": 1123.538745,
+                "prepare": 2.418186,
+                "read": 1.11597,
+                "total": 1134.47264,
+                "write": 3.770807
+              },
+              "wall_ms": {
+                "ci95": [
+                  1105.1866969472615,
+                  1205.4155005260966
+                ],
+                "geometric_mean": 1154.2136611024262,
+                "max": 1329.633379,
+                "median": 1138.452217,
+                "min": 1102.55088,
+                "n": 9
+              }
+            },
+            "8": {
+              "cpu_ms": {
+                "max": 13453.721,
+                "median": 9654.09,
+                "min": 8575.747,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 7.901681534725286,
+                "median": 7.777496180115886,
+                "min": 7.548137249666643,
+                "n": 9
+              },
+              "cpus": "0,1,2,3,4,5,6,7",
+              "major_faults_max": 0,
+              "peak_rss_kib": {
+                "max": 40100,
+                "median": 39596,
+                "min": 38580,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": {
+                "ci95": [
+                  1.080681612540538,
+                  1.3375441884312482
+                ],
+                "geometric_mean": 1.2022726023652484,
+                "n": 9
+              },
+              "samples": 9,
+              "stage_ms": {
+                "eval": 1219.059543,
+                "prepare": 2.719217,
+                "read": 1.586507,
+                "total": 1228.464238,
+                "write": 3.025898
+              },
+              "wall_ms": {
+                "ci95": [
+                  1157.5169898484628,
+                  1447.3517102541878
+                ],
+                "geometric_mean": 1294.3470148709935,
+                "max": 1702.640247,
+                "median": 1234.536173,
+                "min": 1109.104065,
+                "n": 9
+              }
+            }
+          }
+        }
+      },
+      "exact_agreement": [
+        "ergodis-1",
+        "ergodis-12",
+        "ergodis-2",
+        "ergodis-4",
+        "ergodis-8"
+      ],
+      "fact_files_sha256": {
+        "edge.facts": "5a0cef947c418db4c981a8c42d2145a91106ef9aa1c53cfa75c229fb56fa45f2"
+      },
+      "loadavg_range": [
+        3.51,
+        10.01
+      ],
+      "output_canonical_sha256": "fd34c37096f1122aa580a3866a3676ec66b29c98b74f79284e7374187a0b2633",
+      "output_relation": "path",
+      "output_tuples": 1048576,
+      "program": "benches/datalog-souffle/closure.dl",
+      "rounds": 9,
+      "scenario": "closure-dense"
+    },
+    "closure-sparse:4096": {
+      "domain": 4096,
+      "engines": {
+        "ergodis": {
+          "fastest": {
+            "ci95": [
+              389.57191586690794,
+              496.1654154713176
+            ],
+            "counts_with_overlapping_interval": [
+              4,
+              8,
+              12
+            ],
+            "rule": "lowest geometric mean wall time over complete thread counts",
+            "threads": 4,
+            "wall_ms": 439.6499874810206
+          },
+          "threads": {
+            "1": {
+              "cpu_ms": {
+                "max": 741.372,
+                "median": 698.206,
+                "min": 606.088,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 0.994512053840389,
+                "median": 0.9832952285966703,
+                "min": 0.9746667941198611,
+                "n": 9
+              },
+              "cpus": "3",
+              "major_faults_max": 82,
+              "peak_rss_kib": {
+                "max": 257928,
+                "median": 257928,
+                "min": 257876,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": null,
+              "samples": 9,
+              "stage_ms": {
+                "eval": 527.404407,
+                "prepare": 0.286323,
+                "read": 0.180416,
+                "total": 690.133512,
+                "write": 156.808994
+              },
+              "wall_ms": {
+                "ci95": [
+                  659.3964015802213,
+                  732.6891193853935
+                ],
+                "geometric_mean": 695.0773833176488,
+                "max": 754.052278,
+                "median": 710.947408,
+                "min": 613.8282,
+                "n": 9
+              }
+            },
+            "12": {
+              "cpu_ms": {
+                "max": 5397.46,
+                "median": 4521.433,
+                "min": 3912.26,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 10.851855452561963,
+                "median": 9.97079727406939,
+                "min": 8.057551261167502,
+                "n": 9
+              },
+              "cpus": "0,1,2,3,4,5,6,7,8,9,10,11",
+              "major_faults_max": 1,
+              "peak_rss_kib": {
+                "max": 270476,
+                "median": 270268,
+                "min": 269672,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": {
+                "ci95": [
+                  0.614338808173019,
+                  0.7318809606719852
+                ],
+                "geometric_mean": 0.6705392435225187,
+                "n": 9
+              },
+              "samples": 9,
+              "stage_ms": {
+                "eval": 368.102251,
+                "prepare": 0.322231,
+                "read": 0.167231,
+                "total": 429.125686,
+                "write": 52.457494
+              },
+              "wall_ms": {
+                "ci95": [
+                  417.9915700357218,
+                  519.693389002288
+                ],
+                "geometric_mean": 466.0766627994277,
+                "max": 540.457579,
+                "median": 470.097938,
+                "min": 360.515307,
+                "n": 9
+              }
+            },
+            "2": {
+              "cpu_ms": {
+                "max": 1182.481,
+                "median": 1086.0,
+                "min": 1060.27,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 1.9611165066731104,
+                "median": 1.947780727829399,
+                "min": 1.8195337377342433,
+                "n": 9
+              },
+              "cpus": "0,1",
+              "major_faults_max": 14,
+              "peak_rss_kib": {
+                "max": 257020,
+                "median": 257020,
+                "min": 256844,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": {
+                "ci95": [
+                  0.7567832478038466,
+                  0.8830000338157367
+                ],
+                "geometric_mean": 0.8174592548879606,
+                "n": 9
+              },
+              "samples": 9,
+              "stage_ms": {
+                "eval": 438.054691,
+                "prepare": 0.224409,
+                "read": 0.122989,
+                "total": 542.191781,
+                "write": 96.872031
+              },
+              "wall_ms": {
+                "ci95": [
+                  544.2216229144234,
+                  593.2295172881088
+                ],
+                "geometric_mean": 568.1974398563184,
+                "max": 649.881327,
+                "median": 557.170875,
+                "min": 546.500633,
+                "n": 9
+              }
+            },
+            "4": {
+              "cpu_ms": {
+                "max": 1864.243,
+                "median": 1532.568,
+                "min": 1410.162,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 3.8136873928530477,
+                "median": 3.726842898374927,
+                "min": 3.0949755016972875,
+                "n": 9
+              },
+              "cpus": "0,1,2,3",
+              "major_faults_max": 20,
+              "peak_rss_kib": {
+                "max": 259900,
+                "median": 259708,
+                "min": 259512,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": {
+                "ci95": [
+                  0.5422238964045987,
+                  0.7378518350927836
+                ],
+                "geometric_mean": 0.6325194834890799,
+                "n": 9
+              },
+              "samples": 9,
+              "stage_ms": {
+                "eval": 337.784734,
+                "prepare": 0.266476,
+                "read": 0.123059,
+                "total": 398.950306,
+                "write": 60.31094
+              },
+              "wall_ms": {
+                "ci95": [
+                  389.57191586690794,
+                  496.1654154713176
+                ],
+                "geometric_mean": 439.6499874810206,
+                "max": 602.344994,
+                "median": 416.676479,
+                "min": 370.107403,
+                "n": 9
+              }
+            },
+            "8": {
+              "cpu_ms": {
+                "max": 10053.616,
+                "median": 3309.506,
+                "min": 2949.866,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 7.388890581991892,
+                "median": 6.548929992242733,
+                "min": 3.7182459610603655,
+                "n": 9
+              },
+              "cpus": "0,1,2,3,4,5,6,7",
+              "major_faults_max": 12,
+              "peak_rss_kib": {
+                "max": 265276,
+                "median": 264920,
+                "min": 264676,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": {
+                "ci95": [
+                  0.5289267802936891,
+                  1.2744189188850616
+                ],
+                "geometric_mean": 0.8210202771620442,
+                "n": 9
+              },
+              "samples": 9,
+              "stage_ms": {
+                "eval": 393.96941,
+                "prepare": 0.321599,
+                "read": 0.161861,
+                "total": 435.594503,
+                "write": 41.629527
+              },
+              "wall_ms": {
+                "ci95": [
+                  361.52333729803314,
+                  900.8194281071434
+                ],
+                "geometric_mean": 570.6726259005246,
+                "max": 2703.859859,
+                "median": 487.323135,
+                "min": 407.240433,
+                "n": 9
+              }
+            }
+          }
+        }
+      },
+      "exact_agreement": [
+        "ergodis-1",
+        "ergodis-12",
+        "ergodis-2",
+        "ergodis-4",
+        "ergodis-8"
+      ],
+      "fact_files_sha256": {
+        "edge.facts": "6c5078f9c4119df2acb5b09be228ae4f80fdcde5926e5cbfc6a20ca0f80c6271"
+      },
+      "loadavg_range": [
+        2.46,
+        3.55
+      ],
+      "output_canonical_sha256": "f3c2d280351fac625ed4609d91ea4d6b78f8d613c26501f0e3452d617afb80db",
+      "output_relation": "path",
+      "output_tuples": 15679566,
+      "program": "benches/datalog-souffle/closure.dl",
+      "rounds": 9,
+      "scenario": "closure-sparse"
+    },
+    "samegen-dense:1024": {
+      "domain": 1024,
+      "engines": {
+        "ergodis": {
+          "fastest": {
+            "ci95": [
+              64.22687493721673,
+              77.24802587712422
+            ],
+            "counts_with_overlapping_interval": [
+              1,
+              2,
+              4
+            ],
+            "rule": "lowest geometric mean wall time over complete thread counts",
+            "threads": 4,
+            "wall_ms": 70.43720108832363
+          },
+          "threads": {
+            "1": {
+              "cpu_ms": {
+                "max": 113.13599999999998,
+                "median": 71.975,
+                "min": 71.19,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 0.9952594977979126,
+                "median": 0.9941482428695524,
+                "min": 0.9931741686184438,
+                "n": 9
+              },
+              "cpus": "3",
+              "major_faults_max": 0,
+              "peak_rss_kib": {
+                "max": 30920,
+                "median": 30920,
+                "min": 30920,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": null,
+              "samples": 9,
+              "stage_ms": {
+                "eval": 58.42933,
+                "prepare": 0.061465,
+                "read": 0.03209,
+                "total": 69.011048,
+                "write": 10.303409
+              },
+              "wall_ms": {
+                "ci95": [
+                  67.76736475736863,
+                  85.4323713053486
+                ],
+                "geometric_mean": 76.08893919839144,
+                "max": 113.674876,
+                "median": 72.387189,
+                "min": 71.595674,
+                "n": 9
+              }
+            },
+            "12": {
+              "cpu_ms": {
+                "max": 2047.0379999999998,
+                "median": 893.2529999999999,
+                "min": 607.0899999999999,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 10.126533884063937,
+                "median": 8.850544067972638,
+                "min": 5.552932698588478,
+                "n": 9
+              },
+              "cpus": "0,1,2,3,4,5,6,7,8,9,10,11",
+              "major_faults_max": 0,
+              "peak_rss_kib": {
+                "max": 41588,
+                "median": 41396,
+                "min": 41012,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": {
+                "ci95": [
+                  1.0752246984473326,
+                  2.031626525381871
+                ],
+                "geometric_mean": 1.477990195539647,
+                "n": 9
+              },
+              "samples": 9,
+              "stage_ms": {
+                "eval": 94.796989,
+                "prepare": 0.205623,
+                "read": 0.04864,
+                "total": 97.624908,
+                "write": 2.935481
+              },
+              "wall_ms": {
+                "ci95": [
+                  80.30753772509398,
+                  157.48161307634277
+                ],
+                "geometric_mean": 112.458706124235,
+                "max": 223.156589,
+                "median": 102.497237,
+                "min": 59.950424,
+                "n": 9
+              }
+            },
+            "2": {
+              "cpu_ms": {
+                "max": 149.71499999999997,
+                "median": 132.91599999999997,
+                "min": 128.22400000000002,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 1.9090947365249862,
+                "median": 1.9019912152034744,
+                "min": 1.638426145234322,
+                "n": 9
+              },
+              "cpus": "0,1",
+              "major_faults_max": 0,
+              "peak_rss_kib": {
+                "max": 29108,
+                "median": 29108,
+                "min": 28916,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": {
+                "ci95": [
+                  0.8133651788518809,
+                  1.097435154355391
+                ],
+                "geometric_mean": 0.9447833299760396,
+                "n": 9
+              },
+              "samples": 9,
+              "stage_ms": {
+                "eval": 59.142078,
+                "prepare": 0.148417,
+                "read": 0.033752,
+                "total": 65.565637,
+                "write": 6.148487
+              },
+              "wall_ms": {
+                "ci95": [
+                  67.00281272894885,
+                  77.1284259033217
+                ],
+                "geometric_mean": 71.88756135020071,
+                "max": 91.377326,
+                "median": 70.029916,
+                "min": 67.259063,
+                "n": 9
+              }
+            },
+            "4": {
+              "cpu_ms": {
+                "max": 316.493,
+                "median": 246.29999999999998,
+                "min": 222.47699999999998,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 3.7041062195930774,
+                "median": 3.6386620384106796,
+                "min": 3.4866448631915294,
+                "n": 9
+              },
+              "cpus": "0,1,2,3",
+              "major_faults_max": 0,
+              "peak_rss_kib": {
+                "max": 31796,
+                "median": 31604,
+                "min": 31604,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": {
+                "ci95": [
+                  0.7762838242604537,
+                  1.103927584199533
+                ],
+                "geometric_mean": 0.925721948950665,
+                "n": 9
+              },
+              "samples": 9,
+              "stage_ms": {
+                "eval": 57.823712,
+                "prepare": 0.153696,
+                "read": 0.03231,
+                "total": 62.883409,
+                "write": 4.794074
+              },
+              "wall_ms": {
+                "ci95": [
+                  64.22687493721673,
+                  77.24802587712422
+                ],
+                "geometric_mean": 70.43720108832363,
+                "max": 85.920899,
+                "median": 67.689716,
+                "min": 61.30077,
+                "n": 9
+              }
+            },
+            "8": {
+              "cpu_ms": {
+                "max": 1109.75,
+                "median": 767.0089999999999,
+                "min": 434.46099999999996,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 6.970832989039005,
+                "median": 6.628586233805992,
+                "min": 4.985799375528793,
+                "n": 9
+              },
+              "cpus": "0,1,2,3,4,5,6,7",
+              "major_faults_max": 0,
+              "peak_rss_kib": {
+                "max": 36788,
+                "median": 36788,
+                "min": 36596,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": {
+                "ci95": [
+                  1.0923413493205285,
+                  1.9477267494456159
+                ],
+                "geometric_mean": 1.4586234831501619,
+                "n": 9
+              },
+              "samples": 9,
+              "stage_ms": {
+                "eval": 110.619012,
+                "prepare": 0.280683,
+                "read": 0.06986,
+                "total": 114.355335,
+                "write": 3.246059
+              },
+              "wall_ms": {
+                "ci95": [
+                  83.73374478584218,
+                  147.1055123016822
+                ],
+                "geometric_mean": 110.98511352275865,
+                "max": 166.615208,
+                "median": 121.331604,
+                "min": 62.32555,
+                "n": 9
+              }
+            }
+          }
+        }
+      },
+      "exact_agreement": [
+        "ergodis-1",
+        "ergodis-12",
+        "ergodis-2",
+        "ergodis-4",
+        "ergodis-8"
+      ],
+      "fact_files_sha256": {
+        "par.facts": "93cbae39f0561cb6d9b5e0e7d11cd30f8cd57b5a562e940b150bb9651ebaa352"
+      },
+      "loadavg_range": [
+        9.08,
+        9.61
+      ],
+      "output_canonical_sha256": "514d1e85aa1d6e39abd5e2dd91e0256c61f298545c5274793ad415d9f8ee49df",
+      "output_relation": "sg",
+      "output_tuples": 1033985,
+      "program": "benches/datalog-souffle/samegen.dl",
+      "rounds": 9,
+      "scenario": "samegen-dense"
+    },
+    "samegen-sparse:4096": {
+      "domain": 4096,
+      "engines": {
+        "ergodis": {
+          "fastest": {
+            "ci95": [
+              39.485716504647215,
+              53.55756018541754
+            ],
+            "counts_with_overlapping_interval": [
+              2,
+              4,
+              8,
+              12
+            ],
+            "rule": "lowest geometric mean wall time over complete thread counts",
+            "threads": 12,
+            "wall_ms": 45.98650495701949
+          },
+          "threads": {
+            "1": {
+              "cpu_ms": {
+                "max": 81.942,
+                "median": 77.83999999999999,
+                "min": 75.64699999999999,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 0.9939528064326969,
+                "median": 0.9936310758791393,
+                "min": 0.9745581475597969,
+                "n": 9
+              },
+              "cpus": "3",
+              "major_faults_max": 5,
+              "peak_rss_kib": {
+                "max": 50312,
+                "median": 50312,
+                "min": 50312,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": null,
+              "samples": 9,
+              "stage_ms": {
+                "eval": 53.312706,
+                "prepare": 0.090609,
+                "read": 0.052408,
+                "total": 73.840989,
+                "write": 20.262358
+              },
+              "wall_ms": {
+                "ci95": [
+                  77.28210150469575,
+                  80.65643457385141
+                ],
+                "geometric_mean": 78.95124295249084,
+                "max": 84.081181,
+                "median": 78.656652,
+                "min": 76.141976,
+                "n": 9
+              }
+            },
+            "12": {
+              "cpu_ms": {
+                "max": 544.1659999999999,
+                "median": 355.53999999999996,
+                "min": 267.43999999999994,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 8.859347516184327,
+                "median": 8.30897791668768,
+                "min": 7.686899013709117,
+                "n": 9
+              },
+              "cpus": "0,1,2,3,4,5,6,7,8,9,10,11",
+              "major_faults_max": 1,
+              "peak_rss_kib": {
+                "max": 57908,
+                "median": 57332,
+                "min": 57140,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": {
+                "ci95": [
+                  0.4957086892229211,
+                  0.6844099783076653
+                ],
+                "geometric_mean": 0.5824671434836308,
+                "n": 9
+              },
+              "samples": 9,
+              "stage_ms": {
+                "eval": 32.979135,
+                "prepare": 0.210533,
+                "read": 0.077525,
+                "total": 37.937254,
+                "write": 4.627132
+              },
+              "wall_ms": {
+                "ci95": [
+                  39.485716504647215,
+                  53.55756018541754
+                ],
+                "geometric_mean": 45.98650495701949,
+                "max": 66.389272,
+                "median": 44.633833,
+                "min": 34.791663,
+                "n": 9
+              }
+            },
+            "2": {
+              "cpu_ms": {
+                "max": 163.11599999999999,
+                "median": 104.16399999999999,
+                "min": 101.88499999999999,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 1.8277930600787038,
+                "median": 1.7946596523132057,
+                "min": 1.4997145627133037,
+                "n": 9
+              },
+              "cpus": "0,1",
+              "major_faults_max": 7,
+              "peak_rss_kib": {
+                "max": 49304,
+                "median": 49268,
+                "min": 49104,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": {
+                "ci95": [
+                  0.6779570242896548,
+                  0.9369107424318481
+                ],
+                "geometric_mean": 0.7969850807663258,
+                "n": 9
+              },
+              "samples": 9,
+              "stage_ms": {
+                "eval": 38.771378,
+                "prepare": 0.156822,
+                "read": 0.056746,
+                "total": 52.256658,
+                "write": 13.64708
+              },
+              "wall_ms": {
+                "ci95": [
+                  53.44882472908668,
+                  74.07645088896226
+                ],
+                "geometric_mean": 62.922962741092704,
+                "max": 108.764697,
+                "median": 57.48512,
+                "min": 56.671844,
+                "n": 9
+              }
+            },
+            "4": {
+              "cpu_ms": {
+                "max": 167.16899999999998,
+                "median": 149.69299999999998,
+                "min": 126.50200000000001,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 3.3844433271350396,
+                "median": 3.2306307915374934,
+                "min": 2.3661291909098896,
+                "n": 9
+              },
+              "cpus": "0,1,2,3",
+              "major_faults_max": 2,
+              "peak_rss_kib": {
+                "max": 51764,
+                "median": 51572,
+                "min": 51380,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": {
+                "ci95": [
+                  0.5336135412137707,
+                  0.650571256189772
+                ],
+                "geometric_mean": 0.589197447234215,
+                "n": 9
+              },
+              "samples": 9,
+              "stage_ms": {
+                "eval": 30.652078,
+                "prepare": 0.189693,
+                "read": 0.06409,
+                "total": 39.789155,
+                "write": 8.678011
+              },
+              "wall_ms": {
+                "ci95": [
+                  41.61161088886657,
+                  52.002608355571915
+                ],
+                "geometric_mean": 46.51787080357591,
+                "max": 63.264931,
+                "median": 45.259478,
+                "min": 37.377491,
+                "n": 9
+              }
+            },
+            "8": {
+              "cpu_ms": {
+                "max": 442.0419999999999,
+                "median": 269.561,
+                "min": 201.647,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 6.357530576241294,
+                "median": 6.052195869728129,
+                "min": 5.518186135413256,
+                "n": 9
+              },
+              "cpus": "0,1,2,3,4,5,6,7",
+              "major_faults_max": 0,
+              "peak_rss_kib": {
+                "max": 55220,
+                "median": 55028,
+                "min": 55028,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": {
+                "ci95": [
+                  0.48981749544329495,
+                  0.729059682562133
+                ],
+                "geometric_mean": 0.597583624057142,
+                "n": 9
+              },
+              "samples": 9,
+              "stage_ms": {
+                "eval": 34.094493,
+                "prepare": 0.213418,
+                "read": 0.074829,
+                "total": 39.725606,
+                "write": 5.363885
+              },
+              "wall_ms": {
+                "ci95": [
+                  38.85319914113889,
+                  57.291281227233696
+                ],
+                "geometric_mean": 47.17996988736535,
+                "max": 69.530456,
+                "median": 45.896746,
+                "min": 34.241848,
+                "n": 9
+              }
+            }
+          }
+        }
+      },
+      "exact_agreement": [
+        "ergodis-1",
+        "ergodis-12",
+        "ergodis-2",
+        "ergodis-4",
+        "ergodis-8"
+      ],
+      "fact_files_sha256": {
+        "par.facts": "256b0637d29c442031e348b001a612ee213e6889190273dc2a95b18b130f465c"
+      },
+      "loadavg_range": [
+        9.61,
+        9.93
+      ],
+      "output_canonical_sha256": "53869a14ff5bf36af1ec73f378d3977135e62150d8647dbae769e4f22648be1c",
+      "output_relation": "sg",
+      "output_tuples": 1930883,
+      "program": "benches/datalog-souffle/samegen.dl",
+      "rounds": 9,
+      "scenario": "samegen-sparse"
+    },
+    "tri3-deg32:4096": {
+      "domain": 4096,
+      "engines": {
+        "ergodis": {
+          "fastest": {
+            "ci95": [
+              27.41020754295306,
+              35.9999934955887
+            ],
+            "counts_with_overlapping_interval": [
+              2,
+              4,
+              8,
+              12
+            ],
+            "rule": "lowest geometric mean wall time over complete thread counts",
+            "threads": 4,
+            "wall_ms": 31.41285235789718
+          },
+          "threads": {
+            "1": {
+              "cpu_ms": {
+                "max": 49.083,
+                "median": 44.847,
+                "min": 43.39999999999999,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 0.9917519719910503,
+                "median": 0.9907227915332125,
+                "min": 0.9843206684856782,
+                "n": 9
+              },
+              "cpus": "3",
+              "major_faults_max": 4,
+              "peak_rss_kib": {
+                "max": 63784,
+                "median": 63784,
+                "min": 63784,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": null,
+              "samples": 9,
+              "stage_ms": {
+                "eval": 36.030731,
+                "prepare": 2.363284,
+                "read": 1.031452,
+                "total": 40.184631,
+                "write": 0.729028
+              },
+              "wall_ms": {
+                "ci95": [
+                  44.20512714330047,
+                  46.71834452502015
+                ],
+                "geometric_mean": 45.4443655435196,
+                "max": 49.54833,
+                "median": 45.28768,
+                "min": 43.763801,
+                "n": 9
+              }
+            },
+            "12": {
+              "cpu_ms": {
+                "max": 223.11399999999998,
+                "median": 191.25799999999998,
+                "min": 151.10899999999998,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 6.622192426699585,
+                "median": 5.899609623479052,
+                "min": 5.303742137026003,
+                "n": 9
+              },
+              "cpus": "0,1,2,3,4,5,6,7,8,9,10,11",
+              "major_faults_max": 0,
+              "peak_rss_kib": {
+                "max": 65320,
+                "median": 64932,
+                "min": 64740,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": {
+                "ci95": [
+                  0.6285490729794623,
+                  0.7676873986438003
+                ],
+                "geometric_mean": 0.6946432197578665,
+                "n": 9
+              },
+              "samples": 9,
+              "stage_ms": {
+                "eval": 21.594039,
+                "prepare": 2.592401,
+                "read": 1.293471,
+                "total": 26.641574,
+                "write": 1.156875
+              },
+              "wall_ms": {
+                "ci95": [
+                  28.241765258996097,
+                  35.28514059383912
+                ],
+                "geometric_mean": 31.56762040100391,
+                "max": 39.837344,
+                "median": 33.415628,
+                "min": 25.610073,
+                "n": 9
+              }
+            },
+            "2": {
+              "cpu_ms": {
+                "max": 61.50899999999999,
+                "median": 57.565000000000005,
+                "min": 55.476,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 1.680998731762291,
+                "median": 1.6641972735993042,
+                "min": 1.6510384962311329,
+                "n": 9
+              },
+              "cpus": "0,1",
+              "major_faults_max": 5,
+              "peak_rss_kib": {
+                "max": 65316,
+                "median": 65316,
+                "min": 65316,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": {
+                "ci95": [
+                  0.741635524802165,
+                  0.785334439601243
+                ],
+                "geometric_mean": 0.7631722736439539,
+                "n": 9
+              },
+              "samples": 9,
+              "stage_ms": {
+                "eval": 25.439505,
+                "prepare": 1.908125,
+                "read": 0.934221,
+                "total": 29.157834,
+                "write": 0.883887
+              },
+              "wall_ms": {
+                "ci95": [
+                  33.75255720066484,
+                  35.63678975956122
+                ],
+                "geometric_mean": 34.68187977615482,
+                "max": 37.157351,
+                "median": 34.391616,
+                "min": 33.281127,
+                "n": 9
+              }
+            },
+            "4": {
+              "cpu_ms": {
+                "max": 114.572,
+                "median": 82.12400000000001,
+                "min": 64.539,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 2.712344927944049,
+                "median": 2.675594608259951,
+                "min": 2.405559199186378,
+                "n": 9
+              },
+              "cpus": "0,1,2,3",
+              "major_faults_max": 0,
+              "peak_rss_kib": {
+                "max": 65340,
+                "median": 65124,
+                "min": 64932,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": {
+                "ci95": [
+                  0.5966084136429283,
+                  0.8008760076885911
+                ],
+                "geometric_mean": 0.6912375600846441,
+                "n": 9
+              },
+              "samples": 9,
+              "stage_ms": {
+                "eval": 19.911273,
+                "prepare": 2.978269,
+                "read": 1.126589,
+                "total": 24.87328,
+                "write": 1.008159
+              },
+              "wall_ms": {
+                "ci95": [
+                  27.41020754295306,
+                  35.9999934955887
+                ],
+                "geometric_mean": 31.41285235789718,
+                "max": 47.628011,
+                "median": 30.80861,
+                "min": 24.064102,
+                "n": 9
+              }
+            },
+            "8": {
+              "cpu_ms": {
+                "max": 170.40499999999997,
+                "median": 137.19199999999998,
+                "min": 112.293,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 4.615023391028112,
+                "median": 4.45220127459806,
+                "min": 3.4388071725278038,
+                "n": 9
+              },
+              "cpus": "0,1,2,3,4,5,6,7",
+              "major_faults_max": 0,
+              "peak_rss_kib": {
+                "max": 65324,
+                "median": 65124,
+                "min": 64932,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": {
+                "ci95": [
+                  0.5917333528313018,
+                  0.847668189396526
+                ],
+                "geometric_mean": 0.7082326876105376,
+                "n": 9
+              },
+              "samples": 9,
+              "stage_ms": {
+                "eval": 20.853379,
+                "prepare": 2.459083,
+                "read": 1.254648,
+                "total": 24.917793,
+                "write": 1.142519
+              },
+              "wall_ms": {
+                "ci95": [
+                  27.330899927956114,
+                  37.90164779022557
+                ],
+                "geometric_mean": 32.18518514564261,
+                "max": 49.55352,
+                "median": 30.94839,
+                "min": 24.989958,
+                "n": 9
+              }
+            }
+          }
+        }
+      },
+      "exact_agreement": [
+        "ergodis-1",
+        "ergodis-12",
+        "ergodis-2",
+        "ergodis-4",
+        "ergodis-8"
+      ],
+      "fact_files_sha256": {
+        "edge.facts": "1aad87f7016aabb9845249fcec61868b19497637e654b5838d17e13df4e32c7c"
+      },
+      "loadavg_range": [
+        8.45,
+        8.45
+      ],
+      "output_canonical_sha256": "02aaeb7d3c6884c6b59f69cc1a0e78c51c1e3af4857f2c6eef45f649e48e5ac0",
+      "output_relation": "tri3",
+      "output_tuples": 32853,
+      "program": "benches/datalog-souffle/triangle3.dl",
+      "rounds": 9,
+      "scenario": "tri3-deg32"
+    },
+    "triangle-deg32:4096": {
+      "domain": 4096,
+      "engines": {
+        "ergodis": {
+          "fastest": {
+            "ci95": [
+              15.878891292211842,
+              16.314441885953528
+            ],
+            "counts_with_overlapping_interval": [
+              2
+            ],
+            "rule": "lowest geometric mean wall time over complete thread counts",
+            "threads": 2,
+            "wall_ms": 16.09519335702941
+          },
+          "threads": {
+            "1": {
+              "cpu_ms": {
+                "max": 25.522999999999996,
+                "median": 25.091999999999995,
+                "min": 24.305,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 0.9910273395732763,
+                "median": 0.9899249048153747,
+                "min": 0.9242089704737955,
+                "n": 9
+              },
+              "cpus": "3",
+              "major_faults_max": 0,
+              "peak_rss_kib": {
+                "max": 8680,
+                "median": 8680,
+                "min": 8680,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": null,
+              "samples": 9,
+              "stage_ms": {
+                "eval": 18.843553,
+                "prepare": 2.308341,
+                "read": 0.980557,
+                "total": 22.565669,
+                "write": 0.420814
+              },
+              "wall_ms": {
+                "ci95": [
+                  25.192848689250148,
+                  25.79001249577427
+                ],
+                "geometric_mean": 25.48968188306617,
+                "max": 26.298165,
+                "median": 25.469772,
+                "min": 24.987754,
+                "n": 9
+              }
+            },
+            "12": {
+              "cpu_ms": {
+                "max": 131.60399999999998,
+                "median": 124.45599999999999,
+                "min": 101.54699999999998,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 6.270536361580821,
+                "median": 5.783702631636082,
+                "min": 4.786274081436996,
+                "n": 9
+              },
+              "cpus": "0,1,2,3,4,5,6,7,8,9,10,11",
+              "major_faults_max": 0,
+              "peak_rss_kib": {
+                "max": 9832,
+                "median": 9448,
+                "min": 9252,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": {
+                "ci95": [
+                  0.7549227312084622,
+                  0.9054858212815958
+                ],
+                "geometric_mean": 0.8267840281914255,
+                "n": 9
+              },
+              "samples": 9,
+              "stage_ms": {
+                "eval": 13.35679,
+                "prepare": 2.695653,
+                "read": 1.430476,
+                "total": 18.277879,
+                "write": 0.735671
+              },
+              "wall_ms": {
+                "ci95": [
+                  19.150775991243478,
+                  23.191381022133626
+                ],
+                "geometric_mean": 21.074461864599446,
+                "max": 27.496127,
+                "median": 21.271317,
+                "min": 17.828963,
+                "n": 9
+              }
+            },
+            "2": {
+              "cpu_ms": {
+                "max": 26.979,
+                "median": 26.353,
+                "min": 25.698,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 1.6639454373424536,
+                "median": 1.6382646813008452,
+                "min": 1.612308958246844,
+                "n": 9
+              },
+              "cpus": "0,1",
+              "major_faults_max": 0,
+              "peak_rss_kib": {
+                "max": 9832,
+                "median": 9828,
+                "min": 9636,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": {
+                "ci95": [
+                  0.6210202523694937,
+                  0.6420336674929964
+                ],
+                "geometric_mean": 0.6314395538895328,
+                "n": 9
+              },
+              "samples": 9,
+              "stage_ms": {
+                "eval": 9.932118,
+                "prepare": 1.903557,
+                "read": 0.926205,
+                "total": 13.29796,
+                "write": 0.478352
+              },
+              "wall_ms": {
+                "ci95": [
+                  15.878891292211842,
+                  16.314441885953528
+                ],
+                "geometric_mean": 16.09519335702941,
+                "max": 16.510326,
+                "median": 16.116041,
+                "min": 15.68611,
+                "n": 9
+              }
+            },
+            "4": {
+              "cpu_ms": {
+                "max": 75.88000000000001,
+                "median": 61.9,
+                "min": 35.054,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 2.5970058050717997,
+                "median": 2.4444361880678485,
+                "min": 2.0783181683541008,
+                "n": 9
+              },
+              "cpus": "0,1,2,3",
+              "major_faults_max": 0,
+              "peak_rss_kib": {
+                "max": 10024,
+                "median": 9828,
+                "min": 9636,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": {
+                "ci95": [
+                  0.7556378101297042,
+                  1.1453816507695422
+                ],
+                "geometric_mean": 0.9303191293046932,
+                "n": 9
+              },
+              "samples": 9,
+              "stage_ms": {
+                "eval": 19.226157,
+                "prepare": 1.821785,
+                "read": 0.869881,
+                "total": 22.142761,
+                "write": 0.503439
+              },
+              "wall_ms": {
+                "ci95": [
+                  19.171780226978672,
+                  29.33123105513317
+                ],
+                "geometric_mean": 23.713538655707733,
+                "max": 31.754522,
+                "median": 24.632791,
+                "min": 13.497852,
+                "n": 9
+              }
+            },
+            "8": {
+              "cpu_ms": {
+                "max": 96.51,
+                "median": 88.425,
+                "min": 55.929,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 4.2052924061265005,
+                "median": 3.782012700548254,
+                "min": 3.3972589892302594,
+                "n": 9
+              },
+              "cpus": "0,1,2,3,4,5,6,7",
+              "major_faults_max": 0,
+              "peak_rss_kib": {
+                "max": 10024,
+                "median": 9832,
+                "min": 9448,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": {
+                "ci95": [
+                  0.7739870707830052,
+                  0.9322734597381106
+                ],
+                "geometric_mean": 0.8494513548587925,
+                "n": 9
+              },
+              "samples": 9,
+              "stage_ms": {
+                "eval": 14.442673,
+                "prepare": 2.65107,
+                "read": 1.30943,
+                "total": 18.60527,
+                "write": 0.75146
+              },
+              "wall_ms": {
+                "ci95": [
+                  19.787307657069647,
+                  23.692950726719914
+                ],
+                "geometric_mean": 21.652244810490178,
+                "max": 24.649814,
+                "median": 21.870404,
+                "min": 16.462978,
+                "n": 9
+              }
+            }
+          }
+        }
+      },
+      "exact_agreement": [
+        "ergodis-1",
+        "ergodis-12",
+        "ergodis-2",
+        "ergodis-4",
+        "ergodis-8"
+      ],
+      "fact_files_sha256": {
+        "edge.facts": "1aad87f7016aabb9845249fcec61868b19497637e654b5838d17e13df4e32c7c"
+      },
+      "loadavg_range": [
+        8.23,
+        8.23
+      ],
+      "output_canonical_sha256": "07d0e2ed1fc656986f1547f91715eaffb632735a71d9c71ad93efcdf44023790",
+      "output_relation": "tri",
+      "output_tuples": 29136,
+      "program": "benches/datalog-souffle/triangle.dl",
+      "rounds": 9,
+      "scenario": "triangle-deg32"
+    },
+    "triangle-dense:1024": {
+      "domain": 1024,
+      "engines": {
+        "ergodis": {
+          "fastest": {
+            "ci95": [
+              18.945600037714584,
+              20.15046223262042
+            ],
+            "counts_with_overlapping_interval": [
+              2,
+              8
+            ],
+            "rule": "lowest geometric mean wall time over complete thread counts",
+            "threads": 2,
+            "wall_ms": 19.538746071186342
+          },
+          "threads": {
+            "1": {
+              "cpu_ms": {
+                "max": 36.958,
+                "median": 27.459999999999997,
+                "min": 27.055999999999997,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 0.9873206053447016,
+                "median": 0.9680036645726589,
+                "min": 0.9025728324149321,
+                "n": 9
+              },
+              "cpus": "3",
+              "major_faults_max": 6,
+              "peak_rss_kib": {
+                "max": 16128,
+                "median": 16128,
+                "min": 16116,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": null,
+              "samples": 9,
+              "stage_ms": {
+                "eval": 16.261172,
+                "prepare": 4.395651,
+                "read": 1.951146,
+                "total": 24.875103,
+                "write": 2.333378
+              },
+              "wall_ms": {
+                "ci95": [
+                  27.426396431323386,
+                  31.886610287535436
+                ],
+                "geometric_mean": 29.572534801688228,
+                "max": 37.432623,
+                "median": 28.24886,
+                "min": 27.414505,
+                "n": 9
+              }
+            },
+            "12": {
+              "cpu_ms": {
+                "max": 134.85,
+                "median": 131.677,
+                "min": 101.29299999999999,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 6.050527732195097,
+                "median": 5.4068443897971035,
+                "min": 4.651407541227687,
+                "n": 9
+              },
+              "cpus": "0,1,2,3,4,5,6,7,8,9,10,11",
+              "major_faults_max": 0,
+              "peak_rss_kib": {
+                "max": 32916,
+                "median": 32192,
+                "min": 31564,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": {
+                "ci95": [
+                  0.7242730364646036,
+                  0.8742849237974338
+                ],
+                "geometric_mean": 0.7957518435379161,
+                "n": 9
+              },
+              "samples": 9,
+              "stage_ms": {
+                "eval": 10.551892,
+                "prepare": 5.66151,
+                "read": 1.646218,
+                "total": 19.219855,
+                "write": 1.404888
+              },
+              "wall_ms": {
+                "ci95": [
+                  21.659391842091352,
+                  25.567375612627963
+                ],
+                "geometric_mean": 23.532399086532582,
+                "max": 28.657562,
+                "median": 22.878803,
+                "min": 20.024103,
+                "n": 9
+              }
+            },
+            "2": {
+              "cpu_ms": {
+                "max": 32.50699999999999,
+                "median": 31.343000000000004,
+                "min": 30.151999999999997,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 1.626808026693924,
+                "median": 1.6211700613756377,
+                "min": 1.48946781123848,
+                "n": 9
+              },
+              "cpus": "0,1",
+              "major_faults_max": 6,
+              "peak_rss_kib": {
+                "max": 19016,
+                "median": 18908,
+                "min": 18904,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": {
+                "ci95": [
+                  0.608678273462863,
+                  0.7171805028136309
+                ],
+                "geometric_mean": 0.6607058272891414,
+                "n": 9
+              },
+              "samples": 9,
+              "stage_ms": {
+                "eval": 9.473523,
+                "prepare": 3.562018,
+                "read": 1.146776,
+                "total": 16.236065,
+                "write": 1.99595
+              },
+              "wall_ms": {
+                "ci95": [
+                  18.945600037714584,
+                  20.15046223262042
+                ],
+                "geometric_mean": 19.538746071186342,
+                "max": 21.437187,
+                "median": 19.374844,
+                "min": 18.591864,
+                "n": 9
+              }
+            },
+            "4": {
+              "cpu_ms": {
+                "max": 97.521,
+                "median": 79.033,
+                "min": 41.629,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 2.5663927577517978,
+                "median": 2.4231147533922384,
+                "min": 2.241164341808098,
+                "n": 9
+              },
+              "cpus": "0,1,2,3",
+              "major_faults_max": 0,
+              "peak_rss_kib": {
+                "max": 24216,
+                "median": 23920,
+                "min": 23016,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": {
+                "ci95": [
+                  0.6666098849715529,
+                  1.2370925532758554
+                ],
+                "geometric_mean": 0.9081068905356806,
+                "n": 9
+              },
+              "samples": 9,
+              "stage_ms": {
+                "eval": 21.36358,
+                "prepare": 4.80799,
+                "read": 1.146847,
+                "total": 29.334082,
+                "write": 1.522127
+              },
+              "wall_ms": {
+                "ci95": [
+                  20.23087852594146,
+                  35.648093048051514
+                ],
+                "geometric_mean": 26.8550226240193,
+                "max": 41.066154,
+                "median": 32.717788,
+                "min": 17.179954,
+                "n": 9
+              }
+            },
+            "8": {
+              "cpu_ms": {
+                "max": 141.27700000000002,
+                "median": 107.236,
+                "min": 53.657999999999994,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 4.878831434279471,
+                "median": 4.389149737845002,
+                "min": 3.2324977165303834,
+                "n": 9
+              },
+              "cpus": "0,1,2,3,4,5,6,7",
+              "major_faults_max": 0,
+              "peak_rss_kib": {
+                "max": 30192,
+                "median": 29328,
+                "min": 28696,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": {
+                "ci95": [
+                  0.6363536990981128,
+                  0.994436663218789
+                ],
+                "geometric_mean": 0.7954957254178432,
+                "n": 9
+              },
+              "samples": 9,
+              "stage_ms": {
+                "eval": 12.443107,
+                "prepare": 5.33967,
+                "read": 1.606022,
+                "total": 20.670038,
+                "write": 1.25048
+              },
+              "wall_ms": {
+                "ci95": [
+                  19.588069602150423,
+                  28.25277853685061
+                ],
+                "geometric_mean": 23.524825024513387,
+                "max": 29.313865,
+                "median": 24.355826,
+                "min": 15.151734,
+                "n": 9
+              }
+            }
+          }
+        }
+      },
+      "exact_agreement": [
+        "ergodis-1",
+        "ergodis-12",
+        "ergodis-2",
+        "ergodis-4",
+        "ergodis-8"
+      ],
+      "fact_files_sha256": {
+        "edge.facts": "5a0cef947c418db4c981a8c42d2145a91106ef9aa1c53cfa75c229fb56fa45f2"
+      },
+      "loadavg_range": [
+        9.08,
+        9.08
+      ],
+      "output_canonical_sha256": "88fd17809f8b87b4c94f769370636b7c7bb80c2829c92c9a0da00cce9704b84b",
+      "output_relation": "tri",
+      "output_tuples": 262144,
+      "program": "benches/datalog-souffle/triangle.dl",
+      "rounds": 9,
+      "scenario": "triangle-dense"
+    },
+    "triangle-dense:2048": {
+      "domain": 2048,
+      "engines": {
+        "ergodis": {
+          "fastest": {
+            "ci95": [
+              48.52539178855717,
+              72.77457583782477
+            ],
+            "counts_with_overlapping_interval": [
+              2,
+              4,
+              8,
+              12
+            ],
+            "rule": "lowest geometric mean wall time over complete thread counts",
+            "threads": 8,
+            "wall_ms": 59.425708281656306
+          },
+          "threads": {
+            "1": {
+              "cpu_ms": {
+                "max": 116.347,
+                "median": 114.932,
+                "min": 112.37700000000001,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 0.9952239012831054,
+                "median": 0.9945922600444829,
+                "min": 0.9740216662474348,
+                "n": 9
+              },
+              "cpus": "3",
+              "major_faults_max": 0,
+              "peak_rss_kib": {
+                "max": 56092,
+                "median": 56092,
+                "min": 56092,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": null,
+              "samples": 9,
+              "stage_ms": {
+                "eval": 72.888864,
+                "prepare": 20.914192,
+                "read": 7.704737,
+                "total": 111.122791,
+                "write": 9.254105
+              },
+              "wall_ms": {
+                "ci95": [
+                  114.5933362372619,
+                  116.61279328632625
+                ],
+                "geometric_mean": 115.5986549689325,
+                "max": 117.646467,
+                "median": 115.695652,
+                "min": 112.972617,
+                "n": 9
+              }
+            },
+            "12": {
+              "cpu_ms": {
+                "max": 551.7500000000001,
+                "median": 411.173,
+                "min": 256.064,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 6.644757317403663,
+                "median": 6.260740322383216,
+                "min": 5.472461711968855,
+                "n": 9
+              },
+              "cpus": "0,1,2,3,4,5,6,7,8,9,10,11",
+              "major_faults_max": 0,
+              "peak_rss_kib": {
+                "max": 75796,
+                "median": 74716,
+                "min": 73816,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": {
+                "ci95": [
+                  0.47834581977461305,
+                  0.6730463303818072
+                ],
+                "geometric_mean": 0.567405409432075,
+                "n": 9
+              },
+              "samples": 9,
+              "stage_ms": {
+                "eval": 32.485776,
+                "prepare": 21.756471,
+                "read": 2.37226,
+                "total": 60.396014,
+                "write": 2.599895
+              },
+              "wall_ms": {
+                "ci95": [
+                  55.40366498417099,
+                  77.65224411205284
+                ],
+                "geometric_mean": 65.59130215244427,
+                "max": 84.469664,
+                "median": 66.8442,
+                "min": 44.747133,
+                "n": 9
+              }
+            },
+            "2": {
+              "cpu_ms": {
+                "max": 129.30999999999997,
+                "median": 126.14599999999999,
+                "min": 121.75499999999998,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 1.7312097512496698,
+                "median": 1.7127579713379866,
+                "min": 1.6236887838701635,
+                "n": 9
+              },
+              "cpus": "0,1",
+              "major_faults_max": 0,
+              "peak_rss_kib": {
+                "max": 54396,
+                "median": 54364,
+                "min": 54308,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": {
+                "ci95": [
+                  0.6241200497868924,
+                  0.6527324726155052
+                ],
+                "geometric_mean": 0.6382659502952593,
+                "n": 9
+              },
+              "samples": 9,
+              "stage_ms": {
+                "eval": 40.570891,
+                "prepare": 16.838297,
+                "read": 5.027007,
+                "total": 68.57756,
+                "write": 5.837759
+              },
+              "wall_ms": {
+                "ci95": [
+                  72.0179628759772,
+                  75.5906504781533
+                ],
+                "geometric_mean": 73.78268536659948,
+                "max": 78.313653,
+                "median": 73.598616,
+                "min": 70.793449,
+                "n": 9
+              }
+            },
+            "4": {
+              "cpu_ms": {
+                "max": 219.403,
+                "median": 173.702,
+                "min": 145.295,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 2.816445864649225,
+                "median": 2.6991506136493197,
+                "min": 2.572086020330726,
+                "n": 9
+              },
+              "cpus": "0,1,2,3",
+              "major_faults_max": 0,
+              "peak_rss_kib": {
+                "max": 60192,
+                "median": 59240,
+                "min": 58904,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": {
+                "ci95": [
+                  0.5224273395081055,
+                  0.641307968537137
+                ],
+                "geometric_mean": 0.5788236482800303,
+                "n": 9
+              },
+              "samples": 9,
+              "stage_ms": {
+                "eval": 29.023854,
+                "prepare": 19.616554,
+                "read": 3.313195,
+                "total": 59.622163,
+                "write": 4.33633
+              },
+              "wall_ms": {
+                "ci95": [
+                  60.04861939549645,
+                  74.55814041655914
+                ],
+                "geometric_mean": 66.91123520538191,
+                "max": 83.804785,
+                "median": 65.300954,
+                "min": 53.734321,
+                "n": 9
+              }
+            },
+            "8": {
+              "cpu_ms": {
+                "max": 390.71099999999996,
+                "median": 227.03699999999998,
+                "min": 211.949,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 4.560327056741514,
+                "median": 4.276213762952505,
+                "min": 2.5420950551184727,
+                "n": 9
+              },
+              "cpus": "0,1,2,3,4,5,6,7",
+              "major_faults_max": 0,
+              "peak_rss_kib": {
+                "max": 68372,
+                "median": 68108,
+                "min": 66180,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": {
+                "ci95": [
+                  0.4200905269829748,
+                  0.6290718956973615
+                ],
+                "geometric_mean": 0.5140692017361899,
+                "n": 9
+              },
+              "samples": 9,
+              "stage_ms": {
+                "eval": 20.126555,
+                "prepare": 21.103605,
+                "read": 2.813764,
+                "total": 45.011656,
+                "write": 2.815456
+              },
+              "wall_ms": {
+                "ci95": [
+                  48.52539178855717,
+                  72.77457583782477
+                ],
+                "geometric_mean": 59.425708281656306,
+                "max": 99.882575,
+                "median": 51.734053,
+                "min": 49.245526,
+                "n": 9
+              }
+            }
+          }
+        }
+      },
+      "exact_agreement": [
+        "ergodis-1",
+        "ergodis-12",
+        "ergodis-2",
+        "ergodis-4",
+        "ergodis-8"
+      ],
+      "fact_files_sha256": {
+        "edge.facts": "69968e4f696a9665c360569c25d5614cc98d427bd8318d42e026a6cb7245320a"
+      },
+      "loadavg_range": [
+        8.59,
+        9.08
+      ],
+      "output_canonical_sha256": "9e8ceb4a226efbfd921192c9444ba8a8591ec4592b25dedd6877f6bd158fc2ec",
+      "output_relation": "tri",
+      "output_tuples": 1048576,
+      "program": "benches/datalog-souffle/triangle.dl",
+      "rounds": 9,
+      "scenario": "triangle-dense"
+    },
+    "triangle-powerlaw:16384": {
+      "domain": 16384,
+      "engines": {
+        "ergodis": {
+          "fastest": {
+            "ci95": [
+              27.759349025291296,
+              31.74907302337457
+            ],
+            "counts_with_overlapping_interval": [
+              4,
+              12
+            ],
+            "rule": "lowest geometric mean wall time over complete thread counts",
+            "threads": 12,
+            "wall_ms": 29.687263250177086
+          },
+          "threads": {
+            "1": {
+              "cpu_ms": {
+                "max": 64.764,
+                "median": 47.211,
+                "min": 45.913,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 0.9932277735648634,
+                "median": 0.9907835314612666,
+                "min": 0.9798401316295765,
+                "n": 9
+              },
+              "cpus": "3",
+              "major_faults_max": 0,
+              "peak_rss_kib": {
+                "max": 43324,
+                "median": 43324,
+                "min": 43324,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": null,
+              "samples": 9,
+              "stage_ms": {
+                "eval": 35.159437,
+                "prepare": 4.846811,
+                "read": 2.01228,
+                "total": 43.342196,
+                "write": 1.459199
+              },
+              "wall_ms": {
+                "ci95": [
+                  45.38157647386808,
+                  53.43759091330388
+                ],
+                "geometric_mean": 49.24512279009342,
+                "max": 65.205587,
+                "median": 47.656385,
+                "min": 46.340092,
+                "n": 9
+              }
+            },
+            "12": {
+              "cpu_ms": {
+                "max": 196.56,
+                "median": 156.14999999999998,
+                "min": 140.808,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 5.909851848709356,
+                "median": 5.498970488124092,
+                "min": 4.994360993819945,
+                "n": 9
+              },
+              "cpus": "0,1,2,3,4,5,6,7,8,9,10,11",
+              "major_faults_max": 0,
+              "peak_rss_kib": {
+                "max": 53472,
+                "median": 50944,
+                "min": 50572,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": {
+                "ci95": [
+                  0.5314073509469845,
+                  0.6838901049827665
+                ],
+                "geometric_mean": 0.6028467707699421,
+                "n": 9
+              },
+              "samples": 9,
+              "stage_ms": {
+                "eval": 15.358119,
+                "prepare": 7.442599,
+                "read": 1.589121,
+                "total": 25.070186,
+                "write": 1.047893
+              },
+              "wall_ms": {
+                "ci95": [
+                  27.759349025291296,
+                  31.74907302337457
+                ],
+                "geometric_mean": 29.687263250177086,
+                "max": 33.259717,
+                "median": 30.42204,
+                "min": 26.31135,
+                "n": 9
+              }
+            },
+            "2": {
+              "cpu_ms": {
+                "max": 65.782,
+                "median": 62.19799999999999,
+                "min": 60.806,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 1.6345555127492544,
+                "median": 1.6206332971075408,
+                "min": 1.5459682666673416,
+                "n": 9
+              },
+              "cpus": "0,1",
+              "major_faults_max": 0,
+              "peak_rss_kib": {
+                "max": 45704,
+                "median": 45700,
+                "min": 45508,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": {
+                "ci95": [
+                  0.7358289496966491,
+                  0.8506282169913268
+                ],
+                "geometric_mean": 0.7911490804463224,
+                "n": 9
+              },
+              "samples": 9,
+              "stage_ms": {
+                "eval": 26.356393,
+                "prepare": 3.932648,
+                "read": 1.892226,
+                "total": 33.880544,
+                "write": 1.622464
+              },
+              "wall_ms": {
+                "ci95": [
+                  37.661905070465984,
+                  40.30331976701143
+                ],
+                "geometric_mean": 38.96023361184863,
+                "max": 42.347741,
+                "median": 38.291895,
+                "min": 37.248981,
+                "n": 9
+              }
+            },
+            "4": {
+              "cpu_ms": {
+                "max": 134.88799999999998,
+                "median": 88.092,
+                "min": 82.69,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 2.7797441532759466,
+                "median": 2.704511967490383,
+                "min": 2.368317887507077,
+                "n": 9
+              },
+              "cpus": "0,1,2,3",
+              "major_faults_max": 0,
+              "peak_rss_kib": {
+                "max": 47772,
+                "median": 46724,
+                "min": 46584,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": {
+                "ci95": [
+                  0.5772586994000755,
+                  0.8323719283289202
+                ],
+                "geometric_mean": 0.6931766995249373,
+                "n": 9
+              },
+              "samples": 9,
+              "stage_ms": {
+                "eval": 18.883739,
+                "prepare": 6.000692,
+                "read": 1.170972,
+                "total": 27.543095,
+                "write": 1.08417
+              },
+              "wall_ms": {
+                "ci95": [
+                  29.341636029553335,
+                  39.712756745213895
+                ],
+                "geometric_mean": 34.13557168333724,
+                "max": 56.955192,
+                "median": 32.624444,
+                "min": 29.747342,
+                "n": 9
+              }
+            },
+            "8": {
+              "cpu_ms": {
+                "max": 209.033,
+                "median": 149.421,
+                "min": 128.314,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 4.4572606022816315,
+                "median": 4.2063876082260645,
+                "min": 3.778963750842868,
+                "n": 9
+              },
+              "cpus": "0,1,2,3,4,5,6,7",
+              "major_faults_max": 0,
+              "peak_rss_kib": {
+                "max": 50612,
+                "median": 47796,
+                "min": 47376,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": {
+                "ci95": [
+                  0.6320674871555066,
+                  0.924535874506919
+                ],
+                "geometric_mean": 0.7644403619542254,
+                "n": 9
+              },
+              "samples": 9,
+              "stage_ms": {
+                "eval": 22.401654,
+                "prepare": 5.961168,
+                "read": 1.532004,
+                "total": 30.144402,
+                "write": 1.0515
+              },
+              "wall_ms": {
+                "ci95": [
+                  32.40584835306212,
+                  43.73108704251274
+                ],
+                "geometric_mean": 37.64495949013928,
+                "max": 51.003361,
+                "median": 35.522404,
+                "min": 30.072197,
+                "n": 9
+              }
+            }
+          }
+        }
+      },
+      "exact_agreement": [
+        "ergodis-1",
+        "ergodis-12",
+        "ergodis-2",
+        "ergodis-4",
+        "ergodis-8"
+      ],
+      "fact_files_sha256": {
+        "edge.facts": "ce2704a3227988dc72a9d8ce2b71a600c7bf2c969d8c501c1c3a32a9918298a2"
+      },
+      "loadavg_range": [
+        8.23,
+        8.45
+      ],
+      "output_canonical_sha256": "ec7ec88234e1caf19ce5d44b62530b00614a6677e6c7493db01f74ae3c0c1959",
+      "output_relation": "tri",
+      "output_tuples": 119629,
+      "program": "benches/datalog-souffle/triangle.dl",
+      "rounds": 9,
+      "scenario": "triangle-powerlaw"
+    },
+    "triangle-sparse:16384": {
+      "domain": 16384,
+      "engines": {
+        "ergodis": {
+          "fastest": {
+            "ci95": [
+              19.86281689481169,
+              23.980857443448357
+            ],
+            "counts_with_overlapping_interval": [
+              2,
+              4,
+              8,
+              12
+            ],
+            "rule": "lowest geometric mean wall time over complete thread counts",
+            "threads": 12,
+            "wall_ms": 21.82492566722271
+          },
+          "threads": {
+            "1": {
+              "cpu_ms": {
+                "max": 49.525,
+                "median": 35.242999999999995,
+                "min": 33.97899999999999,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 0.9920751574104268,
+                "median": 0.9873431090844222,
+                "min": 0.935623535715272,
+                "n": 9
+              },
+              "cpus": "3",
+              "major_faults_max": 0,
+              "peak_rss_kib": {
+                "max": 22392,
+                "median": 22392,
+                "min": 22392,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": null,
+              "samples": 9,
+              "stage_ms": {
+                "eval": 25.148402,
+                "prepare": 5.03382,
+                "read": 2.069356,
+                "total": 32.47249,
+                "write": 0.174746
+              },
+              "wall_ms": {
+                "ci95": [
+                  34.38065880779708,
+                  40.958503576460785
+                ],
+                "geometric_mean": 37.52572899678612,
+                "max": 49.920613,
+                "median": 35.694785,
+                "min": 34.369004,
+                "n": 9
+              }
+            },
+            "12": {
+              "cpu_ms": {
+                "max": 129.39999999999998,
+                "median": 111.43400000000001,
+                "min": 89.04799999999999,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 5.431688899919903,
+                "median": 5.0495205589449705,
+                "min": 4.736688589058153,
+                "n": 9
+              },
+              "cpus": "0,1,2,3,4,5,6,7,8,9,10,11",
+              "major_faults_max": 0,
+              "peak_rss_kib": {
+                "max": 28344,
+                "median": 26984,
+                "min": 26276,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": {
+                "ci95": [
+                  0.5131678518887117,
+                  0.6591554225760533
+                ],
+                "geometric_mean": 0.5815989789056969,
+                "n": 9
+              },
+              "samples": 9,
+              "stage_ms": {
+                "eval": 10.543417,
+                "prepare": 6.60043,
+                "read": 1.384129,
+                "total": 17.527321,
+                "write": 0.206625
+              },
+              "wall_ms": {
+                "ci95": [
+                  19.86281689481169,
+                  23.980857443448357
+                ],
+                "geometric_mean": 21.82492566722271,
+                "max": 26.249734,
+                "median": 21.115708,
+                "min": 17.480113,
+                "n": 9
+              }
+            },
+            "2": {
+              "cpu_ms": {
+                "max": 52.285,
+                "median": 39.169999999999995,
+                "min": 38.044000000000004,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 1.6417317827820208,
+                "median": 1.6275589229723355,
+                "min": 1.2627159432034063,
+                "n": 9
+              },
+              "cpus": "0,1",
+              "major_faults_max": 0,
+              "peak_rss_kib": {
+                "max": 22796,
+                "median": 22604,
+                "min": 22600,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": {
+                "ci95": [
+                  0.586564595138781,
+                  0.8135692927468017
+                ],
+                "geometric_mean": 0.6908045619546618,
+                "n": 9
+              },
+              "samples": 9,
+              "stage_ms": {
+                "eval": 14.630663,
+                "prepare": 3.969236,
+                "read": 1.659512,
+                "total": 20.737202,
+                "write": 0.179405
+              },
+              "wall_ms": {
+                "ci95": [
+                  22.471858779653047,
+                  29.904026753725788
+                ],
+                "geometric_mean": 25.922944781654195,
+                "max": 41.406779,
+                "median": 24.027233,
+                "min": 23.173091,
+                "n": 9
+              }
+            },
+            "4": {
+              "cpu_ms": {
+                "max": 76.48899999999999,
+                "median": 61.312999999999995,
+                "min": 56.705,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 2.714433678565768,
+                "median": 2.6175104828993128,
+                "min": 2.275531381237927,
+                "n": 9
+              },
+              "cpus": "0,1,2,3",
+              "major_faults_max": 0,
+              "peak_rss_kib": {
+                "max": 23796,
+                "median": 23108,
+                "min": 22960,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": {
+                "ci95": [
+                  0.5549017957152033,
+                  0.7969184496073137
+                ],
+                "geometric_mean": 0.6649898335506146,
+                "n": 9
+              },
+              "samples": 9,
+              "stage_ms": {
+                "eval": 11.987328,
+                "prepare": 5.262477,
+                "read": 1.133633,
+                "total": 19.995771,
+                "write": 0.188942
+              },
+              "wall_ms": {
+                "ci95": [
+                  22.04798021298283,
+                  28.243562585185728
+                ],
+                "geometric_mean": 24.954228279438276,
+                "max": 31.57602,
+                "median": 23.747231,
+                "min": 20.890177,
+                "n": 9
+              }
+            },
+            "8": {
+              "cpu_ms": {
+                "max": 150.46699999999998,
+                "median": 93.05099999999999,
+                "min": 77.785,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 4.775854093000305,
+                "median": 4.198146241966933,
+                "min": 3.3321106980481487,
+                "n": 9
+              },
+              "cpus": "0,1,2,3,4,5,6,7",
+              "major_faults_max": 0,
+              "peak_rss_kib": {
+                "max": 25456,
+                "median": 24044,
+                "min": 23420,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": {
+                "ci95": [
+                  0.5299120354897721,
+                  0.8612260775426174
+                ],
+                "geometric_mean": 0.675554634184002,
+                "n": 9
+              },
+              "samples": 9,
+              "stage_ms": {
+                "eval": 10.462637,
+                "prepare": 5.452911,
+                "read": 1.273413,
+                "total": 17.935461,
+                "write": 0.189914
+              },
+              "wall_ms": {
+                "ci95": [
+                  20.25276226670318,
+                  31.731818817237045
+                ],
+                "geometric_mean": 25.350680124911843,
+                "max": 44.038753,
+                "median": 21.716908,
+                "min": 18.528416,
+                "n": 9
+              }
+            }
+          }
+        }
+      },
+      "exact_agreement": [
+        "ergodis-1",
+        "ergodis-12",
+        "ergodis-2",
+        "ergodis-4",
+        "ergodis-8"
+      ],
+      "fact_files_sha256": {
+        "edge.facts": "7c9db2909ba77df2ec7b10fb8d23be6a4bdfe20ce4474cab21a72548d4e35e80"
+      },
+      "loadavg_range": [
+        8.59,
+        8.59
+      ],
+      "output_canonical_sha256": "ba20813473c989e99a1410df5fd6368607b0be08629f8347cd5a023ac031e8ff",
+      "output_relation": "tri",
+      "output_tuples": 4126,
+      "program": "benches/datalog-souffle/triangle.dl",
+      "rounds": 9,
+      "scenario": "triangle-sparse"
+    },
+    "triangle-sparse:4096": {
+      "domain": 4096,
+      "engines": {
+        "ergodis": {
+          "fastest": {
+            "ci95": [
+              6.934789511089516,
+              7.790078452582839
+            ],
+            "counts_with_overlapping_interval": [
+              2,
+              4
+            ],
+            "rule": "lowest geometric mean wall time over complete thread counts",
+            "threads": 2,
+            "wall_ms": 7.3500036968382485
+          },
+          "threads": {
+            "1": {
+              "cpu_ms": {
+                "max": 10.050999999999998,
+                "median": 9.368,
+                "min": 9.054,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 0.9817914773132496,
+                "median": 0.9802243805785187,
+                "min": 0.8710686879596905,
+                "n": 9
+              },
+              "cpus": "3",
+              "major_faults_max": 0,
+              "peak_rss_kib": {
+                "max": 6552,
+                "median": 6552,
+                "min": 6552,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": null,
+              "samples": 9,
+              "stage_ms": {
+                "eval": 5.391606,
+                "prepare": 1.224592,
+                "read": 0.497317,
+                "total": 7.25542,
+                "write": 0.113401
+              },
+              "wall_ms": {
+                "ci95": [
+                  9.321575255252231,
+                  10.311561429887426
+                ],
+                "geometric_mean": 9.804080572284786,
+                "max": 11.410122,
+                "median": 9.656203,
+                "min": 9.234397,
+                "n": 9
+              }
+            },
+            "12": {
+              "cpu_ms": {
+                "max": 109.95299999999999,
+                "median": 89.18699999999998,
+                "min": 57.226,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 6.836026081426064,
+                "median": 5.959676934159155,
+                "min": 5.464150397873889,
+                "n": 9
+              },
+              "cpus": "0,1,2,3,4,5,6,7,8,9,10,11",
+              "major_faults_max": 0,
+              "peak_rss_kib": {
+                "max": 7004,
+                "median": 6812,
+                "min": 6596,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": {
+                "ci95": [
+                  1.2196920106987061,
+                  1.6765214905888155
+                ],
+                "geometric_mean": 1.4299789746132159,
+                "n": 9
+              },
+              "samples": 9,
+              "stage_ms": {
+                "eval": 8.975395,
+                "prepare": 1.387606,
+                "read": 0.723298,
+                "total": 11.452772,
+                "write": 0.183301
+              },
+              "wall_ms": {
+                "ci95": [
+                  12.110896592180351,
+                  16.22918651404463
+                ],
+                "geometric_mean": 14.019629083781155,
+                "max": 18.44949,
+                "median": 14.341164,
+                "min": 10.016906,
+                "n": 9
+              }
+            },
+            "2": {
+              "cpu_ms": {
+                "max": 11.081,
+                "median": 10.454,
+                "min": 9.821,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 1.4772314002558478,
+                "median": 1.4419112862067318,
+                "min": 1.3284670430237016,
+                "n": 9
+              },
+              "cpus": "0,1",
+              "major_faults_max": 2,
+              "peak_rss_kib": {
+                "max": 7004,
+                "median": 7004,
+                "min": 6828,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": {
+                "ci95": [
+                  0.7205902215001811,
+                  0.7799612150844494
+                ],
+                "geometric_mean": 0.7496882183543061,
+                "n": 9
+              },
+              "samples": 9,
+              "stage_ms": {
+                "eval": 3.168294,
+                "prepare": 0.985206,
+                "read": 0.476127,
+                "total": 4.755522,
+                "write": 0.111638
+              },
+              "wall_ms": {
+                "ci95": [
+                  6.934789511089516,
+                  7.790078452582839
+                ],
+                "geometric_mean": 7.3500036968382485,
+                "max": 8.341193,
+                "median": 7.334808,
+                "min": 6.704213,
+                "n": 9
+              }
+            },
+            "4": {
+              "cpu_ms": {
+                "max": 34.285999999999994,
+                "median": 13.521999999999998,
+                "min": 12.75,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 2.346525874201684,
+                "median": 2.042405842794955,
+                "min": 1.5627292385905138,
+                "n": 9
+              },
+              "cpus": "0,1,2,3",
+              "major_faults_max": 0,
+              "peak_rss_kib": {
+                "max": 7004,
+                "median": 6824,
+                "min": 6812,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": {
+                "ci95": [
+                  0.7190382894461037,
+                  1.209861841953451
+                ],
+                "geometric_mean": 0.9327041274189375,
+                "n": 9
+              },
+              "samples": 9,
+              "stage_ms": {
+                "eval": 3.623142,
+                "prepare": 1.004391,
+                "read": 0.49884,
+                "total": 5.19997,
+                "write": 0.129541
+              },
+              "wall_ms": {
+                "ci95": [
+                  6.946833966766165,
+                  12.036899142437454
+                ],
+                "geometric_mean": 9.14430641531784,
+                "max": 14.611388,
+                "median": 8.158803,
+                "min": 6.147055,
+                "n": 9
+              }
+            },
+            "8": {
+              "cpu_ms": {
+                "max": 76.27499999999999,
+                "median": 53.373,
+                "min": 22.525999999999996,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 4.785543677385814,
+                "median": 4.390880783916856,
+                "min": 3.0142798934042716,
+                "n": 9
+              },
+              "cpus": "0,1,2,3,4,5,6,7",
+              "major_faults_max": 0,
+              "peak_rss_kib": {
+                "max": 6812,
+                "median": 6620,
+                "min": 6428,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": {
+                "ci95": [
+                  1.047325105270827,
+                  1.562589725240775
+                ],
+                "geometric_mean": 1.2792730156158643,
+                "n": 9
+              },
+              "samples": 9,
+              "stage_ms": {
+                "eval": 7.745112,
+                "prepare": 1.414315,
+                "read": 0.720152,
+                "total": 10.078881,
+                "write": 0.167452
+              },
+              "wall_ms": {
+                "ci95": [
+                  10.131970864473942,
+                  15.525524809522949
+                ],
+                "geometric_mean": 12.54209571904767,
+                "max": 18.059343,
+                "median": 12.811693,
+                "min": 7.473095,
+                "n": 9
+              }
+            }
+          }
+        }
+      },
+      "exact_agreement": [
+        "ergodis-1",
+        "ergodis-12",
+        "ergodis-2",
+        "ergodis-4",
+        "ergodis-8"
+      ],
+      "fact_files_sha256": {
+        "edge.facts": "606f3f70ce5140245c4f264348f92437673ed80a817f003e11f7c41658f62ea4"
+      },
+      "loadavg_range": [
+        8.59,
+        8.59
+      ],
+      "output_canonical_sha256": "4d7903d3c77125d4c5539173bb719ef1ea1869ee01d3266f9f64adbbbddd2d4c",
+      "output_relation": "tri",
+      "output_tuples": 4114,
+      "program": "benches/datalog-souffle/triangle.dl",
+      "rounds": 9,
+      "scenario": "triangle-sparse"
+    },
+    "triangle-sparse:65536": {
+      "domain": 65536,
+      "engines": {
+        "ergodis": {
+          "fastest": {
+            "ci95": [
+              58.05776557233946,
+              66.2835655168034
+            ],
+            "counts_with_overlapping_interval": [
+              12
+            ],
+            "rule": "lowest geometric mean wall time over complete thread counts",
+            "threads": 12,
+            "wall_ms": 62.034471933541724
+          },
+          "threads": {
+            "1": {
+              "cpu_ms": {
+                "max": 203.15699999999998,
+                "median": 156.29,
+                "min": 153.087,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 0.9957861195109406,
+                "median": 0.995463549903964,
+                "min": 0.9759293422672326,
+                "n": 9
+              },
+              "cpus": "3",
+              "major_faults_max": 7,
+              "peak_rss_kib": {
+                "max": 42200,
+                "median": 42200,
+                "min": 42200,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": null,
+              "samples": 9,
+              "stage_ms": {
+                "eval": 121.035682,
+                "prepare": 22.94148,
+                "read": 8.364507,
+                "total": 152.571567,
+                "write": 0.19327
+              },
+              "wall_ms": {
+                "ci95": [
+                  151.138066852152,
+                  173.41677195431103
+                ],
+                "geometric_mean": 161.89464374374793,
+                "max": 204.016702,
+                "median": 157.029354,
+                "min": 153.841413,
+                "n": 9
+              }
+            },
+            "12": {
+              "cpu_ms": {
+                "max": 449.186,
+                "median": 381.591,
+                "min": 333.44,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 6.644189630933089,
+                "median": 6.211785753154618,
+                "min": 6.0409713268490135,
+                "n": 9
+              },
+              "cpus": "0,1,2,3,4,5,6,7,8,9,10,11",
+              "major_faults_max": 0,
+              "peak_rss_kib": {
+                "max": 47736,
+                "median": 45472,
+                "min": 44064,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": {
+                "ci95": [
+                  0.3518209057412085,
+                  0.41732997192634275
+                ],
+                "geometric_mean": 0.38317803788327826,
+                "n": 9
+              },
+              "samples": 9,
+              "stage_ms": {
+                "eval": 31.552386,
+                "prepare": 21.872508,
+                "read": 2.442842,
+                "total": 56.687754,
+                "write": 0.179846
+              },
+              "wall_ms": {
+                "ci95": [
+                  58.05776557233946,
+                  66.2835655168034
+                ],
+                "geometric_mean": 62.034471933541724,
+                "max": 70.23026,
+                "median": 61.563018,
+                "min": 53.678606,
+                "n": 9
+              }
+            },
+            "2": {
+              "cpu_ms": {
+                "max": 153.975,
+                "median": 148.081,
+                "min": 142.291,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 1.7589517678091564,
+                "median": 1.7420906192188554,
+                "min": 1.6603349605684012,
+                "n": 9
+              },
+              "cpus": "0,1",
+              "major_faults_max": 0,
+              "peak_rss_kib": {
+                "max": 42844,
+                "median": 42828,
+                "min": 42708,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": {
+                "ci95": [
+                  0.492645886371767,
+                  0.5644081553375684
+                ],
+                "geometric_mean": 0.5273076483057403,
+                "n": 9
+              },
+              "samples": 9,
+              "stage_ms": {
+                "eval": 56.578711,
+                "prepare": 18.351206,
+                "read": 5.013853,
+                "total": 81.127265,
+                "write": 0.192238
+              },
+              "wall_ms": {
+                "ci95": [
+                  84.30890684721484,
+                  86.44097240402667
+                ],
+                "geometric_mean": 85.36828386581139,
+                "max": 87.662994,
+                "median": 85.379098,
+                "min": 83.457197,
+                "n": 9
+              }
+            },
+            "4": {
+              "cpu_ms": {
+                "max": 230.649,
+                "median": 195.392,
+                "min": 164.95399999999998,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 2.798003086735755,
+                "median": 2.541620396447338,
+                "min": 2.0781437890545074,
+                "n": 9
+              },
+              "cpus": "0,1,2,3",
+              "major_faults_max": 0,
+              "peak_rss_kib": {
+                "max": 44132,
+                "median": 43192,
+                "min": 43012,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": {
+                "ci95": [
+                  0.42644532404018254,
+                  0.5807548423302733
+                ],
+                "geometric_mean": 0.49765468642969546,
+                "n": 9
+              },
+              "samples": 9,
+              "stage_ms": {
+                "eval": 44.917952,
+                "prepare": 20.692579,
+                "read": 4.617394,
+                "total": 75.031005,
+                "write": 0.185556
+              },
+              "wall_ms": {
+                "ci95": [
+                  69.06338466551766,
+                  93.98819272881045
+                ],
+                "geometric_mean": 80.56762816694213,
+                "max": 110.987989,
+                "median": 79.928351,
+                "min": 58.954188,
+                "n": 9
+              }
+            },
+            "8": {
+              "cpu_ms": {
+                "max": 372.277,
+                "median": 337.86899999999997,
+                "min": 268.04200000000003,
+                "n": 9
+              },
+              "cpu_per_wall": {
+                "max": 4.616051392246509,
+                "median": 4.447844434013327,
+                "min": 4.0946726064371886,
+                "n": 9
+              },
+              "cpus": "0,1,2,3,4,5,6,7",
+              "major_faults_max": 0,
+              "peak_rss_kib": {
+                "max": 46392,
+                "median": 44776,
+                "min": 43604,
+                "n": 9
+              },
+              "ratio_over_own_one_thread": {
+                "ci95": [
+                  0.4152423399412045,
+                  0.5155048613925929
+                ],
+                "geometric_mean": 0.46266558646145983,
+                "n": 9
+              },
+              "samples": 9,
+              "stage_ms": {
+                "eval": 45.871659,
+                "prepare": 21.458336,
+                "read": 2.950949,
+                "total": 69.828951,
+                "write": 0.207877
+              },
+              "wall_ms": {
+                "ci95": [
+                  67.96926097508995,
+                  82.54424657326189
+                ],
+                "geometric_mean": 74.90308029267028,
+                "max": 87.464674,
+                "median": 76.082785,
+                "min": 58.978683,
+                "n": 9
+              }
+            }
+          }
+        }
+      },
+      "exact_agreement": [
+        "ergodis-1",
+        "ergodis-12",
+        "ergodis-2",
+        "ergodis-4",
+        "ergodis-8"
+      ],
+      "fact_files_sha256": {
+        "edge.facts": "f2a5e7c410802faa277ca1b4d07ee64b2d6146741d5ec13aa51ab66ee200d03e"
+      },
+      "loadavg_range": [
+        8.23,
+        8.59
+      ],
+      "output_canonical_sha256": "d5e65f13cfd8bf73bbf97bea31ebbdbba20b601138fb8de158f08af4b6fc31b8",
+      "output_relation": "tri",
+      "output_tuples": 4023,
+      "program": "benches/datalog-souffle/triangle.dl",
+      "rounds": 9,
+      "scenario": "triangle-sparse"
+    }
+  },
+  "schema": "ergodis-datalog-threads-v1",
+  "what_this_certifies": "Fresh-process Ergodis measurements only, with input and answer digests checked against the reference cohort; no comparator was run."
+}

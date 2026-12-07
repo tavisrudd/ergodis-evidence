@@ -1,0 +1,578 @@
+{
+  "comparison_dates": {
+    "ergodis": "2026-12-03",
+    "note": "Z3 values remain in the original evidence, unchanged; no comparator ran.",
+    "z3": "2026-10"
+  },
+  "cpu_controls_before": {
+    "boost": "1",
+    "cpu": 3,
+    "governor": "performance",
+    "no_turbo": null
+  },
+  "ergodis": {
+    "compiler": "rustc 1.95.0 (59807616e 2026-04-14) (built from a source tarball)",
+    "features": "-",
+    "profile": "release",
+    "recipe": "nix develop path:./nix -c cargo build --release -p ergodis-rules --example datalog_process",
+    "revision": "47c0fa14",
+    "sha256": "5af9bd2171de70a0711f14d07ffe1234f68e54ab3bfd583c310a903b32f1109e",
+    "source_dirty": false,
+    "source_revision": "47c0fa1"
+  },
+  "historical_comparator": {
+    "measurement_month": "2026-10",
+    "path": "evidence/datalog-z3-legacy.json",
+    "sha256": "325bb3d9d8a61894c651f0e86f7b496575a015278f932b6706fdb033c86e7723"
+  },
+  "host": {
+    "cpu_model": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+    "host_id": "f461a508-9aa5-42b4-b445-770aa2f14576",
+    "logical_cpus": 24,
+    "machine": "x86_64",
+    "physical_cores": 12,
+    "processor": "",
+    "release": "7.2.14",
+    "system": "Linux",
+    "total_memory_bytes": 28871585792,
+    "version": "#1-NixOS SMP PREEMPT_DYNAMIC Fri Oct 30 12:08:34 UTC 2026"
+  },
+  "measurement_date": "2026-12-03",
+  "original_comparison": {
+    "path": "evidence/datalog-souffle.json",
+    "sha256": "3cbec1e6d3ce12431dff6bbc63c7c486269f31ebb7457d2bf8dd865c21257175"
+  },
+  "post_run_annotations": [
+    "comparison_dates",
+    "ergodis.revision",
+    "historical_comparator",
+    "measurement_date"
+  ],
+  "protocol": {
+    "cpu": 3,
+    "oom_guard": "choom -n 1000",
+    "order": "arms rotated each round",
+    "page_cache": "touch every input file before every sample",
+    "parallel_cpus": "first N physical CPUs from the original thread probe",
+    "stopping": "after a timeout, omit larger instances of the same query",
+    "timed_region": "fresh process spawn to reap, fact reads, evaluation and complete TSV write; compiler and canonical digest checks excluded",
+    "timeout_s": 300.0
+  },
+  "results": {
+    "affected-dag:4000": {
+      "domain": 4000,
+      "engines": {
+        "ergodis": {
+          "cpu_ms": {
+            "max": 3.5519999999999996,
+            "median": 2.149,
+            "min": 1.676,
+            "n": 9
+          },
+          "peak_rss_kib": {
+            "max": 3296,
+            "median": 3296,
+            "min": 3296,
+            "n": 9
+          },
+          "samples": 9,
+          "wall_ms": {
+            "ci95": [
+              2.294442656391961,
+              3.754906490503699
+            ],
+            "geometric_mean": 2.9352031654682307,
+            "max": 4.94807,
+            "median": 2.39334,
+            "min": 2.052936,
+            "n": 9
+          }
+        }
+      },
+      "input_sha256": {
+        "changed.facts": "e4df891c484d7abb985dadf539fa1883a646dab6337af5cae4159c587b7050cc",
+        "dep.facts": "585e2a7acd1f6bd431030078e41326392dd7574fe40cbb02900d352fb91cf7b1"
+      },
+      "output_canonical_sha256": "3dd1f9365ed47183c13d9e96d04f8a139c81f74413d1e779ddbdb68bc165808f",
+      "output_tuples": 1054,
+      "query": "affected-dag",
+      "size": 4000,
+      "threads": 1
+    },
+    "closure-dense:1024": {
+      "domain": 1024,
+      "engines": {
+        "ergodis": {
+          "cpu_ms": {
+            "max": 1111.653,
+            "median": 1052.293,
+            "min": 1047.0330000000001,
+            "n": 9
+          },
+          "peak_rss_kib": {
+            "max": 32176,
+            "median": 32176,
+            "min": 32176,
+            "n": 9
+          },
+          "samples": 9,
+          "wall_ms": {
+            "ci95": [
+              1047.468483213091,
+              1077.9687687661433
+            ],
+            "geometric_mean": 1062.6091996451732,
+            "max": 1115.757627,
+            "median": 1056.569792,
+            "min": 1050.776334,
+            "n": 9
+          }
+        }
+      },
+      "input_sha256": {
+        "edge.facts": "5a0cef947c418db4c981a8c42d2145a91106ef9aa1c53cfa75c229fb56fa45f2"
+      },
+      "output_canonical_sha256": "fd34c37096f1122aa580a3866a3676ec66b29c98b74f79284e7374187a0b2633",
+      "output_tuples": 1048576,
+      "query": "closure-dense",
+      "size": 1024,
+      "threads": 1
+    },
+    "closure-sparse:4096": {
+      "domain": 4096,
+      "engines": {
+        "ergodis": {
+          "cpu_ms": {
+            "max": 663.5749999999999,
+            "median": 636.2280000000001,
+            "min": 626.454,
+            "n": 9
+          },
+          "peak_rss_kib": {
+            "max": 257884,
+            "median": 257884,
+            "min": 257884,
+            "n": 9
+          },
+          "samples": 9,
+          "wall_ms": {
+            "ci95": [
+              637.2121099318747,
+              659.3326249031828
+            ],
+            "geometric_mean": 648.1780103192937,
+            "max": 673.309799,
+            "median": 645.396727,
+            "min": 631.805391,
+            "n": 9
+          }
+        }
+      },
+      "input_sha256": {
+        "edge.facts": "6c5078f9c4119df2acb5b09be228ae4f80fdcde5926e5cbfc6a20ca0f80c6271"
+      },
+      "output_canonical_sha256": "f3c2d280351fac625ed4609d91ea4d6b78f8d613c26501f0e3452d617afb80db",
+      "output_tuples": 15679566,
+      "query": "closure-sparse",
+      "size": 4096,
+      "threads": 1
+    },
+    "samegen-dense:1024": {
+      "domain": 1024,
+      "engines": {
+        "ergodis": {
+          "cpu_ms": {
+            "max": 72.60600000000001,
+            "median": 71.136,
+            "min": 70.125,
+            "n": 9
+          },
+          "peak_rss_kib": {
+            "max": 30924,
+            "median": 30924,
+            "min": 30924,
+            "n": 9
+          },
+          "samples": 9,
+          "wall_ms": {
+            "ci95": [
+              71.37287988578953,
+              73.1629624459773
+            ],
+            "geometric_mean": 72.26237839114673,
+            "max": 74.329145,
+            "median": 71.794181,
+            "min": 70.575159,
+            "n": 9
+          }
+        }
+      },
+      "input_sha256": {
+        "par.facts": "93cbae39f0561cb6d9b5e0e7d11cd30f8cd57b5a562e940b150bb9651ebaa352"
+      },
+      "output_canonical_sha256": "514d1e85aa1d6e39abd5e2dd91e0256c61f298545c5274793ad415d9f8ee49df",
+      "output_tuples": 1033985,
+      "query": "samegen-dense",
+      "size": 1024,
+      "threads": 1
+    },
+    "samegen-sparse:4096": {
+      "domain": 4096,
+      "engines": {
+        "ergodis": {
+          "cpu_ms": {
+            "max": 77.698,
+            "median": 76.69999999999999,
+            "min": 75.99199999999999,
+            "n": 9
+          },
+          "peak_rss_kib": {
+            "max": 50316,
+            "median": 50316,
+            "min": 50316,
+            "n": 9
+          },
+          "samples": 9,
+          "wall_ms": {
+            "ci95": [
+              77.47926750983932,
+              78.51707853081419
+            ],
+            "geometric_mean": 77.99644691638213,
+            "max": 78.943152,
+            "median": 77.948679,
+            "min": 76.799467,
+            "n": 9
+          }
+        }
+      },
+      "input_sha256": {
+        "par.facts": "256b0637d29c442031e348b001a612ee213e6889190273dc2a95b18b130f465c"
+      },
+      "output_canonical_sha256": "53869a14ff5bf36af1ec73f378d3977135e62150d8647dbae769e4f22648be1c",
+      "output_tuples": 1930883,
+      "query": "samegen-sparse",
+      "size": 4096,
+      "threads": 1
+    },
+    "tri3-deg32:4096": {
+      "domain": 4096,
+      "engines": {
+        "ergodis": {
+          "cpu_ms": {
+            "max": 46.96399999999999,
+            "median": 43.25599999999999,
+            "min": 42.690999999999995,
+            "n": 9
+          },
+          "peak_rss_kib": {
+            "max": 63784,
+            "median": 63784,
+            "min": 63784,
+            "n": 9
+          },
+          "samples": 9,
+          "wall_ms": {
+            "ci95": [
+              42.92592304073222,
+              46.9682181272932
+            ],
+            "geometric_mean": 44.90160483426524,
+            "max": 51.458738,
+            "median": 43.780881,
+            "min": 43.13118,
+            "n": 9
+          }
+        }
+      },
+      "input_sha256": {
+        "edge.facts": "1aad87f7016aabb9845249fcec61868b19497637e654b5838d17e13df4e32c7c"
+      },
+      "output_canonical_sha256": "02aaeb7d3c6884c6b59f69cc1a0e78c51c1e3af4857f2c6eef45f649e48e5ac0",
+      "output_tuples": 32853,
+      "query": "tri3-deg32",
+      "size": 4096,
+      "threads": 1
+    },
+    "triangle-deg32:4096": {
+      "domain": 4096,
+      "engines": {
+        "ergodis": {
+          "cpu_ms": {
+            "max": 33.318999999999996,
+            "median": 25.198999999999998,
+            "min": 24.685,
+            "n": 9
+          },
+          "peak_rss_kib": {
+            "max": 8680,
+            "median": 8680,
+            "min": 8680,
+            "n": 9
+          },
+          "samples": 9,
+          "wall_ms": {
+            "ci95": [
+              24.993951349139742,
+              29.095775995623725
+            ],
+            "geometric_mean": 26.96698740497513,
+            "max": 34.672528,
+            "median": 26.530767,
+            "min": 25.02947,
+            "n": 9
+          }
+        }
+      },
+      "input_sha256": {
+        "edge.facts": "1aad87f7016aabb9845249fcec61868b19497637e654b5838d17e13df4e32c7c"
+      },
+      "output_canonical_sha256": "07d0e2ed1fc656986f1547f91715eaffb632735a71d9c71ad93efcdf44023790",
+      "output_tuples": 29136,
+      "query": "triangle-deg32",
+      "size": 4096,
+      "threads": 1
+    },
+    "triangle-dense:1024": {
+      "domain": 1024,
+      "engines": {
+        "ergodis": {
+          "cpu_ms": {
+            "max": 27.979999999999997,
+            "median": 27.366,
+            "min": 27.195999999999998,
+            "n": 9
+          },
+          "peak_rss_kib": {
+            "max": 16136,
+            "median": 16136,
+            "min": 16136,
+            "n": 9
+          },
+          "samples": 9,
+          "wall_ms": {
+            "ci95": [
+              27.27362588419364,
+              29.455746667326032
+            ],
+            "geometric_mean": 28.343694444165774,
+            "max": 32.293957,
+            "median": 27.76118,
+            "min": 27.636267,
+            "n": 9
+          }
+        }
+      },
+      "input_sha256": {
+        "edge.facts": "5a0cef947c418db4c981a8c42d2145a91106ef9aa1c53cfa75c229fb56fa45f2"
+      },
+      "output_canonical_sha256": "88fd17809f8b87b4c94f769370636b7c7bb80c2829c92c9a0da00cce9704b84b",
+      "output_tuples": 262144,
+      "query": "triangle-dense",
+      "size": 1024,
+      "threads": 1
+    },
+    "triangle-dense:2048": {
+      "domain": 2048,
+      "engines": {
+        "ergodis": {
+          "cpu_ms": {
+            "max": 168.784,
+            "median": 113.585,
+            "min": 112.603,
+            "n": 9
+          },
+          "peak_rss_kib": {
+            "max": 56092,
+            "median": 56092,
+            "min": 56092,
+            "n": 9
+          },
+          "samples": 9,
+          "wall_ms": {
+            "ci95": [
+              108.55521353199565,
+              133.39888606862965
+            ],
+            "geometric_mean": 120.33762737444366,
+            "max": 171.463794,
+            "median": 114.360138,
+            "min": 113.20221,
+            "n": 9
+          }
+        }
+      },
+      "input_sha256": {
+        "edge.facts": "69968e4f696a9665c360569c25d5614cc98d427bd8318d42e026a6cb7245320a"
+      },
+      "output_canonical_sha256": "9e8ceb4a226efbfd921192c9444ba8a8591ec4592b25dedd6877f6bd158fc2ec",
+      "output_tuples": 1048576,
+      "query": "triangle-dense",
+      "size": 2048,
+      "threads": 1
+    },
+    "triangle-powerlaw:16384": {
+      "domain": 16384,
+      "engines": {
+        "ergodis": {
+          "cpu_ms": {
+            "max": 46.212999999999994,
+            "median": 46.03499999999999,
+            "min": 45.729,
+            "n": 9
+          },
+          "peak_rss_kib": {
+            "max": 43328,
+            "median": 43328,
+            "min": 43328,
+            "n": 9
+          },
+          "samples": 9,
+          "wall_ms": {
+            "ci95": [
+              46.1202821974767,
+              47.28206400557673
+            ],
+            "geometric_mean": 46.697560266210424,
+            "max": 48.714594,
+            "median": 46.543679,
+            "min": 46.163601,
+            "n": 9
+          }
+        }
+      },
+      "input_sha256": {
+        "edge.facts": "ce2704a3227988dc72a9d8ce2b71a600c7bf2c969d8c501c1c3a32a9918298a2"
+      },
+      "output_canonical_sha256": "ec7ec88234e1caf19ce5d44b62530b00614a6677e6c7493db01f74ae3c0c1959",
+      "output_tuples": 119629,
+      "query": "triangle-powerlaw",
+      "size": 16384,
+      "threads": 1
+    },
+    "triangle-sparse:16384": {
+      "domain": 16384,
+      "engines": {
+        "ergodis": {
+          "cpu_ms": {
+            "max": 34.905,
+            "median": 34.422999999999995,
+            "min": 34.119,
+            "n": 9
+          },
+          "peak_rss_kib": {
+            "max": 22400,
+            "median": 22400,
+            "min": 22400,
+            "n": 9
+          },
+          "samples": 9,
+          "wall_ms": {
+            "ci95": [
+              34.6444467629871,
+              35.04549442934321
+            ],
+            "geometric_mean": 34.84439360987563,
+            "max": 35.275141,
+            "median": 34.76458,
+            "min": 34.488736,
+            "n": 9
+          }
+        }
+      },
+      "input_sha256": {
+        "edge.facts": "7c9db2909ba77df2ec7b10fb8d23be6a4bdfe20ce4474cab21a72548d4e35e80"
+      },
+      "output_canonical_sha256": "ba20813473c989e99a1410df5fd6368607b0be08629f8347cd5a023ac031e8ff",
+      "output_tuples": 4126,
+      "query": "triangle-sparse",
+      "size": 16384,
+      "threads": 1
+    },
+    "triangle-sparse:4096": {
+      "domain": 4096,
+      "engines": {
+        "ergodis": {
+          "cpu_ms": {
+            "max": 9.406999999999998,
+            "median": 8.988,
+            "min": 8.865,
+            "n": 9
+          },
+          "peak_rss_kib": {
+            "max": 6540,
+            "median": 6540,
+            "min": 6540,
+            "n": 9
+          },
+          "samples": 9,
+          "wall_ms": {
+            "ci95": [
+              9.197321348144644,
+              9.538359640252757
+            ],
+            "geometric_mean": 9.366288418876389,
+            "max": 9.714021,
+            "median": 9.320878,
+            "min": 9.090559,
+            "n": 9
+          }
+        }
+      },
+      "input_sha256": {
+        "edge.facts": "606f3f70ce5140245c4f264348f92437673ed80a817f003e11f7c41658f62ea4"
+      },
+      "output_canonical_sha256": "4d7903d3c77125d4c5539173bb719ef1ea1869ee01d3266f9f64adbbbddd2d4c",
+      "output_tuples": 4114,
+      "query": "triangle-sparse",
+      "size": 4096,
+      "threads": 1
+    },
+    "triangle-sparse:65536": {
+      "domain": 65536,
+      "engines": {
+        "ergodis": {
+          "cpu_ms": {
+            "max": 167.35699999999997,
+            "median": 165.05100000000002,
+            "min": 158.086,
+            "n": 9
+          },
+          "peak_rss_kib": {
+            "max": 42200,
+            "median": 42200,
+            "min": 42200,
+            "n": 9
+          },
+          "samples": 9,
+          "wall_ms": {
+            "ci95": [
+              161.73095273645086,
+              167.37181273975958
+            ],
+            "geometric_mean": 164.52720971203564,
+            "max": 168.162251,
+            "median": 165.749114,
+            "min": 158.84017,
+            "n": 9
+          }
+        }
+      },
+      "input_sha256": {
+        "edge.facts": "f2a5e7c410802faa277ca1b4d07ee64b2d6146741d5ec13aa51ab66ee200d03e"
+      },
+      "output_canonical_sha256": "d5e65f13cfd8bf73bbf97bea31ebbdbba20b601138fb8de158f08af4b6fc31b8",
+      "output_tuples": 4023,
+      "query": "triangle-sparse",
+      "size": 65536,
+      "threads": 1
+    }
+  },
+  "schema": "ergodis-datalog-z3-v1",
+  "selected_engines": [
+    "ergodis"
+  ],
+  "source_dirty": false,
+  "source_revision": "7f860dc6",
+  "suite": "legacy"
+}
