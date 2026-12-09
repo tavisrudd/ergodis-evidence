@@ -1,0 +1,2539 @@
+{
+ "schema": "sat-refusals.v1",
+ "description": "Every distinct formula in the collections the structured SAT manifest draws from that neither core example decides. Files are deduplicated by the manifest rule, and a formula the manifest already lists, kept or duplicate, is left out, as is a file the manifest excludes by name. `examples` records each example run on the kept file. Nothing here is timed; the baselines are not run.",
+ "manifest": "sat-structured-manifest.json",
+ "manifest_sha256": "0e587d8e6a96f5a67bc90f9e2b20a7e2ae13e72fce6d694891bc4d3081da6500",
+ "sources": {
+  "SAT-benchmarks": {
+   "url": "https://github.com/guwidoe/SAT-benchmarks",
+   "revision": "4b002ee36265abdb75f0d5397cd3c575760b970d"
+  },
+  "sat-shortcut-challenge": {
+   "url": "https://github.com/keithadler/sat-shortcut-challenge",
+   "revision": "c6d74792b788d8fe5cebead6a88871635d240eb7"
+  }
+ },
+ "dedupe_rule": "one row per formula, identified by its variable count and its multiset of clauses with the literals of each clause sorted; the row kept is the first in this order: sat-shortcut-challenge, then SATLIB collections (satlib-*), then the other SAT-benchmarks collections, then SAT-benchmarks competition-suites re-publications, each by path",
+ "reasons": {
+  "refused": "both examples ran and neither decided it; `examples` records how each run ended, an explicit refusal (the input not recognised or over the workspace capacity), a timeout or a crash",
+  "gate-family": "a gate-family input (miter, chessboard, SHA-256): both examples ran and neither decided it; Ergodis decides such inputs only with a separate gate-family tool outside this comparison",
+  "input-limit": "larger than the examples' input limit, so they refuse it before reading it"
+ },
+ "scan": {
+  "examples": {
+   "parity": {
+    "exe": "xor_certificate-f2ff4164-set-production",
+    "sha256": "e1545084d9f314ec33a0dd29a4d7c114881525051371f2d2c5b0accd2bb3f523"
+   },
+   "clique": {
+    "exe": "vlsat_clique_certificate-f2ff4164-set-production",
+    "sha256": "e99fa43a39130084fe0c0057193af64c80751afef2d96abe21084fc9a500c500"
+   }
+  },
+  "revision": "f2ff4164",
+  "limit_s": 20.0,
+  "input_limit_bytes": 67108864
+ },
+ "collections": [
+  {
+   "source": "SAT-benchmarks",
+   "collection": "benchmarks/algebraic/f2-frobenius-circulants",
+   "files": 6,
+   "manifest_files": 6,
+   "excluded_files": 0,
+   "manifest_formula_files": 0,
+   "refused_formulas": 0,
+   "repeated_files": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "collection": "benchmarks/algebraic/pretolani-pret",
+   "files": 8,
+   "manifest_files": 8,
+   "excluded_files": 0,
+   "manifest_formula_files": 0,
+   "refused_formulas": 0,
+   "repeated_files": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "collection": "benchmarks/algebraic/tseitin-expanders",
+   "files": 4,
+   "manifest_files": 4,
+   "excluded_files": 0,
+   "manifest_formula_files": 0,
+   "refused_formulas": 0,
+   "repeated_files": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "collection": "benchmarks/circuits-hardware/vlsat-2",
+   "files": 10,
+   "manifest_files": 9,
+   "excluded_files": 0,
+   "manifest_formula_files": 0,
+   "refused_formulas": 1,
+   "repeated_files": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+   "files": 32,
+   "manifest_files": 18,
+   "excluded_files": 0,
+   "manifest_formula_files": 0,
+   "refused_formulas": 14,
+   "repeated_files": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "collection": "benchmarks/combinatorial/dense-solver-synthetic-php",
+   "files": 17,
+   "manifest_files": 3,
+   "excluded_files": 0,
+   "manifest_formula_files": 0,
+   "refused_formulas": 14,
+   "repeated_files": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "collection": "benchmarks/combinatorial/satlib-dimacs-phole",
+   "files": 5,
+   "manifest_files": 5,
+   "excluded_files": 0,
+   "manifest_formula_files": 0,
+   "refused_formulas": 0,
+   "repeated_files": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "collection": "benchmarks/competition-suites/dense-solver-public",
+   "files": 30,
+   "manifest_files": 6,
+   "excluded_files": 0,
+   "manifest_formula_files": 0,
+   "refused_formulas": 24,
+   "repeated_files": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "collection": "benchmarks/competition-suites/sat-shortcut-challenge-tier1",
+   "files": 47,
+   "manifest_files": 14,
+   "excluded_files": 0,
+   "manifest_formula_files": 0,
+   "refused_formulas": 0,
+   "repeated_files": 33
+  },
+  {
+   "source": "SAT-benchmarks",
+   "collection": "benchmarks/random-phase-transition/satlib-dimacs-dubois",
+   "files": 13,
+   "manifest_files": 13,
+   "excluded_files": 0,
+   "manifest_formula_files": 0,
+   "refused_formulas": 0,
+   "repeated_files": 0
+  },
+  {
+   "source": "sat-shortcut-challenge",
+   "collection": "instances/tier1",
+   "files": 47,
+   "manifest_files": 14,
+   "excluded_files": 0,
+   "manifest_formula_files": 0,
+   "refused_formulas": 33,
+   "repeated_files": 0
+  }
+ ],
+ "refused": [
+  {
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/cec_adder_16b_rc_vs_ks.cnf",
+   "collection": "instances/tier1",
+   "sha256": "d9dba7cf6c6234b16c921cad3358bd2911878a4d41373bdaf4041c642f38c6e1",
+   "cnf_sha256": "d9dba7cf6c6234b16c921cad3358bd2911878a4d41373bdaf4041c642f38c6e1",
+   "normalized_sha256": "d9dba7cf6c6234b16c921cad3358bd2911878a4d41373bdaf4041c642f38c6e1",
+   "formula_sha256": "ff8c528ef6fb83f75f621a02e8ca2b8fbcb0c5b0323a3fcf9f710f7419133f9c",
+   "variables": 336,
+   "clauses": 992,
+   "reason": "gate-family",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": [
+    "SAT-benchmarks:benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/cec_adder_16b_rc_vs_ks.cnf.xz"
+   ]
+  },
+  {
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/cec_adder_32b_rc_vs_ks.cnf",
+   "collection": "instances/tier1",
+   "sha256": "86a464ff3af7b5e46043a23b052d4d32d2a94c2653f889170ecab544badc0a45",
+   "cnf_sha256": "86a464ff3af7b5e46043a23b052d4d32d2a94c2653f889170ecab544badc0a45",
+   "normalized_sha256": "86a464ff3af7b5e46043a23b052d4d32d2a94c2653f889170ecab544badc0a45",
+   "formula_sha256": "225a46d8d0fb6da7b5712c2f9cc81d75f76ea8173ac74e41a6c4e8d8c5d6ab55",
+   "variables": 768,
+   "clauses": 2272,
+   "reason": "gate-family",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": [
+    "SAT-benchmarks:benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/cec_adder_32b_rc_vs_ks.cnf.xz"
+   ]
+  },
+  {
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/cec_adder_64b_rc_vs_ks.cnf",
+   "collection": "instances/tier1",
+   "sha256": "c00d6e60f5bf2a875ce2c19473d510947dc7a3f1b1f118761bcb8cdf53fbd8a9",
+   "cnf_sha256": "c00d6e60f5bf2a875ce2c19473d510947dc7a3f1b1f118761bcb8cdf53fbd8a9",
+   "normalized_sha256": "c00d6e60f5bf2a875ce2c19473d510947dc7a3f1b1f118761bcb8cdf53fbd8a9",
+   "formula_sha256": "ef153ab055daf65d500a16c875b24a4813413c1c432459219174ba8afea18bcb",
+   "variables": 1728,
+   "clauses": 5120,
+   "reason": "gate-family",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": [
+    "SAT-benchmarks:benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/cec_adder_64b_rc_vs_ks.cnf.xz"
+   ]
+  },
+  {
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/cec_adder_8b_rc_vs_ks.cnf",
+   "collection": "instances/tier1",
+   "sha256": "6dda2b8531fc14daafa2a10b9ef52e746a41e6e16c27d2553b527217c513912b",
+   "cnf_sha256": "6dda2b8531fc14daafa2a10b9ef52e746a41e6e16c27d2553b527217c513912b",
+   "normalized_sha256": "6dda2b8531fc14daafa2a10b9ef52e746a41e6e16c27d2553b527217c513912b",
+   "formula_sha256": "fdce831c6dc9df9c505c641dbabebd7eeaebd4c63c59fc86be4697fe3ae132d6",
+   "variables": 144,
+   "clauses": 424,
+   "reason": "gate-family",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": [
+    "SAT-benchmarks:benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/cec_adder_8b_rc_vs_ks.cnf.xz"
+   ]
+  },
+  {
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/cec_mult_10x10_arr_vs_wal.cnf",
+   "collection": "instances/tier1",
+   "sha256": "d64ab34517480a1313104eb8193fc6e18c5d54108f65c3a462302583bc27cb78",
+   "cnf_sha256": "d64ab34517480a1313104eb8193fc6e18c5d54108f65c3a462302583bc27cb78",
+   "normalized_sha256": "d64ab34517480a1313104eb8193fc6e18c5d54108f65c3a462302583bc27cb78",
+   "formula_sha256": "ce441efe688cfad1543c89b8044086c621500df2a132ec6efe3cded84f37a900",
+   "variables": 1615,
+   "clauses": 5347,
+   "reason": "gate-family",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": [
+    "SAT-benchmarks:benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/cec_mult_10x10_arr_vs_wal.cnf.xz"
+   ]
+  },
+  {
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/cec_mult_5x5_arr_vs_wal.cnf",
+   "collection": "instances/tier1",
+   "sha256": "7875bff2f24fbef8a20a6ce8321b6127237a274f5797fe19072b0824a6588fa9",
+   "cnf_sha256": "7875bff2f24fbef8a20a6ce8321b6127237a274f5797fe19072b0824a6588fa9",
+   "normalized_sha256": "7875bff2f24fbef8a20a6ce8321b6127237a274f5797fe19072b0824a6588fa9",
+   "formula_sha256": "21c27a5567f7bbf7f21378f6df93802f6d5ba9906bb083fab8f9ac39161804b6",
+   "variables": 373,
+   "clauses": 1214,
+   "reason": "gate-family",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": [
+    "SAT-benchmarks:benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/cec_mult_5x5_arr_vs_wal.cnf.xz"
+   ]
+  },
+  {
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/cec_mult_6x6_arr_vs_wal.cnf",
+   "collection": "instances/tier1",
+   "sha256": "6bb16f62124dffcc6a8b9c6f3c380fd611aa3e11b7bf765c1f0d0b29a15b3ab2",
+   "cnf_sha256": "6bb16f62124dffcc6a8b9c6f3c380fd611aa3e11b7bf765c1f0d0b29a15b3ab2",
+   "normalized_sha256": "6bb16f62124dffcc6a8b9c6f3c380fd611aa3e11b7bf765c1f0d0b29a15b3ab2",
+   "formula_sha256": "a2a8208d07ab39c0b7ae14b6a358f1c09ec4109b3742b0365fb0ac3c74f7470d",
+   "variables": 545,
+   "clauses": 1784,
+   "reason": "gate-family",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": [
+    "SAT-benchmarks:benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/cec_mult_6x6_arr_vs_wal.cnf.xz"
+   ]
+  },
+  {
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/cec_mult_8x8_arr_vs_wal.cnf",
+   "collection": "instances/tier1",
+   "sha256": "e15b7ebbce8b1b6e226647f0dd57ead7a2bbd31f16ddf1ae96cd7ba8ae19443b",
+   "cnf_sha256": "e15b7ebbce8b1b6e226647f0dd57ead7a2bbd31f16ddf1ae96cd7ba8ae19443b",
+   "normalized_sha256": "e15b7ebbce8b1b6e226647f0dd57ead7a2bbd31f16ddf1ae96cd7ba8ae19443b",
+   "formula_sha256": "5f4eb53e22238865345fe0be00ab85788b806e3b42143a3d47c54ed0cf93dfc7",
+   "variables": 1018,
+   "clauses": 3358,
+   "reason": "gate-family",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": [
+    "SAT-benchmarks:benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/cec_mult_8x8_arr_vs_wal.cnf.xz"
+   ]
+  },
+  {
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/chessboard_10x10_unsat.cnf",
+   "collection": "instances/tier1",
+   "sha256": "2a91e75488e3e389fa0ebd2da6009f85251369fe328b5b560942bef95a92410f",
+   "cnf_sha256": "2a91e75488e3e389fa0ebd2da6009f85251369fe328b5b560942bef95a92410f",
+   "normalized_sha256": "2a91e75488e3e389fa0ebd2da6009f85251369fe328b5b560942bef95a92410f",
+   "formula_sha256": "6f1c4a6923aaea8855e91294d990a84e57e8f0abf00b2cd8c07e47c7ef22bd46",
+   "variables": 176,
+   "clauses": 572,
+   "reason": "gate-family",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": [
+    "SAT-benchmarks:benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/chessboard_10x10_unsat.cnf.xz"
+   ]
+  },
+  {
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/chessboard_14x14_sat.cnf",
+   "collection": "instances/tier1",
+   "sha256": "2e5adfd4e3822b040bbf9254af7de5971c6e60c1119bc37a22488c414d8c86f8",
+   "cnf_sha256": "2e5adfd4e3822b040bbf9254af7de5971c6e60c1119bc37a22488c414d8c86f8",
+   "normalized_sha256": "2e5adfd4e3822b040bbf9254af7de5971c6e60c1119bc37a22488c414d8c86f8",
+   "formula_sha256": "02f3e83cf57bd70762e6491c8ddd197a4de81ae52f519cc57393616b40e2f598",
+   "variables": 360,
+   "clauses": 1196,
+   "reason": "gate-family",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": [
+    "SAT-benchmarks:benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/chessboard_14x14_sat.cnf.xz"
+   ]
+  },
+  {
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/chessboard_14x14_unsat.cnf",
+   "collection": "instances/tier1",
+   "sha256": "afae2bfefbb8441aa0320d0a317038e665aa56c66e89d8607a276daed13d6ae3",
+   "cnf_sha256": "afae2bfefbb8441aa0320d0a317038e665aa56c66e89d8607a276daed13d6ae3",
+   "normalized_sha256": "afae2bfefbb8441aa0320d0a317038e665aa56c66e89d8607a276daed13d6ae3",
+   "formula_sha256": "8a6af27672d7959600feec61c6aac64f9e10b9619487850a14fd09f346babe10",
+   "variables": 360,
+   "clauses": 1196,
+   "reason": "gate-family",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": [
+    "SAT-benchmarks:benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/chessboard_14x14_unsat.cnf.xz"
+   ]
+  },
+  {
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/chessboard_6x6_unsat.cnf",
+   "collection": "instances/tier1",
+   "sha256": "d4e2643eb5f3861b18a4afdb6bf0d71360f3606b3916475ae72e710e5d96e11c",
+   "cnf_sha256": "d4e2643eb5f3861b18a4afdb6bf0d71360f3606b3916475ae72e710e5d96e11c",
+   "normalized_sha256": "d4e2643eb5f3861b18a4afdb6bf0d71360f3606b3916475ae72e710e5d96e11c",
+   "formula_sha256": "717ffc2eaba62a6e6045b8a75a134d6bb096e78c7c91d32494113734848fe0d7",
+   "variables": 56,
+   "clauses": 172,
+   "reason": "gate-family",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": [
+    "SAT-benchmarks:benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/chessboard_6x6_unsat.cnf.xz"
+   ]
+  },
+  {
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/chessboard_8x8_unsat.cnf",
+   "collection": "instances/tier1",
+   "sha256": "ee0c71337f1b3b197c1729054dacee8536d0c9f4587fa84a07590191b58114b1",
+   "cnf_sha256": "ee0c71337f1b3b197c1729054dacee8536d0c9f4587fa84a07590191b58114b1",
+   "normalized_sha256": "ee0c71337f1b3b197c1729054dacee8536d0c9f4587fa84a07590191b58114b1",
+   "formula_sha256": "67b4b996a03e176d83dce2960c84054798e5e288c74ac1264ca5a19157d1d618",
+   "variables": 108,
+   "clauses": 344,
+   "reason": "gate-family",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": [
+    "SAT-benchmarks:benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/chessboard_8x8_unsat.cnf.xz"
+   ]
+  },
+  {
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/ham_bipartite_10_11.cnf",
+   "collection": "instances/tier1",
+   "sha256": "ebc2326b5a06dff981139b72faf60966ec42309607d5a458c2df0f1936ea3cc5",
+   "cnf_sha256": "ebc2326b5a06dff981139b72faf60966ec42309607d5a458c2df0f1936ea3cc5",
+   "normalized_sha256": "ebc2326b5a06dff981139b72faf60966ec42309607d5a458c2df0f1936ea3cc5",
+   "formula_sha256": "22fd046d72e5ebb49825b9520d20ec95f35825162ce92e8fc15b63653c3c4d92",
+   "variables": 441,
+   "clauses": 13063,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": [
+    "SAT-benchmarks:benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/ham_bipartite_10_11.cnf.xz"
+   ]
+  },
+  {
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/ham_bipartite_14_15.cnf",
+   "collection": "instances/tier1",
+   "sha256": "6564fcd879c1b4e431740254e1d3d8cf9f3604bf2841a830b64a58b722e8dec0",
+   "cnf_sha256": "6564fcd879c1b4e431740254e1d3d8cf9f3604bf2841a830b64a58b722e8dec0",
+   "normalized_sha256": "6564fcd879c1b4e431740254e1d3d8cf9f3604bf2841a830b64a58b722e8dec0",
+   "formula_sha256": "aeda47d32c3497c32ea03fec961dbb40180cfbe37d48b88b92f2e323aff71601",
+   "variables": 841,
+   "clauses": 34975,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": [
+    "SAT-benchmarks:benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/ham_bipartite_14_15.cnf.xz"
+   ]
+  },
+  {
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/ham_bipartite_7_8.cnf",
+   "collection": "instances/tier1",
+   "sha256": "603cf4311c8f05829e0e24747fbccf375885fd888123da298cd5647ce9d348c3",
+   "cnf_sha256": "603cf4311c8f05829e0e24747fbccf375885fd888123da298cd5647ce9d348c3",
+   "normalized_sha256": "603cf4311c8f05829e0e24747fbccf375885fd888123da298cd5647ce9d348c3",
+   "formula_sha256": "79b218b59356678044df498832267d14474cc61be49a5ab66c0049584c3813fd",
+   "variables": 225,
+   "clauses": 4651,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": [
+    "SAT-benchmarks:benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/ham_bipartite_7_8.cnf.xz"
+   ]
+  },
+  {
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/ham_cutvertex_15.cnf",
+   "collection": "instances/tier1",
+   "sha256": "bec0d05a39363a40b18dedf9fa36c5b6d42a26e6a9c961ead6b69ee1a3be0734",
+   "cnf_sha256": "bec0d05a39363a40b18dedf9fa36c5b6d42a26e6a9c961ead6b69ee1a3be0734",
+   "normalized_sha256": "bec0d05a39363a40b18dedf9fa36c5b6d42a26e6a9c961ead6b69ee1a3be0734",
+   "formula_sha256": "3851f87964d45263c2b99eda214aa2f9fa3d317b088329a52ff22798ad429e09",
+   "variables": 225,
+   "clauses": 4651,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": [
+    "SAT-benchmarks:benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/ham_cutvertex_15.cnf.xz"
+   ]
+  },
+  {
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/ham_cutvertex_23.cnf",
+   "collection": "instances/tier1",
+   "sha256": "6054d780b2b0c9d390e50a3be7b22ae27c2cd412086a25a97e0561d7ec37e354",
+   "cnf_sha256": "6054d780b2b0c9d390e50a3be7b22ae27c2cd412086a25a97e0561d7ec37e354",
+   "normalized_sha256": "6054d780b2b0c9d390e50a3be7b22ae27c2cd412086a25a97e0561d7ec37e354",
+   "formula_sha256": "6d6019e2bd1ae913c1a2109f60a65378e3ac3d05fbff01188f8945f8278ae245",
+   "variables": 529,
+   "clauses": 17251,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": [
+    "SAT-benchmarks:benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/ham_cutvertex_23.cnf.xz"
+   ]
+  },
+  {
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/ham_planted_n20.cnf",
+   "collection": "instances/tier1",
+   "sha256": "e9e1638673559c96dea4a51f93e5544be19bda953091d68e9e8f283cbeb6ed56",
+   "cnf_sha256": "e9e1638673559c96dea4a51f93e5544be19bda953091d68e9e8f283cbeb6ed56",
+   "normalized_sha256": "e9e1638673559c96dea4a51f93e5544be19bda953091d68e9e8f283cbeb6ed56",
+   "formula_sha256": "623be6aff83f56ec6b0cbf38ce496a9697692f74529112eacdca494f008e743b",
+   "variables": 400,
+   "clauses": 13641,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": [
+    "SAT-benchmarks:benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/ham_planted_n20.cnf.xz"
+   ]
+  },
+  {
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/ham_planted_n30.cnf",
+   "collection": "instances/tier1",
+   "sha256": "dc631700e0efe7f9bfe52188a05dd6e274db02cf3a89fa6276f261b1719f879f",
+   "cnf_sha256": "dc631700e0efe7f9bfe52188a05dd6e274db02cf3a89fa6276f261b1719f879f",
+   "normalized_sha256": "dc631700e0efe7f9bfe52188a05dd6e274db02cf3a89fa6276f261b1719f879f",
+   "formula_sha256": "2a808d6de119befa472b7f23451ac8dc31a865c1fdce0f73e45ff3b1c6ee2b6d",
+   "variables": 900,
+   "clauses": 47761,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": [
+    "SAT-benchmarks:benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/ham_planted_n30.cnf.xz"
+   ]
+  },
+  {
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/ham_planted_n40.cnf",
+   "collection": "instances/tier1",
+   "sha256": "67a8cb8f50ca4c4b8c08cbfd74615834081ade13e882a638942b920ebeece42f",
+   "cnf_sha256": "67a8cb8f50ca4c4b8c08cbfd74615834081ade13e882a638942b920ebeece42f",
+   "normalized_sha256": "67a8cb8f50ca4c4b8c08cbfd74615834081ade13e882a638942b920ebeece42f",
+   "formula_sha256": "c8a0f35cecf4ec2793cfd8a18d5d0fdc6cd892e3fcb5737541ac7ffa3dfd0c83",
+   "variables": 1600,
+   "clauses": 115281,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": [
+    "SAT-benchmarks:benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/ham_planted_n40.cnf.xz"
+   ]
+  },
+  {
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/mult_target_28b_sat.cnf",
+   "collection": "instances/tier1",
+   "sha256": "c347109ebcfe31039e52fd2b91060325c092f7842970940f36118945c4db46c7",
+   "cnf_sha256": "c347109ebcfe31039e52fd2b91060325c092f7842970940f36118945c4db46c7",
+   "normalized_sha256": "c347109ebcfe31039e52fd2b91060325c092f7842970940f36118945c4db46c7",
+   "formula_sha256": "b349f40453a9821bda1c2bf1d054fb91ac80a9f7f0cd40c20fece2b32890d9d0",
+   "variables": 2006,
+   "clauses": 6677,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": [
+    "SAT-benchmarks:benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/mult_target_28b_sat.cnf.xz"
+   ]
+  },
+  {
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/mult_target_28b_unsat.cnf",
+   "collection": "instances/tier1",
+   "sha256": "a1b7a819bf518e21e53fab518318d57e5b8f13e1d800ce8900b7c54fa63ff7dd",
+   "cnf_sha256": "a1b7a819bf518e21e53fab518318d57e5b8f13e1d800ce8900b7c54fa63ff7dd",
+   "normalized_sha256": "a1b7a819bf518e21e53fab518318d57e5b8f13e1d800ce8900b7c54fa63ff7dd",
+   "formula_sha256": "7817b5486cd08ee55b93dcc0be2ef749eadc713888f78fd23379bfd5cc965782",
+   "variables": 2006,
+   "clauses": 6677,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": [
+    "SAT-benchmarks:benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/mult_target_28b_unsat.cnf.xz"
+   ]
+  },
+  {
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/mult_target_32b_sat.cnf",
+   "collection": "instances/tier1",
+   "sha256": "0d07dc3adfe82445935d821358c1265b7875ceec0a92f157cab58274a06d520e",
+   "cnf_sha256": "0d07dc3adfe82445935d821358c1265b7875ceec0a92f157cab58274a06d520e",
+   "normalized_sha256": "0d07dc3adfe82445935d821358c1265b7875ceec0a92f157cab58274a06d520e",
+   "formula_sha256": "f90a8233cbbfb30cda721095ee77041d925b7c7501b4a57db875c5590cac04c3",
+   "variables": 2644,
+   "clauses": 8813,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": [
+    "SAT-benchmarks:benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/mult_target_32b_sat.cnf.xz"
+   ]
+  },
+  {
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/mult_target_36b_sat.cnf",
+   "collection": "instances/tier1",
+   "sha256": "1942a81d2f042443ba43d48c8775cde65109f6069dc0ae75cf06f766ba41658d",
+   "cnf_sha256": "1942a81d2f042443ba43d48c8775cde65109f6069dc0ae75cf06f766ba41658d",
+   "normalized_sha256": "1942a81d2f042443ba43d48c8775cde65109f6069dc0ae75cf06f766ba41658d",
+   "formula_sha256": "2049af6d20aff6313d44b3091443d13eda6eaab46588da012e85aa5134325116",
+   "variables": 3370,
+   "clauses": 11245,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": [
+    "SAT-benchmarks:benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/mult_target_36b_sat.cnf.xz"
+   ]
+  },
+  {
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/random3sat_n150_s1.cnf",
+   "collection": "instances/tier1",
+   "sha256": "e964d5dd0a820047c45ae14ee4296a248c0fb6b846400a06a5caa5dc20230b32",
+   "cnf_sha256": "e964d5dd0a820047c45ae14ee4296a248c0fb6b846400a06a5caa5dc20230b32",
+   "normalized_sha256": "e964d5dd0a820047c45ae14ee4296a248c0fb6b846400a06a5caa5dc20230b32",
+   "formula_sha256": "e4684b5fb3b675252daa9f03a53e8a841fbd069a995bae5ea5a5acc8c3966026",
+   "variables": 150,
+   "clauses": 639,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": [
+    "SAT-benchmarks:benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/random3sat_n150_s1.cnf.xz"
+   ]
+  },
+  {
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/random3sat_n200_s1.cnf",
+   "collection": "instances/tier1",
+   "sha256": "5dd715ac2a9e2a0f3408de4dde06fceaf1e61f1f850096f9678f3e0c61f9e0f3",
+   "cnf_sha256": "5dd715ac2a9e2a0f3408de4dde06fceaf1e61f1f850096f9678f3e0c61f9e0f3",
+   "normalized_sha256": "5dd715ac2a9e2a0f3408de4dde06fceaf1e61f1f850096f9678f3e0c61f9e0f3",
+   "formula_sha256": "83f33cfb98d5adaf63c7958cca94d9d89a8ad75b9262e05b759a53779a2cda54",
+   "variables": 200,
+   "clauses": 852,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": [
+    "SAT-benchmarks:benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/random3sat_n200_s1.cnf.xz"
+   ]
+  },
+  {
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/random3sat_n200_s2.cnf",
+   "collection": "instances/tier1",
+   "sha256": "ee77127d20abf7974655f63b7ba8fe1ea57df4c0a48b9fb589470910bea3c75f",
+   "cnf_sha256": "ee77127d20abf7974655f63b7ba8fe1ea57df4c0a48b9fb589470910bea3c75f",
+   "normalized_sha256": "ee77127d20abf7974655f63b7ba8fe1ea57df4c0a48b9fb589470910bea3c75f",
+   "formula_sha256": "b11916a94b7d9ee3b90d59d971f71dee499f2eb7d0fa7bfd6028467406b95a08",
+   "variables": 200,
+   "clauses": 852,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": [
+    "SAT-benchmarks:benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/random3sat_n200_s2.cnf.xz"
+   ]
+  },
+  {
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/random3sat_n250_s1.cnf",
+   "collection": "instances/tier1",
+   "sha256": "8eda7f888a074996075e579e8eb6dd52e392feaaafc5e97c33df181dfe629cc9",
+   "cnf_sha256": "8eda7f888a074996075e579e8eb6dd52e392feaaafc5e97c33df181dfe629cc9",
+   "normalized_sha256": "8eda7f888a074996075e579e8eb6dd52e392feaaafc5e97c33df181dfe629cc9",
+   "formula_sha256": "426b879d2812905baa4224e1f5ad04ea0b4fa362c7b17bff628730374d7e644d",
+   "variables": 250,
+   "clauses": 1065,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": [
+    "SAT-benchmarks:benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/random3sat_n250_s1.cnf.xz"
+   ]
+  },
+  {
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/xor_plus_clauses_n100_free14_s1.cnf",
+   "collection": "instances/tier1",
+   "sha256": "b439e39e600e3ec9c4e4fbbbc543f9d1d5ea8767cba015c9d3cf622da7d7c714",
+   "cnf_sha256": "b439e39e600e3ec9c4e4fbbbc543f9d1d5ea8767cba015c9d3cf622da7d7c714",
+   "normalized_sha256": "b439e39e600e3ec9c4e4fbbbc543f9d1d5ea8767cba015c9d3cf622da7d7c714",
+   "formula_sha256": "3ee2a4c20474a393d85a1194db3b5d7d7d8881ed4b07a62d1b42ed69ea12ff98",
+   "variables": 100,
+   "clauses": 404,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": [
+    "SAT-benchmarks:benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/xor_plus_clauses_n100_free14_s1.cnf.xz"
+   ]
+  },
+  {
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/xor_plus_clauses_n160_free16_s2.cnf",
+   "collection": "instances/tier1",
+   "sha256": "2927d179c066bfb3bd78c15b53cf173ac12dd3a496181f4392cdad49ad992f09",
+   "cnf_sha256": "2927d179c066bfb3bd78c15b53cf173ac12dd3a496181f4392cdad49ad992f09",
+   "normalized_sha256": "2927d179c066bfb3bd78c15b53cf173ac12dd3a496181f4392cdad49ad992f09",
+   "formula_sha256": "b20670829186776734ed73cf718eb5d770cd43055292552c75dcd6d0b34d978a",
+   "variables": 160,
+   "clauses": 666,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": [
+    "SAT-benchmarks:benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/xor_plus_clauses_n160_free16_s2.cnf.xz"
+   ]
+  },
+  {
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/xor_plus_clauses_n240_free18_s3.cnf",
+   "collection": "instances/tier1",
+   "sha256": "f48f8ea5bdb8e3c159ed748db38ec6476ec2e24d31805712c105a866de277448",
+   "cnf_sha256": "f48f8ea5bdb8e3c159ed748db38ec6476ec2e24d31805712c105a866de277448",
+   "normalized_sha256": "f48f8ea5bdb8e3c159ed748db38ec6476ec2e24d31805712c105a866de277448",
+   "formula_sha256": "14d26ac615f203933606883db0dceb8b5f50a2539dc4be3f6ebbbf69ad42689f",
+   "variables": 240,
+   "clauses": 1008,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": [
+    "SAT-benchmarks:benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/xor_plus_clauses_n240_free18_s3.cnf.xz"
+   ]
+  },
+  {
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/xor_plus_clauses_n240_free18_s4.cnf",
+   "collection": "instances/tier1",
+   "sha256": "ad4968e166426f43c0e0d9307548c268e780310cea381a5c527a1c28cf8fd282",
+   "cnf_sha256": "ad4968e166426f43c0e0d9307548c268e780310cea381a5c527a1c28cf8fd282",
+   "normalized_sha256": "ad4968e166426f43c0e0d9307548c268e780310cea381a5c527a1c28cf8fd282",
+   "formula_sha256": "fdf9d967decfe708fe186f9fbe9b53eddd980650559eb5fa8a8a35e9018335a8",
+   "variables": 240,
+   "clauses": 1048,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": [
+    "SAT-benchmarks:benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/xor_plus_clauses_n240_free18_s4.cnf.xz"
+   ]
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/circuits-hardware/vlsat-2/cnf-orig/vlsat2_1000_22250.cnf.xz",
+   "collection": "benchmarks/circuits-hardware/vlsat-2",
+   "sha256": "a1d53ccaf468a3d4548e9035e9d447a0d7709d7b63bb0a95145964ef4a4777c8",
+   "cnf_sha256": "7fa1dcc2579120d44355a0a2e397b5ffb7afa71ef00ee2a7a7b0ea2de10bd304",
+   "normalized_sha256": "5c22feca92e2a71171dd6404477ca0093c2776f1eeec11b351ed825a89c1ed11",
+   "formula_sha256": "2dbe12976b6175ab79c606d1cd60e5bf8b96dd81179c46bd09941655d3de6814",
+   "variables": 1000,
+   "clauses": 22250,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "capacity",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": []
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/fpga10_8_sat.cnf.xz",
+   "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+   "sha256": "e093491d2484ce9ff3a6a4c72f1e6ce49b7742e30f7f7c80beaecc5ccca0ac84",
+   "cnf_sha256": "7011da888cd9e8ad833a3d34b5556138705f71cdede8cae3e8c27e9b3b40e432",
+   "normalized_sha256": "ecc0f20ea002661564daa648b22e60aaaa400933a49b9f5143d6532bc6f983d3",
+   "formula_sha256": "635150cd9340dac5d0a921a3dee9a70d572016201b918aa0fd6f6e9df26f7577",
+   "variables": 120,
+   "clauses": 448,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": []
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/fpga10_9_sat.cnf.xz",
+   "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+   "sha256": "5552717f817f1aef94672b60f98cae19237aa6c2d69958a58565aa60e3082931",
+   "cnf_sha256": "29b8a33477057fd0871f380f5505cc8b7ca325e72e030a7ee3a9155ccdc65eed",
+   "normalized_sha256": "8c217974b641235508e94775b8a446a6b14f34cc4e4bae570204439d5c74db55",
+   "formula_sha256": "eac39e9372c9cd843f9c7c14be567c0495af154dae05403f0582a5097f8150e4",
+   "variables": 135,
+   "clauses": 549,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": []
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/fpga12_11_sat.cnf.xz",
+   "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+   "sha256": "df52a1e8a8d911b3363cf958299e613ef06cf49aa57e41e74844e1aae19516df",
+   "cnf_sha256": "8d1b22c447be192c0645101a66dd5fd7b2310e4cff1355628df009934ed24525",
+   "normalized_sha256": "af29ce0f3af211d3d9debac7083be546d52f436fc957e58e75b8f3fc9eb36dd0",
+   "formula_sha256": "f5f2e0f7625262b469bfb049549527d75102ee25b358ec1734f3e60209c45c60",
+   "variables": 198,
+   "clauses": 968,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": []
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/fpga12_12_sat.cnf.xz",
+   "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+   "sha256": "1fe3f17baca674d23def165e20eca8f40d4e3df177a9b116b5c4419d086a9f5a",
+   "cnf_sha256": "650d56d547a38a1a76cd87e5db5330a6cfdbf23fa77710ad75082fefde8ff18a",
+   "normalized_sha256": "2e9d97e6937e6d9d2f8258b13b9927ce07598eb53cab482973ef2c84544e7fe2",
+   "formula_sha256": "8f5e5a3c62aab8503de8ead39c2f92744ade3a6d22631c22eb43741307b9a355",
+   "variables": 216,
+   "clauses": 1128,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": []
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/fpga12_8_sat.cnf.xz",
+   "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+   "sha256": "58b6e4598fc8cf69c5a1c9de4509bc6aaa876c167517ca61b1e43e8ca037b5cb",
+   "cnf_sha256": "eaca9e720d0bde84de2766e3b1feddb9a7a22ee994463bb859017c48f57c5908",
+   "normalized_sha256": "200e2ba8a7bc28e60f4c144fb49db02b2e9959d717cbe63fcf2cb9f678317e00",
+   "formula_sha256": "1b36aafcf2ac1d4307c8db1c9fb7ace856d35427457e82b9af68556fbc98fc80",
+   "variables": 144,
+   "clauses": 560,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": []
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/fpga12_9_sat.cnf.xz",
+   "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+   "sha256": "35dbe2300a612861273082119b0d7e79a138c81c0dc14deeeadfeac589dd64bb",
+   "cnf_sha256": "a8f9199666be0f0c81a0d2b10447e134e8ccd2378ab27d662257dace84f25444",
+   "normalized_sha256": "e6931c8e91f9a23a8e05f9be938d220c4936524bc6a384e7719d2944c0a92c51",
+   "formula_sha256": "02d13337682e18d3cd515fa717c211ea9cedc57939bcaf684463f9890a303d9f",
+   "variables": 162,
+   "clauses": 684,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": []
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/fpga13_10_sat.cnf.xz",
+   "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+   "sha256": "f25fe41daa607dabdb3fbd5e35f8cf790cb8fecfb2bf340d1c297bb715e715a5",
+   "cnf_sha256": "e974f2ef53faaecd2d92589ae6bae2abb8fdccf3c24df3a6a7e822abaca8db56",
+   "normalized_sha256": "af90a50cc8dce23441908e95a7feb8ed3dd150db516c5a873461916331001aee",
+   "formula_sha256": "1ad4f75b0dc06305bb69b5b43d0a78903c079cd548eceb8bdf44333f80b5d35b",
+   "variables": 195,
+   "clauses": 905,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": []
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/fpga13_12_sat.cnf.xz",
+   "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+   "sha256": "c0824dafcd941774b87009b19283b661081601f0593331d6b3494230d481a3b8",
+   "cnf_sha256": "a548c13e61bf4638b971388c0961ef4d4e74aa053d7a758c16af1b641e25523b",
+   "normalized_sha256": "ecf8d3a7f87cb0af07111216de426fb2b6fb0f09e91046b1356e482f602bd1a0",
+   "formula_sha256": "c87ec17cf79fb4dee89a975922fbb4209b1e8991b31623c1e0291980187d15cf",
+   "variables": 234,
+   "clauses": 1242,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": []
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/fpga13_9_sat.cnf.xz",
+   "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+   "sha256": "1d1144d1cf3242a32da6606254dc1dcb8c98795deb83a89cf7fdab196142560c",
+   "cnf_sha256": "ed7d1cd47c231843807c51654de1dc84fc5dbe4236905b70ab3ea6c548da83ed",
+   "normalized_sha256": "17e9656517c18bba50fd964d5d21212d820a4b6886c35eabeb028f43035df5fc",
+   "formula_sha256": "5582e5fbce8dad9f979761d661d07acbb684c0de8d4af3fc4cb7da25f1c90d84",
+   "variables": 176,
+   "clauses": 759,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": []
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/s3-3-3-1.cnf.xz",
+   "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+   "sha256": "2a152fb54e8d9c7a785d7dd75fb09cf3336275b09380e97e652bfb1b3b7a6482",
+   "cnf_sha256": "1e3de818dae85cac893c65f5e5a45efd56ddb36bcf3ec88dcab3e1a03887ba7c",
+   "normalized_sha256": "906dcb6260a73c5ce3fceb8331b20331690b1ad069be7cbf582e0c0972be73b0",
+   "formula_sha256": "f07ae1fa34b9867b24bb7af133441011544423af23a6b4da0d9b824f3ec1c625",
+   "variables": 864,
+   "clauses": 7592,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": []
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/s3-3-3-10.cnf.xz",
+   "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+   "sha256": "8661f97249eb4d62edb2b418e6557909c1ec4d8523ecee2536a9c75e824e7ea0",
+   "cnf_sha256": "7640d2d9b9a64bff5f773c7bb0448eb454e5bcdbb152941ac17fa696557babf3",
+   "normalized_sha256": "d3372b3a80f0aedbd02532af04037abb2e96910cc5d558a0c7f29e5a1735b4f6",
+   "formula_sha256": "5897a9f7c2ca4bdd278e0e17aedf645a092d9adb3b07914fbb662d933d12b1d9",
+   "variables": 1056,
+   "clauses": 10862,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": []
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/s3-3-3-3.cnf.xz",
+   "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+   "sha256": "9e4c506eb4fca63a9788ae04269d5cafae1f949407c2b0aac291b5ffd37b80c8",
+   "cnf_sha256": "a5ff2f0c7ac221dc9098ae16946d279784cb2ee3478c6dd78b77c35cc1e070de",
+   "normalized_sha256": "c7ba749ce589c1d131d3cc381080301b033c6b2cc9e600254a616faffca67d47",
+   "formula_sha256": "429e2a4c842cab739aebf613f9baf1629d7230512b5014868cd94b63978df370",
+   "variables": 960,
+   "clauses": 9156,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": []
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/s3-3-3-4.cnf.xz",
+   "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+   "sha256": "0ec4a8c1cbdea8ee1fed610cb7232c2c832cce49c84cbe83af1f9d007d4ccc04",
+   "cnf_sha256": "15bdfd785274d26f4936b139a123829d210e85c99b8f7fc9e7dd4a6e7541f78f",
+   "normalized_sha256": "2f52ed386bb0cc17788cce878f8c1429f0744a739e2ff9a897918563a303489a",
+   "formula_sha256": "04cbca433530e4a6bc8066f43815e3bf7b0b80ff225e04dcbe2543736f214a13",
+   "variables": 912,
+   "clauses": 8356,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": []
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/s3-3-3-8.cnf.xz",
+   "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+   "sha256": "d4ca85efad08e1c45c3281517bd9de775665938f255623130572f3e06725ddc6",
+   "cnf_sha256": "8eb60459bb5d8edd5761a2afa9ee1a07faf2d52cb9a1c3be862c9c401b7bb2a9",
+   "normalized_sha256": "72c6a5ebbddb1a5186e5ab32938cae8d72c74841eb16cec29e334bd977e14179",
+   "formula_sha256": "20a51e902711a516ba1168d5392add846774d3cc195b9cfaa51f7e5b65dd2262",
+   "variables": 912,
+   "clauses": 8356,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": []
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/dense-solver-synthetic-php/cnf-orig/php31x30-sequential.cnf.xz",
+   "collection": "benchmarks/combinatorial/dense-solver-synthetic-php",
+   "sha256": "ff9ab9de3dbc496f106f85f7c9c46ad3e46e2d5cbc5abbc492870b965011f78f",
+   "cnf_sha256": "58cd0a918e09e2369d30e12949d38c1a51d0e940c04f48d716791f3dc3b916b8",
+   "normalized_sha256": "58cd0a918e09e2369d30e12949d38c1a51d0e940c04f48d716791f3dc3b916b8",
+   "formula_sha256": "d38c994a24af87aadafbeac324d75fd46c87939054d91a8c152d07b5187e3ddd",
+   "variables": 1830,
+   "clauses": 2701,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": []
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/dense-solver-synthetic-php/cnf-orig/php65x64-sequential.cnf.xz",
+   "collection": "benchmarks/combinatorial/dense-solver-synthetic-php",
+   "sha256": "08a651fc9abf9f1cb6d491a7efb5fbd56bb0a89b38fcee4ad6f44cb882a5f811",
+   "cnf_sha256": "eb7c7507cb50ad4661731fed88c4ed8f96edd3cc23f9463b0f0559a782125d87",
+   "normalized_sha256": "eb7c7507cb50ad4661731fed88c4ed8f96edd3cc23f9463b0f0559a782125d87",
+   "formula_sha256": "bc3dbfe862b80e80bb3e710db75339f0e400b6d8cfd8df4357fc63eea7dd0050",
+   "variables": 8256,
+   "clauses": 12289,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": []
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/dense-solver-synthetic-php/cnf-orig/php8x8-pairwise.cnf.xz",
+   "collection": "benchmarks/combinatorial/dense-solver-synthetic-php",
+   "sha256": "6115357deb5382aebd4ba27e97833dc16eaed686662f5f5cd782b318f53e93cc",
+   "cnf_sha256": "821f612f6438c2f0df09ed47f70664b4951cfbdd8ade481b809cd5e3ac0164fa",
+   "normalized_sha256": "821f612f6438c2f0df09ed47f70664b4951cfbdd8ade481b809cd5e3ac0164fa",
+   "formula_sha256": "7de3ef548fbd05d2d3a351e1f8567873f91b877585b7d0a7efad26ac8e9025da",
+   "variables": 64,
+   "clauses": 232,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": []
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/dense-solver-synthetic-php/cnf-orig/php8x8-sequential.cnf.xz",
+   "collection": "benchmarks/combinatorial/dense-solver-synthetic-php",
+   "sha256": "2916914b7e9a856915fa478170c550a556784a674fc1b8f5dd29838028cd1541",
+   "cnf_sha256": "e0289262d705cf8293e67d52a1ac954c6642ee78549378ed5cc4b448cffcfcef",
+   "normalized_sha256": "e0289262d705cf8293e67d52a1ac954c6642ee78549378ed5cc4b448cffcfcef",
+   "formula_sha256": "d57897321b8145cf43d12887dc00d6292a27f6517074f83ca8f5c2c28acbd905",
+   "variables": 120,
+   "clauses": 168,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": []
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/dense-solver-synthetic-php/cnf-orig/php9x8-bitwise.cnf.xz",
+   "collection": "benchmarks/combinatorial/dense-solver-synthetic-php",
+   "sha256": "d3cffb469b7be1873eef6a8a3772ee82de994987eff666344a203cec2e4a1991",
+   "cnf_sha256": "6de66fd19df14742aa597bfcf70072762e513f4096e53f2d2298286acd316a8b",
+   "normalized_sha256": "6de66fd19df14742aa597bfcf70072762e513f4096e53f2d2298286acd316a8b",
+   "formula_sha256": "ffea81c16f9acd1cd1ffd9169b26459725354056284008ccfad0c25cd0b3fb5e",
+   "variables": 104,
+   "clauses": 297,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": []
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/dense-solver-synthetic-php/cnf-orig/php9x8-cardnetwrk.cnf.xz",
+   "collection": "benchmarks/combinatorial/dense-solver-synthetic-php",
+   "sha256": "fcbb0955a0ea21b3e90edf8daee58097b1193cd8911e6b849a787847549d9905",
+   "cnf_sha256": "bc981f79fedfb01b01c02e562664699440d56caf337ee0e5bb5de14c211e864f",
+   "normalized_sha256": "bc981f79fedfb01b01c02e562664699440d56caf337ee0e5bb5de14c211e864f",
+   "formula_sha256": "30ac1db95262c37ee51f61ade22e9cbd680a711cb506db1f17315ec2f3bbb525",
+   "variables": 352,
+   "clauses": 433,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": []
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/dense-solver-synthetic-php/cnf-orig/php9x8-kmtotalizer.cnf.xz",
+   "collection": "benchmarks/combinatorial/dense-solver-synthetic-php",
+   "sha256": "9d361a8e42664d6ec30c2ea1b77f573a6ffc7143488597927c409e1f18b8b739",
+   "cnf_sha256": "50d9311b0e392be32798202bcb16743ffa9c44424b0d272ec1d4befc3cfe92f9",
+   "normalized_sha256": "50d9311b0e392be32798202bcb16743ffa9c44424b0d272ec1d4befc3cfe92f9",
+   "formula_sha256": "9ab6e29ff0e96ea802a689a5a740c4bc192e30de6506601ff1eaa9c4116d0b81",
+   "variables": 200,
+   "clauses": 265,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": []
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/dense-solver-synthetic-php/cnf-orig/php9x8-ladder.cnf.xz",
+   "collection": "benchmarks/combinatorial/dense-solver-synthetic-php",
+   "sha256": "9fc25f6d321ab4ac8c4f2fdf4e3cedb3d9feabb9b2ffee881244f5e20d3650b6",
+   "cnf_sha256": "bd6679d104787f3882a16ac246c9f629daa5a29c93e99b198e799a0a2b7a908e",
+   "normalized_sha256": "bd6679d104787f3882a16ac246c9f629daa5a29c93e99b198e799a0a2b7a908e",
+   "formula_sha256": "3c8e68e4f184c03eded345478dc5eefa2af066155deef47575d342df0703c8d7",
+   "variables": 152,
+   "clauses": 297,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": []
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/dense-solver-synthetic-php/cnf-orig/php9x8-mtotalizer.cnf.xz",
+   "collection": "benchmarks/combinatorial/dense-solver-synthetic-php",
+   "sha256": "b81e2d4fe9378381a09a62d3fb651c2e04848a389a72e92072b3495f9649b7d6",
+   "cnf_sha256": "7bbc24259cb6d055c3906e2b6a54599058962adc496cb8bd919726860ab04351",
+   "normalized_sha256": "7bbc24259cb6d055c3906e2b6a54599058962adc496cb8bd919726860ab04351",
+   "formula_sha256": "4287fd53d8a5783129343976b644b940208dbf8efd80ac2bdf1cc11f57b98b24",
+   "variables": 280,
+   "clauses": 465,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": []
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/dense-solver-synthetic-php/cnf-orig/php9x8-pairwise-functional.cnf.xz",
+   "collection": "benchmarks/combinatorial/dense-solver-synthetic-php",
+   "sha256": "5394eced9d6d95aa29b2a2a93d6e10c0c1c602b13f1ccdd5de99f234f69439d0",
+   "cnf_sha256": "cd9ae73e1e001b71140af63ac9d637e479995a6fa03b5aaf5fc68a5b1cd7e805",
+   "normalized_sha256": "cd9ae73e1e001b71140af63ac9d637e479995a6fa03b5aaf5fc68a5b1cd7e805",
+   "formula_sha256": "62cc49a79dfee910a24eb4558a7673312a41c89a3b57cf5e4dcf968e3a2b451a",
+   "variables": 72,
+   "clauses": 549,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": []
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/dense-solver-synthetic-php/cnf-orig/php9x8-sequential-renamed.cnf.xz",
+   "collection": "benchmarks/combinatorial/dense-solver-synthetic-php",
+   "sha256": "f9913a139a77333f33dcb5874f6282c8cbddd313c10e53222b43220e85b37057",
+   "cnf_sha256": "d36de318d46b280efb1c94a4f0d7be7295598ce0ea143b8461c1f795f5b625ff",
+   "normalized_sha256": "d36de318d46b280efb1c94a4f0d7be7295598ce0ea143b8461c1f795f5b625ff",
+   "formula_sha256": "3974caa9354afb84bfbee45e3d0d4d7ab14754e8ae179bd2ca6ba43bce444813",
+   "variables": 136,
+   "clauses": 193,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": []
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/dense-solver-synthetic-php/cnf-orig/php9x8-sequential.cnf.xz",
+   "collection": "benchmarks/combinatorial/dense-solver-synthetic-php",
+   "sha256": "71bf2c9148adac7fa8e74ef1555951164d0a24d246218d7a933a4e7a4a28c27f",
+   "cnf_sha256": "e6c61e6a44160d5c3964ed573fbaf0c08de5f328b440f3d73a5a27c37cfbeb60",
+   "normalized_sha256": "e6c61e6a44160d5c3964ed573fbaf0c08de5f328b440f3d73a5a27c37cfbeb60",
+   "formula_sha256": "8c557e18d4179d651c4610cadab77175ae1a047c08104a271f20a9820e11f315",
+   "variables": 136,
+   "clauses": 193,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": []
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/dense-solver-synthetic-php/cnf-orig/php9x8-sortnetwrk.cnf.xz",
+   "collection": "benchmarks/combinatorial/dense-solver-synthetic-php",
+   "sha256": "19767f6066f8247dd8f486584d2580902a9ed3cd8de874c6874e50af1e27e81a",
+   "cnf_sha256": "8e56538ff9ab9bd6a089637c6e8f744cbcc7bb0dd0be2c6a2f7a282827df295e",
+   "normalized_sha256": "8e56538ff9ab9bd6a089637c6e8f744cbcc7bb0dd0be2c6a2f7a282827df295e",
+   "formula_sha256": "fb2d1bfc51a989fea6ce0afd655f6f945f2b7fe03e00471bd3057379ef31d963",
+   "variables": 1088,
+   "clauses": 1537,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": []
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/dense-solver-synthetic-php/cnf-orig/php9x8-totalizer.cnf.xz",
+   "collection": "benchmarks/combinatorial/dense-solver-synthetic-php",
+   "sha256": "b6232c23aebd9a2815ad81e89994464269c601588f3673adea2fb393979931e8",
+   "cnf_sha256": "7c38d1af7859ef83ac85a418aa2aa6d3f87f6f5209c6f9d726b956b6906fb7da",
+   "normalized_sha256": "7c38d1af7859ef83ac85a418aa2aa6d3f87f6f5209c6f9d726b956b6906fb7da",
+   "formula_sha256": "c43ef1b7be841b1a7a9317d7cbfc19e21344ae3fef2c32964db151800802af51",
+   "variables": 304,
+   "clauses": 537,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": []
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/anomaly.cnf.xz",
+   "collection": "benchmarks/competition-suites/dense-solver-public",
+   "sha256": "61b288b84b1554f79cb4225f8c5db43ae273fe67b0889461ba541d45b83b8231",
+   "cnf_sha256": "a0406b6cb576486cdc724288498086fc5d1a58ebe96d92b41d78a8d8b7d59864",
+   "normalized_sha256": "e42ab6247f2b17f4cf58b859ad184f2a5cb31c6b83fe5eb87823fc0056fc6f4a",
+   "formula_sha256": "19bc9e974f618b7f052859736b2831f4c9aeaad086f7ca0eace61301d3649c89",
+   "variables": 48,
+   "clauses": 261,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": []
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/bw_large.a.cnf.xz",
+   "collection": "benchmarks/competition-suites/dense-solver-public",
+   "sha256": "bc0b9631fdad93bfb5dcef5564899d00f566a9827e45675dc1d8cc900499708c",
+   "cnf_sha256": "4818c621266c68ef3f6f37ca27652d703b6530ddbc6dcac7b42d5cc65be3b0f7",
+   "normalized_sha256": "47334d94b5263aaf596c4907b9c2f0cf6fc6a83155a88db976d02ad71bf713ea",
+   "formula_sha256": "d0553fbbaad389514950b8ea3ca187847b812ebadd7e755cb76469e99fb50b04",
+   "variables": 459,
+   "clauses": 4675,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": []
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/flat30-1.cnf.xz",
+   "collection": "benchmarks/competition-suites/dense-solver-public",
+   "sha256": "ce6dfe4c26320fb61a4d940a5991190b758bf2ea0bc59b06d8139ecad889c1b2",
+   "cnf_sha256": "f673671312ec4f751464303ccee09a7dcd7f8d28439797ed4e456b1ac29dfb4f",
+   "normalized_sha256": "5d3a62a3e84a6263c83c7dd39bfed7f26e99b7f0da86c98aadef37ddaf44e9d4",
+   "formula_sha256": "6e0f695de28d23aa24d6ed20fcccf06a1a8e781ef77d714b957c037875fdc233",
+   "variables": 90,
+   "clauses": 300,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": []
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/flat30-2.cnf.xz",
+   "collection": "benchmarks/competition-suites/dense-solver-public",
+   "sha256": "5f1326a55c6ec8111934a4df14b16ac0952187498b722d64d57120e51d85358c",
+   "cnf_sha256": "2b3c957f2e7a4224aa53b02ccd3a30cabaf8fff6c6bd18fbd79e7ff6e925aaa0",
+   "normalized_sha256": "e750f87c505b9bc17ec6106d97180fe8970f77e3fd07f2ce689267b5e0e4ac02",
+   "formula_sha256": "468c4f36f0a0de1e5af47bbd861961c7b1be59baae2d6c5d83d62b79a85b1f3c",
+   "variables": 90,
+   "clauses": 300,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": []
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/flat30-3.cnf.xz",
+   "collection": "benchmarks/competition-suites/dense-solver-public",
+   "sha256": "afffd73ba9680526fec0ec0593ca59bec08f6a5b93d412a0334ae41588ca95ba",
+   "cnf_sha256": "211bfd6202efdeb4416bec3ee3bc12dd83032a18d50da7516151d69e3df62ab3",
+   "normalized_sha256": "b77c2ad4874e712480df0666d3d13eb36ffc86b1ab1a471914b75174284e7f3b",
+   "formula_sha256": "f6a64b9945e1485a22ee56f47c698e2db5a8595781fbda6b620a96cef9fdfbb5",
+   "variables": 90,
+   "clauses": 300,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": []
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/medium.cnf.xz",
+   "collection": "benchmarks/competition-suites/dense-solver-public",
+   "sha256": "a112b50cd00f1e46a98ad7b0dc54e5cb288e49bd3218841837e3375f17539870",
+   "cnf_sha256": "52b247973bbe7be38c4b0a890576b13489ffe0d114500f08df396b4cd6bf16c4",
+   "normalized_sha256": "f38608f7da67260451fa1885e2704e7e335b69b027e8b9cb93f6c9b7d64106fd",
+   "formula_sha256": "c4424536db6d6a7fbe8cf3fce863548c222dcc63d8b0ed59b6838731696cdb96",
+   "variables": 116,
+   "clauses": 953,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": []
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/par8-1-c.cnf.xz",
+   "collection": "benchmarks/competition-suites/dense-solver-public",
+   "sha256": "5a1564cea45130f8feb45533c6b705c131a0c7949e42e2a4d1de61d25bf59f21",
+   "cnf_sha256": "6aefe62063ac9db5c0646e36c673fcb14bfcc10aa80fa2a63dccf57517c0fe69",
+   "normalized_sha256": "bd93c0232cfe6db1aa8a96a7e6348795c370a2f3241b963185b314565784f59d",
+   "formula_sha256": "5ea3be45da5237b0c8743c1eccbb08efe55287cce7c75e1e6f215bf999a894a4",
+   "variables": 64,
+   "clauses": 254,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": []
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/par8-2-c.cnf.xz",
+   "collection": "benchmarks/competition-suites/dense-solver-public",
+   "sha256": "50e7ca165074834309ebdcf9864f1a7ca76d3ee72477b3e11571f85191b2efed",
+   "cnf_sha256": "ef25a881e989edccc18980b42e4a3d21bd52f7bed8f2239cc2c53df6c964091f",
+   "normalized_sha256": "a17c3f4f4b978826751ab6db59632eb06e6bbe2ce1593377e9f1e3d6e2067a96",
+   "formula_sha256": "d1df0517ca488492f696fb8e2da4a7287dc788901512501afb2d5c9ea71f33ac",
+   "variables": 68,
+   "clauses": 270,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": []
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/par8-3-c.cnf.xz",
+   "collection": "benchmarks/competition-suites/dense-solver-public",
+   "sha256": "5ff27cc662d676f54cbe31ea35ba7d3ba8e1a841a1699b9552d20fefbf5d02fc",
+   "cnf_sha256": "50748f338e39ad96d9e64fd22b76df59d9b402bbbbb7fe0cd7533d038b079a02",
+   "normalized_sha256": "4de639003c35ed517ea5aec834c7e4ea4c9b816ce4268b4c40e538cefc9f6a70",
+   "formula_sha256": "4d824b26dcea0cca1a674072218248b4a2cfc8f43e4d039c56aa4d6a8abce7fa",
+   "variables": 75,
+   "clauses": 298,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": []
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/sc25-fpga-routing.cnf.xz",
+   "collection": "benchmarks/competition-suites/dense-solver-public",
+   "sha256": "8c4cb3e01b2d15d05ed9a85af7a606526e6b11e5355c7655e5447c2949d36fad",
+   "cnf_sha256": "74c4889146ed0f5397665500ac03893196208843e8169a5e8d9ef8c7ba0ad4d3",
+   "normalized_sha256": "74c4889146ed0f5397665500ac03893196208843e8169a5e8d9ef8c7ba0ad4d3",
+   "formula_sha256": "dd55b7ed37f1ed73baf9a59187fbbaabdbdf6d66f07c666355bdc7b157282ad0",
+   "variables": 220,
+   "clauses": 1122,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": []
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/sc25-hamiltonian.cnf.xz",
+   "collection": "benchmarks/competition-suites/dense-solver-public",
+   "sha256": "ad720a817eb3bb757ba01d1aa677d0c230bc7135566a203f2c9f8bff4b5c2a67",
+   "cnf_sha256": "89cd0d3be21de667864f6c2d63637431f65f19defa9ce0d1233334ab826bb505",
+   "normalized_sha256": "89cd0d3be21de667864f6c2d63637431f65f19defa9ce0d1233334ab826bb505",
+   "formula_sha256": "ca39054060ef2260b08151942dfe1551d2f19e963efcd1a02fa85d788c8d0999",
+   "variables": 300,
+   "clauses": 2696,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": []
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/sc25-hgen.cnf.xz",
+   "collection": "benchmarks/competition-suites/dense-solver-public",
+   "sha256": "abfe167d800a5314217324fcaffbaaaa8b0d60c71873ea56c1085b093adcdecf",
+   "cnf_sha256": "b15bdf2acd29a6a149b96135c7d098e375600370ef63eefc22cdbe43b7d8eaa1",
+   "normalized_sha256": "b15bdf2acd29a6a149b96135c7d098e375600370ef63eefc22cdbe43b7d8eaa1",
+   "formula_sha256": "f6ced8b857e60b863eb8fce6927a7d81ee5fd5b3cfe93d028416d2ea2bde4b20",
+   "variables": 322,
+   "clauses": 1127,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": []
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/sc25-mutilated-chessboard.cnf.xz",
+   "collection": "benchmarks/competition-suites/dense-solver-public",
+   "sha256": "0fbe74cdf0ed8eb54c15a1f71c80bd0e1e12df127f7efac037082789989fcfdf",
+   "cnf_sha256": "b37e298fb08ca8fc5c41817996daf7308ab259714d82193affc670f61d27245f",
+   "normalized_sha256": "b37e298fb08ca8fc5c41817996daf7308ab259714d82193affc670f61d27245f",
+   "formula_sha256": "c1db56aa58bd64354617cde42a23b2b71f111e7269bf2e54aa6082061c545a09",
+   "variables": 760,
+   "clauses": 2556,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": []
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/sc25-pigeon-hole.cnf.xz",
+   "collection": "benchmarks/competition-suites/dense-solver-public",
+   "sha256": "eb38b9d1a31880accc9c984fc8eea8c6c860c244c5910fd799aab202eaed8e0a",
+   "cnf_sha256": "7e3b80732b5c4b69e059effda1a52029c9ace8a534f1298b4f168c7e10e0c656",
+   "normalized_sha256": "7e3b80732b5c4b69e059effda1a52029c9ace8a534f1298b4f168c7e10e0c656",
+   "formula_sha256": "31fdddee597597249bf103f2075597f22c1f1cf9bbac69920d0771276da23619",
+   "variables": 240,
+   "clauses": 3496,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": []
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/sc25-scheduling.cnf.xz",
+   "collection": "benchmarks/competition-suites/dense-solver-public",
+   "sha256": "904b57e68ccb583eff16c0860e52bccf3f214aff40374f387a49644055b87264",
+   "cnf_sha256": "adca1afbe357cffd40eda927094e3ab3cc96d90b6b43153d403728aeb39ca96e",
+   "normalized_sha256": "adca1afbe357cffd40eda927094e3ab3cc96d90b6b43153d403728aeb39ca96e",
+   "formula_sha256": "6d2d3db282e2051abaf208de7bbd9a0b94700e89a1ed48aeccea24a3c22cae67",
+   "variables": 227,
+   "clauses": 1106,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": []
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/sc25-subset-cardinality.cnf.xz",
+   "collection": "benchmarks/competition-suites/dense-solver-public",
+   "sha256": "9df02eac178809c967533ed4d12fcd6a9caf395cef327251821982838657e6c5",
+   "cnf_sha256": "f846af1254e91d2d222cbd3e14f20db68a174881b2a76e7a147e72a553526faa",
+   "normalized_sha256": "f846af1254e91d2d222cbd3e14f20db68a174881b2a76e7a147e72a553526faa",
+   "formula_sha256": "f18cf16c6f9d5c70e36383ba2c078c174cca317efce6ae0fdbe9bdbe1e45324c",
+   "variables": 149,
+   "clauses": 606,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": []
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/uf50-01.cnf.xz",
+   "collection": "benchmarks/competition-suites/dense-solver-public",
+   "sha256": "2f4b2d0061b3f25cc51bb669755c26ac1d6e6c6e8a781a4fe1d47ac03d75298d",
+   "cnf_sha256": "b63c897e8cc7974dbb67a20834cc0554ea72ea027eb073902cd5113cb4abcd97",
+   "normalized_sha256": "039c241700ba3c50a59768a64ce9ea97b6b8c1ce6d0953f39ad2be1e5c11f3fa",
+   "formula_sha256": "7853b5b407ebbecac618d5d481fde193d27e1482a0ac12267a786ce7566cc9c3",
+   "variables": 50,
+   "clauses": 218,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": []
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/uf50-02.cnf.xz",
+   "collection": "benchmarks/competition-suites/dense-solver-public",
+   "sha256": "1324ac3da65f8241f36b8fc34c8960adae1016552a1add04e98b797d6a704b5d",
+   "cnf_sha256": "fff791a73b43c0e43397855888a4d03205094f300087e11c85f2d4a4f42e5f60",
+   "normalized_sha256": "9b276aceeb19cbad7c209292be4c4c536a778c3d621b265f99f173daec4625c2",
+   "formula_sha256": "ded064fe86a805cb655d9a0f289f18c75aaccb0b7cdf46ecd304d79ae341c8a2",
+   "variables": 50,
+   "clauses": 218,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": []
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/uf50-03.cnf.xz",
+   "collection": "benchmarks/competition-suites/dense-solver-public",
+   "sha256": "84ab72610b005720444acde7c0c63f9b003725799cd8af1cdbc42a4e59fb0ba6",
+   "cnf_sha256": "a56e07dc1867aeadca07be4e087c6bb7452a2a4d057656b8d3c639e118f45b43",
+   "normalized_sha256": "159f4d444d63f245dd9e98321f8b8cfc02850a09743251d519bf0badd3263282",
+   "formula_sha256": "a9f5c0f1aaa2f00268c530def6e2783bba04adbec90de273a86ff757c0dfbace",
+   "variables": 50,
+   "clauses": 218,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": []
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/uf50-04.cnf.xz",
+   "collection": "benchmarks/competition-suites/dense-solver-public",
+   "sha256": "12b7e251b0f424accacfc9762907caf5648eb6b18442649665e34508f8f94caf",
+   "cnf_sha256": "a1744c764f50a6b8ef4559d7f10b051c319a7a9f0c9e39ee350ebecf3d327b87",
+   "normalized_sha256": "f28acccd4bdae0bc14aab43aa7f81e1bb38f0453415d318cbc310a2f0809635c",
+   "formula_sha256": "15f0df767dae7d3a209b47b67c97c6493d1ba40ff64068ccac39117b88211f43",
+   "variables": 50,
+   "clauses": 218,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": []
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/uuf50-01.cnf.xz",
+   "collection": "benchmarks/competition-suites/dense-solver-public",
+   "sha256": "ec14cfa27c359a5520c417cedbd871aef0a6fa0ba7c65c86411823ae3493c54a",
+   "cnf_sha256": "6c98cbb0cdd56e04f16c412a4c44eb83783bb1cbfc8d2568abd535817ab6a3e9",
+   "normalized_sha256": "d86001ebcac78e3c27d01a9d0f585348a579c924382ca6720816e235cfc5129a",
+   "formula_sha256": "7f8e762dd3feaff4acb558e12225c77163532f042be0c143453f22a9ceab9e22",
+   "variables": 50,
+   "clauses": 218,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": []
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/uuf50-02.cnf.xz",
+   "collection": "benchmarks/competition-suites/dense-solver-public",
+   "sha256": "d81b844b2461f05d570163eed7ca4c2f4c9273347a17973a88ecc090c5c33198",
+   "cnf_sha256": "f01198d4275679505f86bbc310db9d678dbec950e76b622548e9db069c562619",
+   "normalized_sha256": "701ff29b520f33c40a0dcc0605bbce1793dfbf7d072548e1fd73da3642444d69",
+   "formula_sha256": "0389a08d18ec60b48c33718f659d656197daa0f664c17b0bca20c8439be836ba",
+   "variables": 50,
+   "clauses": 218,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": []
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/uuf50-03.cnf.xz",
+   "collection": "benchmarks/competition-suites/dense-solver-public",
+   "sha256": "99e297ada740616f866c5cb25fe2c37a48cd4df1522e0c5f131946cc3144aac0",
+   "cnf_sha256": "32794680c0f2d36b805e1c2edcf1189beaaef666ac4748d23d1f101f65306411",
+   "normalized_sha256": "dba78062212355ac5a011b2271e6569b626c898c623520eb28ed0977bdc60381",
+   "formula_sha256": "2d615563a10664980304839474ade27b656b88cb9d5df75b6db8cf45236feac1",
+   "variables": 50,
+   "clauses": 218,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": []
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/uuf50-04.cnf.xz",
+   "collection": "benchmarks/competition-suites/dense-solver-public",
+   "sha256": "6347893ceab9a5a961186a7f0165256ace0682e847cd429694627f73bbe4bf20",
+   "cnf_sha256": "98e488712d30875d041725b5b35f9a3884e5977d57954835524c62878635a5bf",
+   "normalized_sha256": "8f582b203cc05fe1e6eba746bfb7e0f6107f76541f6986db41a67454dc8c4601",
+   "formula_sha256": "b85736aff0f0858ab13ea1f64145ab2ce42747a26b4df4bbb82e21e82c17c7fc",
+   "variables": 50,
+   "clauses": 218,
+   "reason": "refused",
+   "examples": {
+    "parity": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 0,
+     "killed": false
+    },
+    "clique": {
+     "outcome": "refused",
+     "refusal": "not recognised",
+     "exit": 1,
+     "killed": false
+    }
+   },
+   "same_formula": []
+  }
+ ]
+}

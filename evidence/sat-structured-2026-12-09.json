@@ -1378,6 +1378,1884 @@
   "above_floor": "per file, the median over rounds of the file run minus the floor run of the same round",
   "note": "Most of each solver time here is process startup, shown by the startup floor column, rather than solving, so treat these times with caution. The Ergodis column is its in-process wall-clock interval and the solver columns are process CPU time from launch: they measure different intervals, so no ratio is given and these files stay out of the ranking and the family ratios"
  },
+ "tally": {
+  "rules": {
+   "count": "Each distinct formula counts once, against the fastest baseline that decided it: win, level, loss, or only when no baseline decided it.",
+   "self_reported": "When the fastest baseline's own reading is above 0.00 s, the formula is ranked on the comparison's clocks by the shared rule: a tie when the round ranges overlap, the baseline's range widened by half its 10 ms print resolution.",
+   "process_wall": "When the fastest baseline's own reading is 0.00 s, below its clock resolution, the formula is ranked by process wall time from launch to exit against the decided baseline whose process finished first, by the same round-range overlap rule. The rule also applies when another baseline reads 0.01 s or more. The baseline is chosen by its median process wall time while the rule compares round ranges, so another decided baseline could rank a formula better for the baselines; on this data, no formula ranks better for the baselines against another decided baseline. The Ergodis process also checks its certificate and writes JSON output, so this ranking can only favour the baselines.",
+   "refused": "Every other distinct formula in the collections the inputs come from counts as refused, whatever the baselines would take. Both examples explicitly refuse every one they run on, with no timeout or crash. Gate-family inputs, which Ergodis decides only with a separate tool outside this comparison, count here, as would files over the examples' input limit."
+  },
+  "counts": {
+   "win": 59,
+   "only": 3,
+   "level": 9,
+   "loss": 0,
+   "refused": 86
+  },
+  "clocks": {
+   "self-reported": 39,
+   "process wall": 29
+  },
+  "collections": [
+   {
+    "source": "SAT-benchmarks",
+    "collection": "benchmarks/algebraic/f2-frobenius-circulants",
+    "win": 6,
+    "only": 0,
+    "level": 0,
+    "loss": 0,
+    "refused": 0
+   },
+   {
+    "source": "SAT-benchmarks",
+    "collection": "benchmarks/algebraic/pretolani-pret",
+    "win": 8,
+    "only": 0,
+    "level": 0,
+    "loss": 0,
+    "refused": 0
+   },
+   {
+    "source": "SAT-benchmarks",
+    "collection": "benchmarks/algebraic/tseitin-expanders",
+    "win": 4,
+    "only": 0,
+    "level": 0,
+    "loss": 0,
+    "refused": 0
+   },
+   {
+    "source": "SAT-benchmarks",
+    "collection": "benchmarks/circuits-hardware/vlsat-2",
+    "win": 8,
+    "only": 1,
+    "level": 0,
+    "loss": 0,
+    "refused": 1
+   },
+   {
+    "source": "SAT-benchmarks",
+    "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+    "win": 13,
+    "only": 0,
+    "level": 0,
+    "loss": 0,
+    "refused": 14
+   },
+   {
+    "source": "SAT-benchmarks",
+    "collection": "benchmarks/combinatorial/dense-solver-synthetic-php",
+    "win": 0,
+    "only": 2,
+    "level": 0,
+    "loss": 0,
+    "refused": 14
+   },
+   {
+    "source": "SAT-benchmarks",
+    "collection": "benchmarks/combinatorial/satlib-dimacs-phole",
+    "win": 1,
+    "only": 0,
+    "level": 0,
+    "loss": 0,
+    "refused": 0
+   },
+   {
+    "source": "SAT-benchmarks",
+    "collection": "benchmarks/competition-suites/dense-solver-public",
+    "win": 1,
+    "only": 0,
+    "level": 0,
+    "loss": 0,
+    "refused": 24
+   },
+   {
+    "source": "SAT-benchmarks",
+    "collection": "benchmarks/competition-suites/sat-shortcut-challenge-tier1",
+    "win": 0,
+    "only": 0,
+    "level": 0,
+    "loss": 0,
+    "refused": 0
+   },
+   {
+    "source": "SAT-benchmarks",
+    "collection": "benchmarks/random-phase-transition/satlib-dimacs-dubois",
+    "win": 7,
+    "only": 0,
+    "level": 6,
+    "loss": 0,
+    "refused": 0
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "collection": "instances/tier1",
+    "win": 11,
+    "only": 0,
+    "level": 3,
+    "loss": 0,
+    "refused": 33
+   }
+  ],
+  "formulas": [
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/php_10_9.cnf",
+    "collection": "instances/tier1",
+    "family": "shortcut-tier1-php",
+    "outcome": "win",
+    "baseline": "cadical",
+    "clock": "self-reported",
+    "ergodis_s": 5.4712e-05,
+    "baseline_s": 0.02
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/php_11_10.cnf",
+    "collection": "instances/tier1",
+    "family": "shortcut-tier1-php",
+    "outcome": "win",
+    "baseline": "cadical",
+    "clock": "self-reported",
+    "ergodis_s": 3.7891e-05,
+    "baseline_s": 0.06
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/php_13_12.cnf",
+    "collection": "instances/tier1",
+    "family": "shortcut-tier1-php",
+    "outcome": "win",
+    "baseline": "cadical",
+    "clock": "self-reported",
+    "ergodis_s": 4.8881e-05,
+    "baseline_s": 0.52
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/php_8_7.cnf",
+    "collection": "instances/tier1",
+    "family": "shortcut-tier1-php",
+    "outcome": "level",
+    "baseline": "cadical",
+    "clock": "process wall",
+    "ergodis_s": 0.004691636,
+    "baseline_s": 0.006947054,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/php_9_8.cnf",
+    "collection": "instances/tier1",
+    "family": "shortcut-tier1-php",
+    "outcome": "win",
+    "baseline": "cadical",
+    "clock": "self-reported",
+    "ergodis_s": 3.0597e-05,
+    "baseline_s": 0.01
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/tseitin_n100_sat.cnf",
+    "collection": "instances/tier1",
+    "family": "shortcut-tier1-tseitin",
+    "outcome": "level",
+    "baseline": "kissat",
+    "clock": "process wall",
+    "ergodis_s": 0.001626207,
+    "baseline_s": 0.001640755,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/tseitin_n100_unsat.cnf",
+    "collection": "instances/tier1",
+    "family": "shortcut-tier1-tseitin",
+    "outcome": "win",
+    "baseline": "cryptominisat",
+    "clock": "self-reported",
+    "ergodis_s": 7.012e-05,
+    "baseline_s": 0.66
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/tseitin_n200_sat.cnf",
+    "collection": "instances/tier1",
+    "family": "shortcut-tier1-tseitin",
+    "outcome": "win",
+    "baseline": "kissat",
+    "clock": "process wall",
+    "ergodis_s": 0.00203528,
+    "baseline_s": 0.002739856,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/tseitin_n200_unsat.cnf",
+    "collection": "instances/tier1",
+    "family": "shortcut-tier1-tseitin",
+    "outcome": "win",
+    "baseline": "cryptominisat",
+    "clock": "self-reported",
+    "ergodis_s": 0.000135261,
+    "baseline_s": 0.62
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/tseitin_n20_unsat.cnf",
+    "collection": "instances/tier1",
+    "family": "shortcut-tier1-tseitin",
+    "outcome": "win",
+    "baseline": "kissat",
+    "clock": "process wall",
+    "ergodis_s": 0.002635635,
+    "baseline_s": 0.003286053,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/tseitin_n30_unsat.cnf",
+    "collection": "instances/tier1",
+    "family": "shortcut-tier1-tseitin",
+    "outcome": "win",
+    "baseline": "cryptominisat",
+    "clock": "process wall",
+    "ergodis_s": 0.002534758,
+    "baseline_s": 0.005179641,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/tseitin_n40_sat.cnf",
+    "collection": "instances/tier1",
+    "family": "shortcut-tier1-tseitin",
+    "outcome": "level",
+    "baseline": "kissat",
+    "clock": "process wall",
+    "ergodis_s": 0.002565034,
+    "baseline_s": 0.002789752,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/tseitin_n40_unsat.cnf",
+    "collection": "instances/tier1",
+    "family": "shortcut-tier1-tseitin",
+    "outcome": "win",
+    "baseline": "kissat",
+    "clock": "self-reported",
+    "ergodis_s": 4.4874e-05,
+    "baseline_s": 0.02
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/tseitin_n60_unsat.cnf",
+    "collection": "instances/tier1",
+    "family": "shortcut-tier1-tseitin",
+    "outcome": "win",
+    "baseline": "cryptominisat",
+    "clock": "self-reported",
+    "ergodis_s": 5.1997e-05,
+    "baseline_s": 0.06
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/algebraic/f2-frobenius-circulants/cnf-converted/f2_frobenius_n1024.cnf.xz",
+    "collection": "benchmarks/algebraic/f2-frobenius-circulants",
+    "family": "f2-frobenius-circulants",
+    "outcome": "win",
+    "baseline": "kissat",
+    "clock": "self-reported",
+    "ergodis_s": 0.000723314,
+    "baseline_s": 2.69
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/algebraic/f2-frobenius-circulants/cnf-converted/f2_frobenius_n1024_unsat.cnf.xz",
+    "collection": "benchmarks/algebraic/f2-frobenius-circulants",
+    "family": "f2-frobenius-circulants",
+    "outcome": "win",
+    "baseline": "kissat",
+    "clock": "self-reported",
+    "ergodis_s": 0.003877006,
+    "baseline_s": 0.79
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/algebraic/f2-frobenius-circulants/cnf-converted/f2_frobenius_n256.cnf.xz",
+    "collection": "benchmarks/algebraic/f2-frobenius-circulants",
+    "family": "f2-frobenius-circulants",
+    "outcome": "win",
+    "baseline": "cadical",
+    "clock": "self-reported",
+    "ergodis_s": 0.000163955,
+    "baseline_s": 0.05
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/algebraic/f2-frobenius-circulants/cnf-converted/f2_frobenius_n256_unsat.cnf.xz",
+    "collection": "benchmarks/algebraic/f2-frobenius-circulants",
+    "family": "f2-frobenius-circulants",
+    "outcome": "win",
+    "baseline": "kissat",
+    "clock": "self-reported",
+    "ergodis_s": 0.000529314,
+    "baseline_s": 0.08
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/algebraic/f2-frobenius-circulants/cnf-converted/f2_frobenius_n4096.cnf.xz",
+    "collection": "benchmarks/algebraic/f2-frobenius-circulants",
+    "family": "f2-frobenius-circulants",
+    "outcome": "win",
+    "baseline": "kissat",
+    "clock": "self-reported",
+    "ergodis_s": 0.005630108,
+    "baseline_s": 123.08
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/algebraic/f2-frobenius-circulants/cnf-converted/f2_frobenius_n64.cnf.xz",
+    "collection": "benchmarks/algebraic/f2-frobenius-circulants",
+    "family": "f2-frobenius-circulants",
+    "outcome": "win",
+    "baseline": "kissat",
+    "clock": "process wall",
+    "ergodis_s": 0.002888749,
+    "baseline_s": 0.004250769,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/algebraic/pretolani-pret/cnf-orig/pret150_25.cnf.xz",
+    "collection": "benchmarks/algebraic/pretolani-pret",
+    "family": "pretolani-pret",
+    "outcome": "win",
+    "baseline": "cryptominisat",
+    "clock": "process wall",
+    "ergodis_s": 0.00302295,
+    "baseline_s": 0.006643179,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/algebraic/pretolani-pret/cnf-orig/pret150_40.cnf.xz",
+    "collection": "benchmarks/algebraic/pretolani-pret",
+    "family": "pretolani-pret",
+    "outcome": "win",
+    "baseline": "cryptominisat",
+    "clock": "process wall",
+    "ergodis_s": 0.002918915,
+    "baseline_s": 0.006234213,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/algebraic/pretolani-pret/cnf-orig/pret150_60.cnf.xz",
+    "collection": "benchmarks/algebraic/pretolani-pret",
+    "family": "pretolani-pret",
+    "outcome": "win",
+    "baseline": "cryptominisat",
+    "clock": "process wall",
+    "ergodis_s": 0.002897806,
+    "baseline_s": 0.006033668,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/algebraic/pretolani-pret/cnf-orig/pret150_75.cnf.xz",
+    "collection": "benchmarks/algebraic/pretolani-pret",
+    "family": "pretolani-pret",
+    "outcome": "win",
+    "baseline": "cryptominisat",
+    "clock": "process wall",
+    "ergodis_s": 0.002471428,
+    "baseline_s": 0.005587853,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/algebraic/pretolani-pret/cnf-orig/pret60_25.cnf.xz",
+    "collection": "benchmarks/algebraic/pretolani-pret",
+    "family": "pretolani-pret",
+    "outcome": "win",
+    "baseline": "cryptominisat",
+    "clock": "process wall",
+    "ergodis_s": 0.002274699,
+    "baseline_s": 0.004901648,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/algebraic/pretolani-pret/cnf-orig/pret60_40.cnf.xz",
+    "collection": "benchmarks/algebraic/pretolani-pret",
+    "family": "pretolani-pret",
+    "outcome": "win",
+    "baseline": "cryptominisat",
+    "clock": "process wall",
+    "ergodis_s": 0.002472319,
+    "baseline_s": 0.005203593,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/algebraic/pretolani-pret/cnf-orig/pret60_60.cnf.xz",
+    "collection": "benchmarks/algebraic/pretolani-pret",
+    "family": "pretolani-pret",
+    "outcome": "win",
+    "baseline": "cryptominisat",
+    "clock": "process wall",
+    "ergodis_s": 0.002529857,
+    "baseline_s": 0.00535655,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/algebraic/pretolani-pret/cnf-orig/pret60_75.cnf.xz",
+    "collection": "benchmarks/algebraic/pretolani-pret",
+    "family": "pretolani-pret",
+    "outcome": "win",
+    "baseline": "cryptominisat",
+    "clock": "process wall",
+    "ergodis_s": 0.002558672,
+    "baseline_s": 0.005286879,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/algebraic/tseitin-expanders/cnf-converted/tseitin_exp_n120.cnf.xz",
+    "collection": "benchmarks/algebraic/tseitin-expanders",
+    "family": "tseitin-expanders",
+    "outcome": "win",
+    "baseline": "cryptominisat",
+    "clock": "self-reported",
+    "ergodis_s": 0.000101259,
+    "baseline_s": 0.63
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/algebraic/tseitin-expanders/cnf-converted/tseitin_exp_n300.cnf.xz",
+    "collection": "benchmarks/algebraic/tseitin-expanders",
+    "family": "tseitin-expanders",
+    "outcome": "win",
+    "baseline": "cryptominisat",
+    "clock": "self-reported",
+    "ergodis_s": 0.000195073,
+    "baseline_s": 0.65
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/algebraic/tseitin-expanders/cnf-converted/tseitin_exp_n60.cnf.xz",
+    "collection": "benchmarks/algebraic/tseitin-expanders",
+    "family": "tseitin-expanders",
+    "outcome": "win",
+    "baseline": "kissat",
+    "clock": "self-reported",
+    "ergodis_s": 6.6213e-05,
+    "baseline_s": 0.05
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/algebraic/tseitin-expanders/cnf-converted/tseitin_prism_n400.cnf.xz",
+    "collection": "benchmarks/algebraic/tseitin-expanders",
+    "family": "tseitin-expanders",
+    "outcome": "win",
+    "baseline": "kissat",
+    "clock": "self-reported",
+    "ergodis_s": 0.000282867,
+    "baseline_s": 0.01
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/circuits-hardware/vlsat-2/cnf-orig/vlsat2_1022_14955.cnf.xz",
+    "collection": "benchmarks/circuits-hardware/vlsat-2",
+    "family": "vlsat-2",
+    "outcome": "win",
+    "baseline": "kissat",
+    "clock": "self-reported",
+    "ergodis_s": 0.000662194,
+    "baseline_s": 2.26
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/circuits-hardware/vlsat-2/cnf-orig/vlsat2_1125_15795.cnf.xz",
+    "collection": "benchmarks/circuits-hardware/vlsat-2",
+    "family": "vlsat-2",
+    "outcome": "win",
+    "baseline": "kissat",
+    "clock": "self-reported",
+    "ergodis_s": 0.000371653,
+    "baseline_s": 17.23
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/circuits-hardware/vlsat-2/cnf-orig/vlsat2_544_8738.cnf.xz",
+    "collection": "benchmarks/circuits-hardware/vlsat-2",
+    "family": "vlsat-2",
+    "outcome": "only",
+    "baseline": null,
+    "clock": null,
+    "ergodis_s": 0.000208739,
+    "baseline_s": null
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/circuits-hardware/vlsat-2/cnf-orig/vlsat2_600_11440.cnf.xz",
+    "collection": "benchmarks/circuits-hardware/vlsat-2",
+    "family": "vlsat-2",
+    "outcome": "win",
+    "baseline": "cadical",
+    "clock": "self-reported",
+    "ergodis_s": 0.000283357,
+    "baseline_s": 26.49
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/circuits-hardware/vlsat-2/cnf-orig/vlsat2_684_13953.cnf.xz",
+    "collection": "benchmarks/circuits-hardware/vlsat-2",
+    "family": "vlsat-2",
+    "outcome": "win",
+    "baseline": "kissat",
+    "clock": "self-reported",
+    "ergodis_s": 0.000331016,
+    "baseline_s": 0.76
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/circuits-hardware/vlsat-2/cnf-orig/vlsat2_684_9417.cnf.xz",
+    "collection": "benchmarks/circuits-hardware/vlsat-2",
+    "family": "vlsat-2",
+    "outcome": "win",
+    "baseline": "kissat",
+    "clock": "self-reported",
+    "ergodis_s": 0.00026858,
+    "baseline_s": 0.65
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/circuits-hardware/vlsat-2/cnf-orig/vlsat2_708_10259.cnf.xz",
+    "collection": "benchmarks/circuits-hardware/vlsat-2",
+    "family": "vlsat-2",
+    "outcome": "win",
+    "baseline": "kissat",
+    "clock": "self-reported",
+    "ergodis_s": 0.000243523,
+    "baseline_s": 0.54
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/circuits-hardware/vlsat-2/cnf-orig/vlsat2_736_11022.cnf.xz",
+    "collection": "benchmarks/circuits-hardware/vlsat-2",
+    "family": "vlsat-2",
+    "outcome": "win",
+    "baseline": "cadical",
+    "clock": "self-reported",
+    "ergodis_s": 0.000245938,
+    "baseline_s": 166.17
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/circuits-hardware/vlsat-2/cnf-orig/vlsat2_798_17543.cnf.xz",
+    "collection": "benchmarks/circuits-hardware/vlsat-2",
+    "family": "vlsat-2",
+    "outcome": "win",
+    "baseline": "kissat",
+    "clock": "self-reported",
+    "ergodis_s": 0.000452764,
+    "baseline_s": 8.95
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/Urq3_5.cnf.xz",
+    "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+    "family": "aloul-dac02-bench",
+    "outcome": "win",
+    "baseline": "cryptominisat",
+    "clock": "self-reported",
+    "ergodis_s": 7.7705e-05,
+    "baseline_s": 0.47
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/Urq4_5.cnf.xz",
+    "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+    "family": "aloul-dac02-bench",
+    "outcome": "win",
+    "baseline": "cryptominisat",
+    "clock": "self-reported",
+    "ergodis_s": 9.8683e-05,
+    "baseline_s": 0.48
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/Urq5_5.cnf.xz",
+    "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+    "family": "aloul-dac02-bench",
+    "outcome": "win",
+    "baseline": "cryptominisat",
+    "clock": "self-reported",
+    "ergodis_s": 0.000141043,
+    "baseline_s": 0.44
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/Urq6_5.cnf.xz",
+    "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+    "family": "aloul-dac02-bench",
+    "outcome": "win",
+    "baseline": "cryptominisat",
+    "clock": "self-reported",
+    "ergodis_s": 0.000205593,
+    "baseline_s": 0.44
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/Urq7_5.cnf.xz",
+    "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+    "family": "aloul-dac02-bench",
+    "outcome": "win",
+    "baseline": "cryptominisat",
+    "clock": "self-reported",
+    "ergodis_s": 0.000222735,
+    "baseline_s": 0.42
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/Urq8_5.cnf.xz",
+    "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+    "family": "aloul-dac02-bench",
+    "outcome": "win",
+    "baseline": "cryptominisat",
+    "clock": "self-reported",
+    "ergodis_s": 0.000326188,
+    "baseline_s": 0.44
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/chnl10_11.cnf.xz",
+    "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+    "family": "aloul-dac02-bench",
+    "outcome": "win",
+    "baseline": "cadical",
+    "clock": "self-reported",
+    "ergodis_s": 5.2317e-05,
+    "baseline_s": 0.11
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/chnl10_12.cnf.xz",
+    "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+    "family": "aloul-dac02-bench",
+    "outcome": "win",
+    "baseline": "cadical",
+    "clock": "self-reported",
+    "ergodis_s": 5.3249e-05,
+    "baseline_s": 0.13
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/chnl10_13.cnf.xz",
+    "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+    "family": "aloul-dac02-bench",
+    "outcome": "win",
+    "baseline": "cadical",
+    "clock": "self-reported",
+    "ergodis_s": 6.0643e-05,
+    "baseline_s": 0.12
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/chnl11_12.cnf.xz",
+    "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+    "family": "aloul-dac02-bench",
+    "outcome": "win",
+    "baseline": "cadical",
+    "clock": "self-reported",
+    "ergodis_s": 5.6475e-05,
+    "baseline_s": 0.3
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/chnl11_13.cnf.xz",
+    "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+    "family": "aloul-dac02-bench",
+    "outcome": "win",
+    "baseline": "cadical",
+    "clock": "self-reported",
+    "ergodis_s": 5.9331e-05,
+    "baseline_s": 0.34
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/chnl11_20.cnf.xz",
+    "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+    "family": "aloul-dac02-bench",
+    "outcome": "win",
+    "baseline": "kissat",
+    "clock": "self-reported",
+    "ergodis_s": 0.00010709,
+    "baseline_s": 0.2
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/hole11.cnf.xz",
+    "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+    "family": "aloul-dac02-bench",
+    "outcome": "win",
+    "baseline": "cadical",
+    "clock": "self-reported",
+    "ergodis_s": 4.2369e-05,
+    "baseline_s": 0.18
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/dense-solver-synthetic-php/cnf-orig/php31x30-pairwise.cnf.xz",
+    "collection": "benchmarks/combinatorial/dense-solver-synthetic-php",
+    "family": "dense-solver-synthetic-php",
+    "outcome": "only",
+    "baseline": null,
+    "clock": null,
+    "ergodis_s": 0.000300599,
+    "baseline_s": null
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/dense-solver-synthetic-php/cnf-orig/php65x64-pairwise.cnf.xz",
+    "collection": "benchmarks/combinatorial/dense-solver-synthetic-php",
+    "family": "dense-solver-synthetic-php",
+    "outcome": "only",
+    "baseline": null,
+    "clock": null,
+    "ergodis_s": 0.002666084,
+    "baseline_s": null
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/satlib-dimacs-phole/cnf-orig/hole6.cnf.xz",
+    "collection": "benchmarks/combinatorial/satlib-dimacs-phole",
+    "family": "satlib-dimacs-phole",
+    "outcome": "win",
+    "baseline": "cadical",
+    "clock": "process wall",
+    "ergodis_s": 0.001408372,
+    "baseline_s": 0.003364854,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/sc25-tseitin-formulas.cnf.xz",
+    "collection": "benchmarks/competition-suites/dense-solver-public",
+    "family": "dense-solver-public",
+    "outcome": "win",
+    "baseline": "cryptominisat",
+    "clock": "self-reported",
+    "ergodis_s": 0.000111678,
+    "baseline_s": 0.64
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois100.cnf.xz",
+    "collection": "benchmarks/random-phase-transition/satlib-dimacs-dubois",
+    "family": "satlib-dimacs-dubois",
+    "outcome": "level",
+    "baseline": "kissat",
+    "clock": "process wall",
+    "ergodis_s": 0.002196462,
+    "baseline_s": 0.002056111,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois20.cnf.xz",
+    "collection": "benchmarks/random-phase-transition/satlib-dimacs-dubois",
+    "family": "satlib-dimacs-dubois",
+    "outcome": "level",
+    "baseline": "kissat",
+    "clock": "process wall",
+    "ergodis_s": 0.001810764,
+    "baseline_s": 0.001963849,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois21.cnf.xz",
+    "collection": "benchmarks/random-phase-transition/satlib-dimacs-dubois",
+    "family": "satlib-dimacs-dubois",
+    "outcome": "win",
+    "baseline": "kissat",
+    "clock": "process wall",
+    "ergodis_s": 0.001618826,
+    "baseline_s": 0.002125099,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois22.cnf.xz",
+    "collection": "benchmarks/random-phase-transition/satlib-dimacs-dubois",
+    "family": "satlib-dimacs-dubois",
+    "outcome": "level",
+    "baseline": "kissat",
+    "clock": "process wall",
+    "ergodis_s": 0.001588941,
+    "baseline_s": 0.001707582,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois23.cnf.xz",
+    "collection": "benchmarks/random-phase-transition/satlib-dimacs-dubois",
+    "family": "satlib-dimacs-dubois",
+    "outcome": "win",
+    "baseline": "kissat",
+    "clock": "process wall",
+    "ergodis_s": 0.001887387,
+    "baseline_s": 0.002010035,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois24.cnf.xz",
+    "collection": "benchmarks/random-phase-transition/satlib-dimacs-dubois",
+    "family": "satlib-dimacs-dubois",
+    "outcome": "win",
+    "baseline": "kissat",
+    "clock": "process wall",
+    "ergodis_s": 0.001801286,
+    "baseline_s": 0.002044319,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois25.cnf.xz",
+    "collection": "benchmarks/random-phase-transition/satlib-dimacs-dubois",
+    "family": "satlib-dimacs-dubois",
+    "outcome": "win",
+    "baseline": "kissat",
+    "clock": "process wall",
+    "ergodis_s": 0.00185147,
+    "baseline_s": 0.002026776,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois26.cnf.xz",
+    "collection": "benchmarks/random-phase-transition/satlib-dimacs-dubois",
+    "family": "satlib-dimacs-dubois",
+    "outcome": "level",
+    "baseline": "cadical",
+    "clock": "process wall",
+    "ergodis_s": 0.002091387,
+    "baseline_s": 0.002250793,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois27.cnf.xz",
+    "collection": "benchmarks/random-phase-transition/satlib-dimacs-dubois",
+    "family": "satlib-dimacs-dubois",
+    "outcome": "win",
+    "baseline": "kissat",
+    "clock": "process wall",
+    "ergodis_s": 0.00205007,
+    "baseline_s": 0.002314742,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois28.cnf.xz",
+    "collection": "benchmarks/random-phase-transition/satlib-dimacs-dubois",
+    "family": "satlib-dimacs-dubois",
+    "outcome": "win",
+    "baseline": "kissat",
+    "clock": "process wall",
+    "ergodis_s": 0.001816585,
+    "baseline_s": 0.002060529,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois29.cnf.xz",
+    "collection": "benchmarks/random-phase-transition/satlib-dimacs-dubois",
+    "family": "satlib-dimacs-dubois",
+    "outcome": "win",
+    "baseline": "kissat",
+    "clock": "process wall",
+    "ergodis_s": 0.001789173,
+    "baseline_s": 0.002078713,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois30.cnf.xz",
+    "collection": "benchmarks/random-phase-transition/satlib-dimacs-dubois",
+    "family": "satlib-dimacs-dubois",
+    "outcome": "level",
+    "baseline": "kissat",
+    "clock": "process wall",
+    "ergodis_s": 0.001819199,
+    "baseline_s": 0.002146779,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois50.cnf.xz",
+    "collection": "benchmarks/random-phase-transition/satlib-dimacs-dubois",
+    "family": "satlib-dimacs-dubois",
+    "outcome": "level",
+    "baseline": "kissat",
+    "clock": "process wall",
+    "ergodis_s": 0.00178708,
+    "baseline_s": 0.002072522,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/cec_adder_16b_rc_vs_ks.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "gate-family",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/cec_adder_32b_rc_vs_ks.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "gate-family",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/cec_adder_64b_rc_vs_ks.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "gate-family",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/cec_adder_8b_rc_vs_ks.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "gate-family",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/cec_mult_10x10_arr_vs_wal.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "gate-family",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/cec_mult_5x5_arr_vs_wal.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "gate-family",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/cec_mult_6x6_arr_vs_wal.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "gate-family",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/cec_mult_8x8_arr_vs_wal.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "gate-family",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/chessboard_10x10_unsat.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "gate-family",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/chessboard_14x14_sat.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "gate-family",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/chessboard_14x14_unsat.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "gate-family",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/chessboard_6x6_unsat.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "gate-family",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/chessboard_8x8_unsat.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "gate-family",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/ham_bipartite_10_11.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/ham_bipartite_14_15.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/ham_bipartite_7_8.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/ham_cutvertex_15.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/ham_cutvertex_23.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/ham_planted_n20.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/ham_planted_n30.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/ham_planted_n40.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/mult_target_28b_sat.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/mult_target_28b_unsat.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/mult_target_32b_sat.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/mult_target_36b_sat.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/random3sat_n150_s1.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/random3sat_n200_s1.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/random3sat_n200_s2.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/random3sat_n250_s1.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/xor_plus_clauses_n100_free14_s1.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/xor_plus_clauses_n160_free16_s2.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/xor_plus_clauses_n240_free18_s3.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/xor_plus_clauses_n240_free18_s4.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/circuits-hardware/vlsat-2/cnf-orig/vlsat2_1000_22250.cnf.xz",
+    "collection": "benchmarks/circuits-hardware/vlsat-2",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/fpga10_8_sat.cnf.xz",
+    "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/fpga10_9_sat.cnf.xz",
+    "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/fpga12_11_sat.cnf.xz",
+    "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/fpga12_12_sat.cnf.xz",
+    "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/fpga12_8_sat.cnf.xz",
+    "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/fpga12_9_sat.cnf.xz",
+    "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/fpga13_10_sat.cnf.xz",
+    "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/fpga13_12_sat.cnf.xz",
+    "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/fpga13_9_sat.cnf.xz",
+    "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/s3-3-3-1.cnf.xz",
+    "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/s3-3-3-10.cnf.xz",
+    "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/s3-3-3-3.cnf.xz",
+    "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/s3-3-3-4.cnf.xz",
+    "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/s3-3-3-8.cnf.xz",
+    "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/dense-solver-synthetic-php/cnf-orig/php31x30-sequential.cnf.xz",
+    "collection": "benchmarks/combinatorial/dense-solver-synthetic-php",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/dense-solver-synthetic-php/cnf-orig/php65x64-sequential.cnf.xz",
+    "collection": "benchmarks/combinatorial/dense-solver-synthetic-php",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/dense-solver-synthetic-php/cnf-orig/php8x8-pairwise.cnf.xz",
+    "collection": "benchmarks/combinatorial/dense-solver-synthetic-php",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/dense-solver-synthetic-php/cnf-orig/php8x8-sequential.cnf.xz",
+    "collection": "benchmarks/combinatorial/dense-solver-synthetic-php",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/dense-solver-synthetic-php/cnf-orig/php9x8-bitwise.cnf.xz",
+    "collection": "benchmarks/combinatorial/dense-solver-synthetic-php",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/dense-solver-synthetic-php/cnf-orig/php9x8-cardnetwrk.cnf.xz",
+    "collection": "benchmarks/combinatorial/dense-solver-synthetic-php",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/dense-solver-synthetic-php/cnf-orig/php9x8-kmtotalizer.cnf.xz",
+    "collection": "benchmarks/combinatorial/dense-solver-synthetic-php",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/dense-solver-synthetic-php/cnf-orig/php9x8-ladder.cnf.xz",
+    "collection": "benchmarks/combinatorial/dense-solver-synthetic-php",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/dense-solver-synthetic-php/cnf-orig/php9x8-mtotalizer.cnf.xz",
+    "collection": "benchmarks/combinatorial/dense-solver-synthetic-php",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/dense-solver-synthetic-php/cnf-orig/php9x8-pairwise-functional.cnf.xz",
+    "collection": "benchmarks/combinatorial/dense-solver-synthetic-php",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/dense-solver-synthetic-php/cnf-orig/php9x8-sequential-renamed.cnf.xz",
+    "collection": "benchmarks/combinatorial/dense-solver-synthetic-php",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/dense-solver-synthetic-php/cnf-orig/php9x8-sequential.cnf.xz",
+    "collection": "benchmarks/combinatorial/dense-solver-synthetic-php",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/dense-solver-synthetic-php/cnf-orig/php9x8-sortnetwrk.cnf.xz",
+    "collection": "benchmarks/combinatorial/dense-solver-synthetic-php",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/dense-solver-synthetic-php/cnf-orig/php9x8-totalizer.cnf.xz",
+    "collection": "benchmarks/combinatorial/dense-solver-synthetic-php",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/anomaly.cnf.xz",
+    "collection": "benchmarks/competition-suites/dense-solver-public",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/bw_large.a.cnf.xz",
+    "collection": "benchmarks/competition-suites/dense-solver-public",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/flat30-1.cnf.xz",
+    "collection": "benchmarks/competition-suites/dense-solver-public",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/flat30-2.cnf.xz",
+    "collection": "benchmarks/competition-suites/dense-solver-public",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/flat30-3.cnf.xz",
+    "collection": "benchmarks/competition-suites/dense-solver-public",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/medium.cnf.xz",
+    "collection": "benchmarks/competition-suites/dense-solver-public",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/par8-1-c.cnf.xz",
+    "collection": "benchmarks/competition-suites/dense-solver-public",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/par8-2-c.cnf.xz",
+    "collection": "benchmarks/competition-suites/dense-solver-public",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/par8-3-c.cnf.xz",
+    "collection": "benchmarks/competition-suites/dense-solver-public",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/sc25-fpga-routing.cnf.xz",
+    "collection": "benchmarks/competition-suites/dense-solver-public",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/sc25-hamiltonian.cnf.xz",
+    "collection": "benchmarks/competition-suites/dense-solver-public",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/sc25-hgen.cnf.xz",
+    "collection": "benchmarks/competition-suites/dense-solver-public",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/sc25-mutilated-chessboard.cnf.xz",
+    "collection": "benchmarks/competition-suites/dense-solver-public",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/sc25-pigeon-hole.cnf.xz",
+    "collection": "benchmarks/competition-suites/dense-solver-public",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/sc25-scheduling.cnf.xz",
+    "collection": "benchmarks/competition-suites/dense-solver-public",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/sc25-subset-cardinality.cnf.xz",
+    "collection": "benchmarks/competition-suites/dense-solver-public",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/uf50-01.cnf.xz",
+    "collection": "benchmarks/competition-suites/dense-solver-public",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/uf50-02.cnf.xz",
+    "collection": "benchmarks/competition-suites/dense-solver-public",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/uf50-03.cnf.xz",
+    "collection": "benchmarks/competition-suites/dense-solver-public",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/uf50-04.cnf.xz",
+    "collection": "benchmarks/competition-suites/dense-solver-public",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/uuf50-01.cnf.xz",
+    "collection": "benchmarks/competition-suites/dense-solver-public",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/uuf50-02.cnf.xz",
+    "collection": "benchmarks/competition-suites/dense-solver-public",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/uuf50-03.cnf.xz",
+    "collection": "benchmarks/competition-suites/dense-solver-public",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/uuf50-04.cnf.xz",
+    "collection": "benchmarks/competition-suites/dense-solver-public",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   }
+  ]
+ },
  "raw": {
   "file": "sat-structured-2026-12-09.raw.jsonl",
   "sha256": "069af76e1d81aba3618bb073afa78880c42c75e5d08e678d7b1e13944c2c6e70"
@@ -1393,5 +3271,9 @@
   "rounds": 21,
   "started": "2026-12-09T08:20:33-0700",
   "load_1m": 0.888671875
+ },
+ "refusals": {
+  "file": "sat-structured-2026-12-09.refusals.json",
+  "sha256": "f2ae84a4031b0857b22d3758e6bc6e69e2db77bfdc99346c7a6e5573e3ed7923"
  }
 }
