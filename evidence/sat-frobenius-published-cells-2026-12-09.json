@@ -1,0 +1,3367 @@
+{
+ "schema": "sat-frobenius-published-cells.v1",
+ "note": "Frobenius is not available to us, so its times are the ones published in the SAT-benchmarks repository.",
+ "source": {
+  "url": "https://github.com/guwidoe/SAT-benchmarks",
+  "revision": "4b002ee36265abdb75f0d5397cd3c575760b970d"
+ },
+ "manifest": "sat-structured-manifest.json",
+ "manifest_sha256": "0e587d8e6a96f5a67bc90f9e2b20a7e2ae13e72fce6d694891bc4d3081da6500",
+ "rule": "a published cell belongs to a manifest formula when one of its instance's input files (same stem in the README's collection) is the formula's kept file or one of its duplicates; the cell compared is the one reached through the kept file or a duplicate with identical bytes, the first such path in the manifest's dedupe order, then by table and column; every other cell of the formula is listed",
+ "columns": "Frobenius on one core reading CNF input (the \"Frobenius 1C\" columns, without AIG, ANF or XCNF variants); Kissat 4.0.4 and CaDiCaL 3.1.0 on one core",
+ "frobenius_clock": "The published runner records both the process wall time, polled at 10 ms intervals, and the time Frobenius prints for itself (time=). The READMEs do not say which they print; times down to 0.58 ms are below what that wall clock can record, so the published figure is taken to be Frobenius's self-reported time. What that interval covers (reading, parsing, solving) is not documented.",
+ "readmes": {
+  "algebraic/f2-frobenius-circulants": {
+   "path": "benchmarks/algebraic/f2-frobenius-circulants/README.md",
+   "sha256": "491ab699c3ce3feeda09356b238e84c2cf0e6f5cd0fdb24873dcd6e74ecea270",
+   "host": "AMD Ryzen 9 5950X"
+  },
+  "algebraic/tseitin-expanders": {
+   "path": "benchmarks/algebraic/tseitin-expanders/README.md",
+   "sha256": "15abb105f26a8b698a7cfdfddbcca9ee9f74e40f8fb1f5d49c2427014f9beea3",
+   "host": "AMD Ryzen 9 5950X"
+  },
+  "circuits-hardware/vlsat-2": {
+   "path": "benchmarks/circuits-hardware/vlsat-2/README.md",
+   "sha256": "feb39cfffdf4b0dae3e8d80c8634cc7da5de01f169408a8bbfbbce3110765748",
+   "host": "AMD Ryzen 9 5950X"
+  },
+  "combinatorial/aloul-dac02-bench": {
+   "path": "benchmarks/combinatorial/aloul-dac02-bench/README.md",
+   "sha256": "6c164b520fb2173143ebb20b76e9d5d477b8cf9a2386c8d1c1a9119c2545e5ab",
+   "host": "AMD Ryzen 9 5950X"
+  },
+  "combinatorial/dense-solver-synthetic-php": {
+   "path": "benchmarks/combinatorial/dense-solver-synthetic-php/README.md",
+   "sha256": "9b150d9de037a5a351103cebefbf081f6cbbd01e0948a854cf288df0101fdb49",
+   "host": "AMD Ryzen 9 5950X"
+  },
+  "combinatorial/satlib-dimacs-phole": {
+   "path": "benchmarks/combinatorial/satlib-dimacs-phole/README.md",
+   "sha256": "846ba27cedb04299faee04e0fcb7b82bcf2368450ace03ab096da1d362dc9cd1",
+   "host": "AMD Ryzen 9 5950X"
+  },
+  "competition-suites/dense-solver-public": {
+   "path": "benchmarks/competition-suites/dense-solver-public/README.md",
+   "sha256": "696717da07a2478cfcf7935183c53ff196ccfb3c0fec7f0895995bf6706bf785",
+   "host": "AMD Ryzen 9 5950X"
+  },
+  "competition-suites/sat-shortcut-challenge-tier1": {
+   "path": "benchmarks/competition-suites/sat-shortcut-challenge-tier1/README.md",
+   "sha256": "33c5f5590e15ce3a0b963954b028b93543fe639cc29c1263ae2a0065c607df50",
+   "host": "AMD Ryzen 9 5950X"
+  },
+  "random-phase-transition/satlib-dimacs-dubois": {
+   "path": "benchmarks/random-phase-transition/satlib-dimacs-dubois/README.md",
+   "sha256": "0d4d4b006ec18d578506f9daa10f67143bd899d5aa56710d21689472bfd3018e",
+   "host": "AMD Ryzen 9 5950X"
+  }
+ },
+ "skipped_rows": [],
+ "formulas": [
+  {
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/php_10_9.cnf",
+   "family": "shortcut-tier1-php",
+   "declared": "UNSAT",
+   "duplicates": [
+    {
+     "source": "SAT-benchmarks",
+     "path": "benchmarks/combinatorial/satlib-dimacs-phole/cnf-orig/hole9.cnf.xz",
+     "identical_bytes": false
+    },
+    {
+     "source": "SAT-benchmarks",
+     "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/hole9.cnf.xz",
+     "identical_bytes": false
+    },
+    {
+     "source": "SAT-benchmarks",
+     "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/hole9.cnf.xz",
+     "identical_bytes": false
+    },
+    {
+     "source": "SAT-benchmarks",
+     "path": "benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/php_10_9.cnf.xz",
+     "identical_bytes": true
+    }
+   ],
+   "cells": [
+    {
+     "collection": "competition-suites/sat-shortcut-challenge-tier1",
+     "readme": "benchmarks/competition-suites/sat-shortcut-challenge-tier1/README.md",
+     "readme_sha256": "33c5f5590e15ce3a0b963954b028b93543fe639cc29c1263ae2a0065c607df50",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "php_10_9",
+     "verdict": "UNSAT",
+     "via": "benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/php_10_9.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "0.68 ms",
+      "ms": 0.68,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "520.38 ms",
+      "ms": 520.38,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": "6,286.81 ms",
+      "ms": 6286.81,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     }
+    },
+    {
+     "collection": "combinatorial/satlib-dimacs-phole",
+     "readme": "benchmarks/combinatorial/satlib-dimacs-phole/README.md",
+     "readme_sha256": "846ba27cedb04299faee04e0fcb7b82bcf2368450ace03ab096da1d362dc9cd1",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "hole9",
+     "verdict": "UNSAT",
+     "via": "benchmarks/combinatorial/satlib-dimacs-phole/cnf-orig/hole9.cnf.xz",
+     "identical_bytes": false,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "0.61 ms",
+      "ms": 0.61,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "126.11 ms",
+      "ms": 126.11,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": "3,117.30 ms",
+      "ms": 3117.3,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     }
+    },
+    {
+     "collection": "combinatorial/aloul-dac02-bench",
+     "readme": "benchmarks/combinatorial/aloul-dac02-bench/README.md",
+     "readme_sha256": "6c164b520fb2173143ebb20b76e9d5d477b8cf9a2386c8d1c1a9119c2545e5ab",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "hole9",
+     "verdict": "UNSAT",
+     "via": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/hole9.cnf.xz",
+     "identical_bytes": false,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "1.94 ms",
+      "ms": 1.94,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "243.28 ms",
+      "ms": 243.28,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": "3,254.17 ms",
+      "ms": 3254.17,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     }
+    },
+    {
+     "collection": "competition-suites/dense-solver-public",
+     "readme": "benchmarks/competition-suites/dense-solver-public/README.md",
+     "readme_sha256": "696717da07a2478cfcf7935183c53ff196ccfb3c0fec7f0895995bf6706bf785",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "hole9",
+     "verdict": "UNSAT",
+     "via": "benchmarks/competition-suites/dense-solver-public/cnf-orig/hole9.cnf.xz",
+     "identical_bytes": false,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "0.84 ms",
+      "ms": 0.84,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "124.17 ms",
+      "ms": 124.17,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": "3,131.20 ms",
+      "ms": 3131.2,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/php_11_10.cnf",
+   "family": "shortcut-tier1-php",
+   "declared": "UNSAT",
+   "duplicates": [
+    {
+     "source": "SAT-benchmarks",
+     "path": "benchmarks/combinatorial/satlib-dimacs-phole/cnf-orig/hole10.cnf.xz",
+     "identical_bytes": false
+    },
+    {
+     "source": "SAT-benchmarks",
+     "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/hole10.cnf.xz",
+     "identical_bytes": false
+    },
+    {
+     "source": "SAT-benchmarks",
+     "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/hole10.cnf.xz",
+     "identical_bytes": false
+    },
+    {
+     "source": "SAT-benchmarks",
+     "path": "benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/php_11_10.cnf.xz",
+     "identical_bytes": true
+    }
+   ],
+   "cells": [
+    {
+     "collection": "competition-suites/sat-shortcut-challenge-tier1",
+     "readme": "benchmarks/competition-suites/sat-shortcut-challenge-tier1/README.md",
+     "readme_sha256": "33c5f5590e15ce3a0b963954b028b93543fe639cc29c1263ae2a0065c607df50",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "php_11_10",
+     "verdict": "UNSAT",
+     "via": "benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/php_11_10.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "0.65 ms",
+      "ms": 0.65,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "1,761.67 ms",
+      "ms": 1761.67,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": "45.25 s",
+      "ms": 45250.0,
+      "timeout_ms": null,
+      "resolution_ms": 10.0
+     }
+    },
+    {
+     "collection": "combinatorial/satlib-dimacs-phole",
+     "readme": "benchmarks/combinatorial/satlib-dimacs-phole/README.md",
+     "readme_sha256": "846ba27cedb04299faee04e0fcb7b82bcf2368450ace03ab096da1d362dc9cd1",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "hole10",
+     "verdict": "UNSAT",
+     "via": "benchmarks/combinatorial/satlib-dimacs-phole/cnf-orig/hole10.cnf.xz",
+     "identical_bytes": false,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "0.64 ms",
+      "ms": 0.64,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "1,280.27 ms",
+      "ms": 1280.27,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": ">5 s",
+      "ms": null,
+      "timeout_ms": 5000.0
+     }
+    },
+    {
+     "collection": "combinatorial/aloul-dac02-bench",
+     "readme": "benchmarks/combinatorial/aloul-dac02-bench/README.md",
+     "readme_sha256": "6c164b520fb2173143ebb20b76e9d5d477b8cf9a2386c8d1c1a9119c2545e5ab",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "hole10",
+     "verdict": "UNSAT",
+     "via": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/hole10.cnf.xz",
+     "identical_bytes": false,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "1.66 ms",
+      "ms": 1.66,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "1,611.23 ms",
+      "ms": 1611.23,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": ">5 s",
+      "ms": null,
+      "timeout_ms": 5000.0
+     }
+    },
+    {
+     "collection": "competition-suites/dense-solver-public",
+     "readme": "benchmarks/competition-suites/dense-solver-public/README.md",
+     "readme_sha256": "696717da07a2478cfcf7935183c53ff196ccfb3c0fec7f0895995bf6706bf785",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "hole10",
+     "verdict": "UNSAT",
+     "via": "benchmarks/competition-suites/dense-solver-public/cnf-orig/hole10.cnf.xz",
+     "identical_bytes": false,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "0.83 ms",
+      "ms": 0.83,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "1,268.85 ms",
+      "ms": 1268.85,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": ">5 s",
+      "ms": null,
+      "timeout_ms": 5000.0
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/php_13_12.cnf",
+   "family": "shortcut-tier1-php",
+   "declared": "UNSAT",
+   "duplicates": [
+    {
+     "source": "SAT-benchmarks",
+     "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/hole12.cnf.xz",
+     "identical_bytes": false
+    },
+    {
+     "source": "SAT-benchmarks",
+     "path": "benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/php_13_12.cnf.xz",
+     "identical_bytes": true
+    }
+   ],
+   "cells": [
+    {
+     "collection": "competition-suites/sat-shortcut-challenge-tier1",
+     "readme": "benchmarks/competition-suites/sat-shortcut-challenge-tier1/README.md",
+     "readme_sha256": "33c5f5590e15ce3a0b963954b028b93543fe639cc29c1263ae2a0065c607df50",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "php_13_12",
+     "verdict": "UNSAT",
+     "via": "benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/php_13_12.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "0.69 ms",
+      "ms": 0.69,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": ">300 s",
+      "ms": null,
+      "timeout_ms": 300000.0
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": ">300 s",
+      "ms": null,
+      "timeout_ms": 300000.0
+     }
+    },
+    {
+     "collection": "combinatorial/aloul-dac02-bench",
+     "readme": "benchmarks/combinatorial/aloul-dac02-bench/README.md",
+     "readme_sha256": "6c164b520fb2173143ebb20b76e9d5d477b8cf9a2386c8d1c1a9119c2545e5ab",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "hole12",
+     "verdict": "UNSAT",
+     "via": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/hole12.cnf.xz",
+     "identical_bytes": false,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "1.72 ms",
+      "ms": 1.72,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": ">5 s",
+      "ms": null,
+      "timeout_ms": 5000.0
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": ">5 s",
+      "ms": null,
+      "timeout_ms": 5000.0
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/php_8_7.cnf",
+   "family": "shortcut-tier1-php",
+   "declared": "UNSAT",
+   "duplicates": [
+    {
+     "source": "SAT-benchmarks",
+     "path": "benchmarks/combinatorial/satlib-dimacs-phole/cnf-orig/hole7.cnf.xz",
+     "identical_bytes": false
+    },
+    {
+     "source": "SAT-benchmarks",
+     "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/hole7.cnf.xz",
+     "identical_bytes": false
+    },
+    {
+     "source": "SAT-benchmarks",
+     "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/hole7.cnf.xz",
+     "identical_bytes": false
+    },
+    {
+     "source": "SAT-benchmarks",
+     "path": "benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/php_8_7.cnf.xz",
+     "identical_bytes": true
+    }
+   ],
+   "cells": [
+    {
+     "collection": "competition-suites/sat-shortcut-challenge-tier1",
+     "readme": "benchmarks/competition-suites/sat-shortcut-challenge-tier1/README.md",
+     "readme_sha256": "33c5f5590e15ce3a0b963954b028b93543fe639cc29c1263ae2a0065c607df50",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "php_8_7",
+     "verdict": "UNSAT",
+     "via": "benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/php_8_7.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "0.64 ms",
+      "ms": 0.64,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "51.06 ms",
+      "ms": 51.06,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": "42.37 ms",
+      "ms": 42.37,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     }
+    },
+    {
+     "collection": "combinatorial/satlib-dimacs-phole",
+     "readme": "benchmarks/combinatorial/satlib-dimacs-phole/README.md",
+     "readme_sha256": "846ba27cedb04299faee04e0fcb7b82bcf2368450ace03ab096da1d362dc9cd1",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "hole7",
+     "verdict": "UNSAT",
+     "via": "benchmarks/combinatorial/satlib-dimacs-phole/cnf-orig/hole7.cnf.xz",
+     "identical_bytes": false,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "0.61 ms",
+      "ms": 0.61,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "10.36 ms",
+      "ms": 10.36,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": "28.14 ms",
+      "ms": 28.14,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     }
+    },
+    {
+     "collection": "combinatorial/aloul-dac02-bench",
+     "readme": "benchmarks/combinatorial/aloul-dac02-bench/README.md",
+     "readme_sha256": "6c164b520fb2173143ebb20b76e9d5d477b8cf9a2386c8d1c1a9119c2545e5ab",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "hole7",
+     "verdict": "UNSAT",
+     "via": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/hole7.cnf.xz",
+     "identical_bytes": false,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "1.76 ms",
+      "ms": 1.76,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "15.09 ms",
+      "ms": 15.09,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": "27.57 ms",
+      "ms": 27.57,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     }
+    },
+    {
+     "collection": "competition-suites/dense-solver-public",
+     "readme": "benchmarks/competition-suites/dense-solver-public/README.md",
+     "readme_sha256": "696717da07a2478cfcf7935183c53ff196ccfb3c0fec7f0895995bf6706bf785",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "hole7",
+     "verdict": "UNSAT",
+     "via": "benchmarks/competition-suites/dense-solver-public/cnf-orig/hole7.cnf.xz",
+     "identical_bytes": false,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "0.79 ms",
+      "ms": 0.79,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "10.26 ms",
+      "ms": 10.26,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": "28.95 ms",
+      "ms": 28.95,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/php_9_8.cnf",
+   "family": "shortcut-tier1-php",
+   "declared": "UNSAT",
+   "duplicates": [
+    {
+     "source": "SAT-benchmarks",
+     "path": "benchmarks/combinatorial/satlib-dimacs-phole/cnf-orig/hole8.cnf.xz",
+     "identical_bytes": false
+    },
+    {
+     "source": "SAT-benchmarks",
+     "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/hole8.cnf.xz",
+     "identical_bytes": false
+    },
+    {
+     "source": "SAT-benchmarks",
+     "path": "benchmarks/combinatorial/dense-solver-synthetic-php/cnf-orig/php9x8-pairwise.cnf.xz",
+     "identical_bytes": true
+    },
+    {
+     "source": "SAT-benchmarks",
+     "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/hole8.cnf.xz",
+     "identical_bytes": false
+    },
+    {
+     "source": "SAT-benchmarks",
+     "path": "benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/php_9_8.cnf.xz",
+     "identical_bytes": true
+    }
+   ],
+   "cells": [
+    {
+     "collection": "combinatorial/dense-solver-synthetic-php",
+     "readme": "benchmarks/combinatorial/dense-solver-synthetic-php/README.md",
+     "readme_sha256": "9b150d9de037a5a351103cebefbf081f6cbbd01e0948a854cf288df0101fdb49",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "php9x8-pairwise",
+     "verdict": "UNSAT",
+     "via": "benchmarks/combinatorial/dense-solver-synthetic-php/cnf-orig/php9x8-pairwise.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "0.62 ms",
+      "ms": 0.62,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "65.15 ms",
+      "ms": 65.15,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": "280.57 ms",
+      "ms": 280.57,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     }
+    },
+    {
+     "collection": "competition-suites/sat-shortcut-challenge-tier1",
+     "readme": "benchmarks/competition-suites/sat-shortcut-challenge-tier1/README.md",
+     "readme_sha256": "33c5f5590e15ce3a0b963954b028b93543fe639cc29c1263ae2a0065c607df50",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "php_9_8",
+     "verdict": "UNSAT",
+     "via": "benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/php_9_8.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "0.65 ms",
+      "ms": 0.65,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "119.04 ms",
+      "ms": 119.04,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": "357.90 ms",
+      "ms": 357.9,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     }
+    },
+    {
+     "collection": "combinatorial/satlib-dimacs-phole",
+     "readme": "benchmarks/combinatorial/satlib-dimacs-phole/README.md",
+     "readme_sha256": "846ba27cedb04299faee04e0fcb7b82bcf2368450ace03ab096da1d362dc9cd1",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "hole8",
+     "verdict": "UNSAT",
+     "via": "benchmarks/combinatorial/satlib-dimacs-phole/cnf-orig/hole8.cnf.xz",
+     "identical_bytes": false,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "0.61 ms",
+      "ms": 0.61,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "46.83 ms",
+      "ms": 46.83,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": "266.52 ms",
+      "ms": 266.52,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     }
+    },
+    {
+     "collection": "combinatorial/aloul-dac02-bench",
+     "readme": "benchmarks/combinatorial/aloul-dac02-bench/README.md",
+     "readme_sha256": "6c164b520fb2173143ebb20b76e9d5d477b8cf9a2386c8d1c1a9119c2545e5ab",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "hole8",
+     "verdict": "UNSAT",
+     "via": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/hole8.cnf.xz",
+     "identical_bytes": false,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "1.65 ms",
+      "ms": 1.65,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "67.06 ms",
+      "ms": 67.06,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": "273.31 ms",
+      "ms": 273.31,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     }
+    },
+    {
+     "collection": "competition-suites/dense-solver-public",
+     "readme": "benchmarks/competition-suites/dense-solver-public/README.md",
+     "readme_sha256": "696717da07a2478cfcf7935183c53ff196ccfb3c0fec7f0895995bf6706bf785",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "hole8",
+     "verdict": "UNSAT",
+     "via": "benchmarks/competition-suites/dense-solver-public/cnf-orig/hole8.cnf.xz",
+     "identical_bytes": false,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "0.81 ms",
+      "ms": 0.81,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "46.59 ms",
+      "ms": 46.59,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": "267.08 ms",
+      "ms": 267.08,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/tseitin_n100_sat.cnf",
+   "family": "shortcut-tier1-tseitin",
+   "declared": "SAT",
+   "duplicates": [
+    {
+     "source": "SAT-benchmarks",
+     "path": "benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/tseitin_n100_sat.cnf.xz",
+     "identical_bytes": true
+    }
+   ],
+   "cells": [
+    {
+     "collection": "competition-suites/sat-shortcut-challenge-tier1",
+     "readme": "benchmarks/competition-suites/sat-shortcut-challenge-tier1/README.md",
+     "readme_sha256": "33c5f5590e15ce3a0b963954b028b93543fe639cc29c1263ae2a0065c607df50",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "tseitin_n100_sat",
+     "verdict": "SAT",
+     "via": "benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/tseitin_n100_sat.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "0.74 ms",
+      "ms": 0.74,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "6.15 ms",
+      "ms": 6.15,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": "10.65 ms",
+      "ms": 10.65,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/tseitin_n100_unsat.cnf",
+   "family": "shortcut-tier1-tseitin",
+   "declared": "UNSAT",
+   "duplicates": [
+    {
+     "source": "SAT-benchmarks",
+     "path": "benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/tseitin_n100_unsat.cnf.xz",
+     "identical_bytes": true
+    }
+   ],
+   "cells": [
+    {
+     "collection": "competition-suites/sat-shortcut-challenge-tier1",
+     "readme": "benchmarks/competition-suites/sat-shortcut-challenge-tier1/README.md",
+     "readme_sha256": "33c5f5590e15ce3a0b963954b028b93543fe639cc29c1263ae2a0065c607df50",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "tseitin_n100_unsat",
+     "verdict": "UNSAT",
+     "via": "benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/tseitin_n100_unsat.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "0.69 ms",
+      "ms": 0.69,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "23.41 s",
+      "ms": 23410.0,
+      "timeout_ms": null,
+      "resolution_ms": 10.0
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": "271.99 s",
+      "ms": 271990.0,
+      "timeout_ms": null,
+      "resolution_ms": 10.0
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/tseitin_n200_sat.cnf",
+   "family": "shortcut-tier1-tseitin",
+   "declared": "SAT",
+   "duplicates": [
+    {
+     "source": "SAT-benchmarks",
+     "path": "benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/tseitin_n200_sat.cnf.xz",
+     "identical_bytes": true
+    }
+   ],
+   "cells": [
+    {
+     "collection": "competition-suites/sat-shortcut-challenge-tier1",
+     "readme": "benchmarks/competition-suites/sat-shortcut-challenge-tier1/README.md",
+     "readme_sha256": "33c5f5590e15ce3a0b963954b028b93543fe639cc29c1263ae2a0065c607df50",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "tseitin_n200_sat",
+     "verdict": "SAT",
+     "via": "benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/tseitin_n200_sat.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "0.77 ms",
+      "ms": 0.77,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "5.86 ms",
+      "ms": 5.86,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": "9.05 ms",
+      "ms": 9.05,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/tseitin_n200_unsat.cnf",
+   "family": "shortcut-tier1-tseitin",
+   "declared": "UNSAT",
+   "duplicates": [
+    {
+     "source": "SAT-benchmarks",
+     "path": "benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/tseitin_n200_unsat.cnf.xz",
+     "identical_bytes": true
+    }
+   ],
+   "cells": [
+    {
+     "collection": "competition-suites/sat-shortcut-challenge-tier1",
+     "readme": "benchmarks/competition-suites/sat-shortcut-challenge-tier1/README.md",
+     "readme_sha256": "33c5f5590e15ce3a0b963954b028b93543fe639cc29c1263ae2a0065c607df50",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "tseitin_n200_unsat",
+     "verdict": "UNSAT",
+     "via": "benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/tseitin_n200_unsat.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "0.71 ms",
+      "ms": 0.71,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": ">300 s",
+      "ms": null,
+      "timeout_ms": 300000.0
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": ">300 s",
+      "ms": null,
+      "timeout_ms": 300000.0
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/tseitin_n20_unsat.cnf",
+   "family": "shortcut-tier1-tseitin",
+   "declared": "UNSAT",
+   "duplicates": [
+    {
+     "source": "SAT-benchmarks",
+     "path": "benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/tseitin_n20_unsat.cnf.xz",
+     "identical_bytes": true
+    }
+   ],
+   "cells": [
+    {
+     "collection": "competition-suites/sat-shortcut-challenge-tier1",
+     "readme": "benchmarks/competition-suites/sat-shortcut-challenge-tier1/README.md",
+     "readme_sha256": "33c5f5590e15ce3a0b963954b028b93543fe639cc29c1263ae2a0065c607df50",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "tseitin_n20_unsat",
+     "verdict": "UNSAT",
+     "via": "benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/tseitin_n20_unsat.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "0.65 ms",
+      "ms": 0.65,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "3.44 ms",
+      "ms": 3.44,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": "7.97 ms",
+      "ms": 7.97,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/tseitin_n30_unsat.cnf",
+   "family": "shortcut-tier1-tseitin",
+   "declared": "UNSAT",
+   "duplicates": [
+    {
+     "source": "SAT-benchmarks",
+     "path": "benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/tseitin_n30_unsat.cnf.xz",
+     "identical_bytes": true
+    }
+   ],
+   "cells": [
+    {
+     "collection": "competition-suites/sat-shortcut-challenge-tier1",
+     "readme": "benchmarks/competition-suites/sat-shortcut-challenge-tier1/README.md",
+     "readme_sha256": "33c5f5590e15ce3a0b963954b028b93543fe639cc29c1263ae2a0065c607df50",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "tseitin_n30_unsat",
+     "verdict": "UNSAT",
+     "via": "benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/tseitin_n30_unsat.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "0.65 ms",
+      "ms": 0.65,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "10.78 ms",
+      "ms": 10.78,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": "15.61 ms",
+      "ms": 15.61,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/tseitin_n40_sat.cnf",
+   "family": "shortcut-tier1-tseitin",
+   "declared": "SAT",
+   "duplicates": [
+    {
+     "source": "SAT-benchmarks",
+     "path": "benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/tseitin_n40_sat.cnf.xz",
+     "identical_bytes": true
+    }
+   ],
+   "cells": [
+    {
+     "collection": "competition-suites/sat-shortcut-challenge-tier1",
+     "readme": "benchmarks/competition-suites/sat-shortcut-challenge-tier1/README.md",
+     "readme_sha256": "33c5f5590e15ce3a0b963954b028b93543fe639cc29c1263ae2a0065c607df50",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "tseitin_n40_sat",
+     "verdict": "SAT",
+     "via": "benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/tseitin_n40_sat.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "0.69 ms",
+      "ms": 0.69,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "2.94 ms",
+      "ms": 2.94,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": "10.21 ms",
+      "ms": 10.21,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/tseitin_n40_unsat.cnf",
+   "family": "shortcut-tier1-tseitin",
+   "declared": "UNSAT",
+   "duplicates": [
+    {
+     "source": "SAT-benchmarks",
+     "path": "benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/tseitin_n40_unsat.cnf.xz",
+     "identical_bytes": true
+    }
+   ],
+   "cells": [
+    {
+     "collection": "competition-suites/sat-shortcut-challenge-tier1",
+     "readme": "benchmarks/competition-suites/sat-shortcut-challenge-tier1/README.md",
+     "readme_sha256": "33c5f5590e15ce3a0b963954b028b93543fe639cc29c1263ae2a0065c607df50",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "tseitin_n40_unsat",
+     "verdict": "UNSAT",
+     "via": "benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/tseitin_n40_unsat.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "0.66 ms",
+      "ms": 0.66,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "40.08 ms",
+      "ms": 40.08,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": "47.25 ms",
+      "ms": 47.25,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/tseitin_n60_unsat.cnf",
+   "family": "shortcut-tier1-tseitin",
+   "declared": "UNSAT",
+   "duplicates": [
+    {
+     "source": "SAT-benchmarks",
+     "path": "benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/tseitin_n60_unsat.cnf.xz",
+     "identical_bytes": true
+    }
+   ],
+   "cells": [
+    {
+     "collection": "competition-suites/sat-shortcut-challenge-tier1",
+     "readme": "benchmarks/competition-suites/sat-shortcut-challenge-tier1/README.md",
+     "readme_sha256": "33c5f5590e15ce3a0b963954b028b93543fe639cc29c1263ae2a0065c607df50",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "tseitin_n60_unsat",
+     "verdict": "UNSAT",
+     "via": "benchmarks/competition-suites/sat-shortcut-challenge-tier1/cnf-orig/tseitin_n60_unsat.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "0.67 ms",
+      "ms": 0.67,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "307.68 ms",
+      "ms": 307.68,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": "517.35 ms",
+      "ms": 517.35,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/algebraic/f2-frobenius-circulants/cnf-converted/f2_frobenius_n1024.cnf.xz",
+   "family": "f2-frobenius-circulants",
+   "declared": "SAT",
+   "duplicates": [],
+   "cells": [
+    {
+     "collection": "algebraic/f2-frobenius-circulants",
+     "readme": "benchmarks/algebraic/f2-frobenius-circulants/README.md",
+     "readme_sha256": "491ab699c3ce3feeda09356b238e84c2cf0e6f5cd0fdb24873dcd6e74ecea270",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "f2_frobenius_n1024",
+     "verdict": null,
+     "via": "benchmarks/algebraic/f2-frobenius-circulants/cnf-converted/f2_frobenius_n1024.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "0.80 ms",
+      "ms": 0.8,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "2,923.48 ms",
+      "ms": 2923.48,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": "13,775.17 ms",
+      "ms": 13775.17,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/algebraic/f2-frobenius-circulants/cnf-converted/f2_frobenius_n1024_unsat.cnf.xz",
+   "family": "f2-frobenius-circulants",
+   "declared": "UNSAT",
+   "duplicates": [],
+   "cells": [
+    {
+     "collection": "algebraic/f2-frobenius-circulants",
+     "readme": "benchmarks/algebraic/f2-frobenius-circulants/README.md",
+     "readme_sha256": "491ab699c3ce3feeda09356b238e84c2cf0e6f5cd0fdb24873dcd6e74ecea270",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "f2_frobenius_n1024_unsat",
+     "verdict": null,
+     "via": "benchmarks/algebraic/f2-frobenius-circulants/cnf-converted/f2_frobenius_n1024_unsat.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "0.85 ms",
+      "ms": 0.85,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "928.70 ms",
+      "ms": 928.7,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": ">30 s",
+      "ms": null,
+      "timeout_ms": 30000.0
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/algebraic/f2-frobenius-circulants/cnf-converted/f2_frobenius_n256.cnf.xz",
+   "family": "f2-frobenius-circulants",
+   "declared": "SAT",
+   "duplicates": [],
+   "cells": [
+    {
+     "collection": "algebraic/f2-frobenius-circulants",
+     "readme": "benchmarks/algebraic/f2-frobenius-circulants/README.md",
+     "readme_sha256": "491ab699c3ce3feeda09356b238e84c2cf0e6f5cd0fdb24873dcd6e74ecea270",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "f2_frobenius_n256",
+     "verdict": null,
+     "via": "benchmarks/algebraic/f2-frobenius-circulants/cnf-converted/f2_frobenius_n256.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "0.68 ms",
+      "ms": 0.68,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "156.50 ms",
+      "ms": 156.5,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": "388.02 ms",
+      "ms": 388.02,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/algebraic/f2-frobenius-circulants/cnf-converted/f2_frobenius_n256_unsat.cnf.xz",
+   "family": "f2-frobenius-circulants",
+   "declared": "UNSAT",
+   "duplicates": [],
+   "cells": [
+    {
+     "collection": "algebraic/f2-frobenius-circulants",
+     "readme": "benchmarks/algebraic/f2-frobenius-circulants/README.md",
+     "readme_sha256": "491ab699c3ce3feeda09356b238e84c2cf0e6f5cd0fdb24873dcd6e74ecea270",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "f2_frobenius_n256_unsat",
+     "verdict": null,
+     "via": "benchmarks/algebraic/f2-frobenius-circulants/cnf-converted/f2_frobenius_n256_unsat.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "0.69 ms",
+      "ms": 0.69,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "62.87 ms",
+      "ms": 62.87,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": "75.75 ms",
+      "ms": 75.75,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/algebraic/f2-frobenius-circulants/cnf-converted/f2_frobenius_n4096.cnf.xz",
+   "family": "f2-frobenius-circulants",
+   "declared": "SAT",
+   "duplicates": [],
+   "cells": [
+    {
+     "collection": "algebraic/f2-frobenius-circulants",
+     "readme": "benchmarks/algebraic/f2-frobenius-circulants/README.md",
+     "readme_sha256": "491ab699c3ce3feeda09356b238e84c2cf0e6f5cd0fdb24873dcd6e74ecea270",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "f2_frobenius_n4096",
+     "verdict": null,
+     "via": "benchmarks/algebraic/f2-frobenius-circulants/cnf-converted/f2_frobenius_n4096.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "1.35 ms",
+      "ms": 1.35,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "364,047.66 ms",
+      "ms": 364047.66,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": "210,776.92 ms",
+      "ms": 210776.92,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/algebraic/f2-frobenius-circulants/cnf-converted/f2_frobenius_n64.cnf.xz",
+   "family": "f2-frobenius-circulants",
+   "declared": "SAT",
+   "duplicates": [],
+   "cells": [
+    {
+     "collection": "algebraic/f2-frobenius-circulants",
+     "readme": "benchmarks/algebraic/f2-frobenius-circulants/README.md",
+     "readme_sha256": "491ab699c3ce3feeda09356b238e84c2cf0e6f5cd0fdb24873dcd6e74ecea270",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "f2_frobenius_n64",
+     "verdict": null,
+     "via": "benchmarks/algebraic/f2-frobenius-circulants/cnf-converted/f2_frobenius_n64.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "0.62 ms",
+      "ms": 0.62,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "2.68 ms",
+      "ms": 2.68,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": "2.91 ms",
+      "ms": 2.91,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/algebraic/pretolani-pret/cnf-orig/pret150_25.cnf.xz",
+   "family": "pretolani-pret",
+   "declared": "UNSAT",
+   "duplicates": [],
+   "cells": [],
+   "compared": null
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/algebraic/pretolani-pret/cnf-orig/pret150_40.cnf.xz",
+   "family": "pretolani-pret",
+   "declared": "UNSAT",
+   "duplicates": [],
+   "cells": [],
+   "compared": null
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/algebraic/pretolani-pret/cnf-orig/pret150_60.cnf.xz",
+   "family": "pretolani-pret",
+   "declared": "UNSAT",
+   "duplicates": [],
+   "cells": [],
+   "compared": null
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/algebraic/pretolani-pret/cnf-orig/pret150_75.cnf.xz",
+   "family": "pretolani-pret",
+   "declared": "UNSAT",
+   "duplicates": [],
+   "cells": [],
+   "compared": null
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/algebraic/pretolani-pret/cnf-orig/pret60_25.cnf.xz",
+   "family": "pretolani-pret",
+   "declared": "UNSAT",
+   "duplicates": [],
+   "cells": [],
+   "compared": null
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/algebraic/pretolani-pret/cnf-orig/pret60_40.cnf.xz",
+   "family": "pretolani-pret",
+   "declared": "UNSAT",
+   "duplicates": [],
+   "cells": [],
+   "compared": null
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/algebraic/pretolani-pret/cnf-orig/pret60_60.cnf.xz",
+   "family": "pretolani-pret",
+   "declared": "UNSAT",
+   "duplicates": [],
+   "cells": [],
+   "compared": null
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/algebraic/pretolani-pret/cnf-orig/pret60_75.cnf.xz",
+   "family": "pretolani-pret",
+   "declared": "UNSAT",
+   "duplicates": [],
+   "cells": [],
+   "compared": null
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/algebraic/tseitin-expanders/cnf-converted/tseitin_exp_n120.cnf.xz",
+   "family": "tseitin-expanders",
+   "declared": "UNSAT",
+   "duplicates": [],
+   "cells": [
+    {
+     "collection": "algebraic/tseitin-expanders",
+     "readme": "benchmarks/algebraic/tseitin-expanders/README.md",
+     "readme_sha256": "15abb105f26a8b698a7cfdfddbcca9ee9f74e40f8fb1f5d49c2427014f9beea3",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "tseitin_exp_n120",
+     "verdict": null,
+     "via": "benchmarks/algebraic/tseitin-expanders/cnf-converted/tseitin_exp_n120.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "0.64 ms",
+      "ms": 0.64,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": ">5,000 s (T/O)",
+      "ms": null,
+      "timeout_ms": 5000000.0
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": ">5,000 s (T/O)",
+      "ms": null,
+      "timeout_ms": 5000000.0
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/algebraic/tseitin-expanders/cnf-converted/tseitin_exp_n300.cnf.xz",
+   "family": "tseitin-expanders",
+   "declared": "UNSAT",
+   "duplicates": [],
+   "cells": [
+    {
+     "collection": "algebraic/tseitin-expanders",
+     "readme": "benchmarks/algebraic/tseitin-expanders/README.md",
+     "readme_sha256": "15abb105f26a8b698a7cfdfddbcca9ee9f74e40f8fb1f5d49c2427014f9beea3",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "tseitin_exp_n300",
+     "verdict": null,
+     "via": "benchmarks/algebraic/tseitin-expanders/cnf-converted/tseitin_exp_n300.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "0.66 ms",
+      "ms": 0.66,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": ">5,000 s (T/O)",
+      "ms": null,
+      "timeout_ms": 5000000.0
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": ">5,000 s (T/O)",
+      "ms": null,
+      "timeout_ms": 5000000.0
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/algebraic/tseitin-expanders/cnf-converted/tseitin_exp_n60.cnf.xz",
+   "family": "tseitin-expanders",
+   "declared": "UNSAT",
+   "duplicates": [],
+   "cells": [
+    {
+     "collection": "algebraic/tseitin-expanders",
+     "readme": "benchmarks/algebraic/tseitin-expanders/README.md",
+     "readme_sha256": "15abb105f26a8b698a7cfdfddbcca9ee9f74e40f8fb1f5d49c2427014f9beea3",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "tseitin_exp_n60",
+     "verdict": null,
+     "via": "benchmarks/algebraic/tseitin-expanders/cnf-converted/tseitin_exp_n60.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "0.60 ms",
+      "ms": 0.6,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "58.59 ms",
+      "ms": 58.59,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": "546.39 ms",
+      "ms": 546.39,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/algebraic/tseitin-expanders/cnf-converted/tseitin_prism_n400.cnf.xz",
+   "family": "tseitin-expanders",
+   "declared": "UNSAT",
+   "duplicates": [],
+   "cells": [
+    {
+     "collection": "algebraic/tseitin-expanders",
+     "readme": "benchmarks/algebraic/tseitin-expanders/README.md",
+     "readme_sha256": "15abb105f26a8b698a7cfdfddbcca9ee9f74e40f8fb1f5d49c2427014f9beea3",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "tseitin_prism_n400",
+     "verdict": null,
+     "via": "benchmarks/algebraic/tseitin-expanders/cnf-converted/tseitin_prism_n400.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "0.68 ms",
+      "ms": 0.68,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "13.60 ms",
+      "ms": 13.6,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": "9.56 ms",
+      "ms": 9.56,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/circuits-hardware/vlsat-2/cnf-orig/vlsat2_1022_14955.cnf.xz",
+   "family": "vlsat-2",
+   "declared": "UNSAT",
+   "duplicates": [],
+   "cells": [
+    {
+     "collection": "circuits-hardware/vlsat-2",
+     "readme": "benchmarks/circuits-hardware/vlsat-2/README.md",
+     "readme_sha256": "feb39cfffdf4b0dae3e8d80c8634cc7da5de01f169408a8bbfbbce3110765748",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "vlsat2_1022_14955",
+     "verdict": "UNSAT",
+     "via": "benchmarks/circuits-hardware/vlsat-2/cnf-orig/vlsat2_1022_14955.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "3.52 ms",
+      "ms": 3.52,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "2,513.63 ms",
+      "ms": 2513.63,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": ">5 s",
+      "ms": null,
+      "timeout_ms": 5000.0
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/circuits-hardware/vlsat-2/cnf-orig/vlsat2_1125_15795.cnf.xz",
+   "family": "vlsat-2",
+   "declared": "UNSAT",
+   "duplicates": [],
+   "cells": [
+    {
+     "collection": "circuits-hardware/vlsat-2",
+     "readme": "benchmarks/circuits-hardware/vlsat-2/README.md",
+     "readme_sha256": "feb39cfffdf4b0dae3e8d80c8634cc7da5de01f169408a8bbfbbce3110765748",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "vlsat2_1125_15795",
+     "verdict": "UNSAT",
+     "via": "benchmarks/circuits-hardware/vlsat-2/cnf-orig/vlsat2_1125_15795.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "3.74 ms",
+      "ms": 3.74,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": ">5 s",
+      "ms": null,
+      "timeout_ms": 5000.0
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": ">5 s",
+      "ms": null,
+      "timeout_ms": 5000.0
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/circuits-hardware/vlsat-2/cnf-orig/vlsat2_544_8738.cnf.xz",
+   "family": "vlsat-2",
+   "declared": "UNSAT",
+   "duplicates": [],
+   "cells": [
+    {
+     "collection": "circuits-hardware/vlsat-2",
+     "readme": "benchmarks/circuits-hardware/vlsat-2/README.md",
+     "readme_sha256": "feb39cfffdf4b0dae3e8d80c8634cc7da5de01f169408a8bbfbbce3110765748",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "vlsat2_544_8738",
+     "verdict": "UNSAT",
+     "via": "benchmarks/circuits-hardware/vlsat-2/cnf-orig/vlsat2_544_8738.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "1.07 ms",
+      "ms": 1.07,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": ">5 s",
+      "ms": null,
+      "timeout_ms": 5000.0
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": ">5 s",
+      "ms": null,
+      "timeout_ms": 5000.0
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/circuits-hardware/vlsat-2/cnf-orig/vlsat2_600_11440.cnf.xz",
+   "family": "vlsat-2",
+   "declared": "UNSAT",
+   "duplicates": [],
+   "cells": [
+    {
+     "collection": "circuits-hardware/vlsat-2",
+     "readme": "benchmarks/circuits-hardware/vlsat-2/README.md",
+     "readme_sha256": "feb39cfffdf4b0dae3e8d80c8634cc7da5de01f169408a8bbfbbce3110765748",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "vlsat2_600_11440",
+     "verdict": "UNSAT",
+     "via": "benchmarks/circuits-hardware/vlsat-2/cnf-orig/vlsat2_600_11440.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "1.24 ms",
+      "ms": 1.24,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": ">5 s",
+      "ms": null,
+      "timeout_ms": 5000.0
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": ">5 s",
+      "ms": null,
+      "timeout_ms": 5000.0
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/circuits-hardware/vlsat-2/cnf-orig/vlsat2_684_13953.cnf.xz",
+   "family": "vlsat-2",
+   "declared": "UNSAT",
+   "duplicates": [],
+   "cells": [
+    {
+     "collection": "circuits-hardware/vlsat-2",
+     "readme": "benchmarks/circuits-hardware/vlsat-2/README.md",
+     "readme_sha256": "feb39cfffdf4b0dae3e8d80c8634cc7da5de01f169408a8bbfbbce3110765748",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "vlsat2_684_13953",
+     "verdict": "UNSAT",
+     "via": "benchmarks/circuits-hardware/vlsat-2/cnf-orig/vlsat2_684_13953.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "2.66 ms",
+      "ms": 2.66,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "869.17 ms",
+      "ms": 869.17,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": ">5 s",
+      "ms": null,
+      "timeout_ms": 5000.0
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/circuits-hardware/vlsat-2/cnf-orig/vlsat2_684_9417.cnf.xz",
+   "family": "vlsat-2",
+   "declared": "UNSAT",
+   "duplicates": [],
+   "cells": [
+    {
+     "collection": "circuits-hardware/vlsat-2",
+     "readme": "benchmarks/circuits-hardware/vlsat-2/README.md",
+     "readme_sha256": "feb39cfffdf4b0dae3e8d80c8634cc7da5de01f169408a8bbfbbce3110765748",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "vlsat2_684_9417",
+     "verdict": "UNSAT",
+     "via": "benchmarks/circuits-hardware/vlsat-2/cnf-orig/vlsat2_684_9417.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "2.44 ms",
+      "ms": 2.44,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "807.75 ms",
+      "ms": 807.75,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": ">5 s",
+      "ms": null,
+      "timeout_ms": 5000.0
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/circuits-hardware/vlsat-2/cnf-orig/vlsat2_708_10259.cnf.xz",
+   "family": "vlsat-2",
+   "declared": "UNSAT",
+   "duplicates": [],
+   "cells": [
+    {
+     "collection": "circuits-hardware/vlsat-2",
+     "readme": "benchmarks/circuits-hardware/vlsat-2/README.md",
+     "readme_sha256": "feb39cfffdf4b0dae3e8d80c8634cc7da5de01f169408a8bbfbbce3110765748",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "vlsat2_708_10259",
+     "verdict": "UNSAT",
+     "via": "benchmarks/circuits-hardware/vlsat-2/cnf-orig/vlsat2_708_10259.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "2.57 ms",
+      "ms": 2.57,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "652.52 ms",
+      "ms": 652.52,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": ">5 s",
+      "ms": null,
+      "timeout_ms": 5000.0
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/circuits-hardware/vlsat-2/cnf-orig/vlsat2_736_11022.cnf.xz",
+   "family": "vlsat-2",
+   "declared": "UNSAT",
+   "duplicates": [],
+   "cells": [
+    {
+     "collection": "circuits-hardware/vlsat-2",
+     "readme": "benchmarks/circuits-hardware/vlsat-2/README.md",
+     "readme_sha256": "feb39cfffdf4b0dae3e8d80c8634cc7da5de01f169408a8bbfbbce3110765748",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "vlsat2_736_11022",
+     "verdict": "UNSAT",
+     "via": "benchmarks/circuits-hardware/vlsat-2/cnf-orig/vlsat2_736_11022.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "1.22 ms",
+      "ms": 1.22,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": ">5 s",
+      "ms": null,
+      "timeout_ms": 5000.0
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": ">5 s",
+      "ms": null,
+      "timeout_ms": 5000.0
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/circuits-hardware/vlsat-2/cnf-orig/vlsat2_798_17543.cnf.xz",
+   "family": "vlsat-2",
+   "declared": "UNSAT",
+   "duplicates": [],
+   "cells": [
+    {
+     "collection": "circuits-hardware/vlsat-2",
+     "readme": "benchmarks/circuits-hardware/vlsat-2/README.md",
+     "readme_sha256": "feb39cfffdf4b0dae3e8d80c8634cc7da5de01f169408a8bbfbbce3110765748",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "vlsat2_798_17543",
+     "verdict": "UNSAT",
+     "via": "benchmarks/circuits-hardware/vlsat-2/cnf-orig/vlsat2_798_17543.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "3.22 ms",
+      "ms": 3.22,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": ">5 s",
+      "ms": null,
+      "timeout_ms": 5000.0
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": ">5 s",
+      "ms": null,
+      "timeout_ms": 5000.0
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/Urq3_5.cnf.xz",
+   "family": "aloul-dac02-bench",
+   "declared": "UNSAT",
+   "duplicates": [],
+   "cells": [
+    {
+     "collection": "combinatorial/aloul-dac02-bench",
+     "readme": "benchmarks/combinatorial/aloul-dac02-bench/README.md",
+     "readme_sha256": "6c164b520fb2173143ebb20b76e9d5d477b8cf9a2386c8d1c1a9119c2545e5ab",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "Urq3_5",
+     "verdict": "UNSAT",
+     "via": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/Urq3_5.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "3.12 ms",
+      "ms": 3.12,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": ">5 s",
+      "ms": null,
+      "timeout_ms": 5000.0
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": ">5 s",
+      "ms": null,
+      "timeout_ms": 5000.0
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/Urq4_5.cnf.xz",
+   "family": "aloul-dac02-bench",
+   "declared": "UNSAT",
+   "duplicates": [],
+   "cells": [
+    {
+     "collection": "combinatorial/aloul-dac02-bench",
+     "readme": "benchmarks/combinatorial/aloul-dac02-bench/README.md",
+     "readme_sha256": "6c164b520fb2173143ebb20b76e9d5d477b8cf9a2386c8d1c1a9119c2545e5ab",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "Urq4_5",
+     "verdict": "UNSAT",
+     "via": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/Urq4_5.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "3.14 ms",
+      "ms": 3.14,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": ">5 s",
+      "ms": null,
+      "timeout_ms": 5000.0
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": ">5 s",
+      "ms": null,
+      "timeout_ms": 5000.0
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/Urq5_5.cnf.xz",
+   "family": "aloul-dac02-bench",
+   "declared": "UNSAT",
+   "duplicates": [],
+   "cells": [
+    {
+     "collection": "combinatorial/aloul-dac02-bench",
+     "readme": "benchmarks/combinatorial/aloul-dac02-bench/README.md",
+     "readme_sha256": "6c164b520fb2173143ebb20b76e9d5d477b8cf9a2386c8d1c1a9119c2545e5ab",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "Urq5_5",
+     "verdict": "UNSAT",
+     "via": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/Urq5_5.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "2.58 ms",
+      "ms": 2.58,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": ">5 s",
+      "ms": null,
+      "timeout_ms": 5000.0
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": ">5 s",
+      "ms": null,
+      "timeout_ms": 5000.0
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/Urq6_5.cnf.xz",
+   "family": "aloul-dac02-bench",
+   "declared": "UNSAT",
+   "duplicates": [],
+   "cells": [
+    {
+     "collection": "combinatorial/aloul-dac02-bench",
+     "readme": "benchmarks/combinatorial/aloul-dac02-bench/README.md",
+     "readme_sha256": "6c164b520fb2173143ebb20b76e9d5d477b8cf9a2386c8d1c1a9119c2545e5ab",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "Urq6_5",
+     "verdict": "UNSAT",
+     "via": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/Urq6_5.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "2.36 ms",
+      "ms": 2.36,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": ">5 s",
+      "ms": null,
+      "timeout_ms": 5000.0
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": ">5 s",
+      "ms": null,
+      "timeout_ms": 5000.0
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/Urq7_5.cnf.xz",
+   "family": "aloul-dac02-bench",
+   "declared": "UNSAT",
+   "duplicates": [],
+   "cells": [
+    {
+     "collection": "combinatorial/aloul-dac02-bench",
+     "readme": "benchmarks/combinatorial/aloul-dac02-bench/README.md",
+     "readme_sha256": "6c164b520fb2173143ebb20b76e9d5d477b8cf9a2386c8d1c1a9119c2545e5ab",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "Urq7_5",
+     "verdict": "UNSAT",
+     "via": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/Urq7_5.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "2.69 ms",
+      "ms": 2.69,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": ">5 s",
+      "ms": null,
+      "timeout_ms": 5000.0
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": ">5 s",
+      "ms": null,
+      "timeout_ms": 5000.0
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/Urq8_5.cnf.xz",
+   "family": "aloul-dac02-bench",
+   "declared": "UNSAT",
+   "duplicates": [],
+   "cells": [
+    {
+     "collection": "combinatorial/aloul-dac02-bench",
+     "readme": "benchmarks/combinatorial/aloul-dac02-bench/README.md",
+     "readme_sha256": "6c164b520fb2173143ebb20b76e9d5d477b8cf9a2386c8d1c1a9119c2545e5ab",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "Urq8_5",
+     "verdict": "UNSAT",
+     "via": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/Urq8_5.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "2.63 ms",
+      "ms": 2.63,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": ">5 s",
+      "ms": null,
+      "timeout_ms": 5000.0
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": ">5 s",
+      "ms": null,
+      "timeout_ms": 5000.0
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/chnl10_11.cnf.xz",
+   "family": "aloul-dac02-bench",
+   "declared": "UNSAT",
+   "duplicates": [],
+   "cells": [
+    {
+     "collection": "combinatorial/aloul-dac02-bench",
+     "readme": "benchmarks/combinatorial/aloul-dac02-bench/README.md",
+     "readme_sha256": "6c164b520fb2173143ebb20b76e9d5d477b8cf9a2386c8d1c1a9119c2545e5ab",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "chnl10_11",
+     "verdict": "UNSAT",
+     "via": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/chnl10_11.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "2.12 ms",
+      "ms": 2.12,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "199.97 ms",
+      "ms": 199.97,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": ">5 s",
+      "ms": null,
+      "timeout_ms": 5000.0
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/chnl10_12.cnf.xz",
+   "family": "aloul-dac02-bench",
+   "declared": "UNSAT",
+   "duplicates": [],
+   "cells": [
+    {
+     "collection": "combinatorial/aloul-dac02-bench",
+     "readme": "benchmarks/combinatorial/aloul-dac02-bench/README.md",
+     "readme_sha256": "6c164b520fb2173143ebb20b76e9d5d477b8cf9a2386c8d1c1a9119c2545e5ab",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "chnl10_12",
+     "verdict": "UNSAT",
+     "via": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/chnl10_12.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "2.15 ms",
+      "ms": 2.15,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "528.05 ms",
+      "ms": 528.05,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": ">5 s",
+      "ms": null,
+      "timeout_ms": 5000.0
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/chnl10_13.cnf.xz",
+   "family": "aloul-dac02-bench",
+   "declared": "UNSAT",
+   "duplicates": [],
+   "cells": [
+    {
+     "collection": "combinatorial/aloul-dac02-bench",
+     "readme": "benchmarks/combinatorial/aloul-dac02-bench/README.md",
+     "readme_sha256": "6c164b520fb2173143ebb20b76e9d5d477b8cf9a2386c8d1c1a9119c2545e5ab",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "chnl10_13",
+     "verdict": "UNSAT",
+     "via": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/chnl10_13.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "2.87 ms",
+      "ms": 2.87,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "1,122.17 ms",
+      "ms": 1122.17,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": ">5 s",
+      "ms": null,
+      "timeout_ms": 5000.0
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/chnl11_12.cnf.xz",
+   "family": "aloul-dac02-bench",
+   "declared": "UNSAT",
+   "duplicates": [],
+   "cells": [
+    {
+     "collection": "combinatorial/aloul-dac02-bench",
+     "readme": "benchmarks/combinatorial/aloul-dac02-bench/README.md",
+     "readme_sha256": "6c164b520fb2173143ebb20b76e9d5d477b8cf9a2386c8d1c1a9119c2545e5ab",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "chnl11_12",
+     "verdict": "UNSAT",
+     "via": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/chnl11_12.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "1.87 ms",
+      "ms": 1.87,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "1,035.18 ms",
+      "ms": 1035.18,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": ">5 s",
+      "ms": null,
+      "timeout_ms": 5000.0
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/chnl11_13.cnf.xz",
+   "family": "aloul-dac02-bench",
+   "declared": "UNSAT",
+   "duplicates": [],
+   "cells": [
+    {
+     "collection": "combinatorial/aloul-dac02-bench",
+     "readme": "benchmarks/combinatorial/aloul-dac02-bench/README.md",
+     "readme_sha256": "6c164b520fb2173143ebb20b76e9d5d477b8cf9a2386c8d1c1a9119c2545e5ab",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "chnl11_13",
+     "verdict": "UNSAT",
+     "via": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/chnl11_13.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "1.79 ms",
+      "ms": 1.79,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "1,528.22 ms",
+      "ms": 1528.22,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": ">5 s",
+      "ms": null,
+      "timeout_ms": 5000.0
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/chnl11_20.cnf.xz",
+   "family": "aloul-dac02-bench",
+   "declared": "UNSAT",
+   "duplicates": [],
+   "cells": [
+    {
+     "collection": "combinatorial/aloul-dac02-bench",
+     "readme": "benchmarks/combinatorial/aloul-dac02-bench/README.md",
+     "readme_sha256": "6c164b520fb2173143ebb20b76e9d5d477b8cf9a2386c8d1c1a9119c2545e5ab",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "chnl11_20",
+     "verdict": "UNSAT",
+     "via": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/chnl11_20.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "2.31 ms",
+      "ms": 2.31,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "231.50 ms",
+      "ms": 231.5,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": ">5 s",
+      "ms": null,
+      "timeout_ms": 5000.0
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/hole11.cnf.xz",
+   "family": "aloul-dac02-bench",
+   "declared": "UNSAT",
+   "duplicates": [],
+   "cells": [
+    {
+     "collection": "combinatorial/aloul-dac02-bench",
+     "readme": "benchmarks/combinatorial/aloul-dac02-bench/README.md",
+     "readme_sha256": "6c164b520fb2173143ebb20b76e9d5d477b8cf9a2386c8d1c1a9119c2545e5ab",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "hole11",
+     "verdict": "UNSAT",
+     "via": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/hole11.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "1.73 ms",
+      "ms": 1.73,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": ">5 s",
+      "ms": null,
+      "timeout_ms": 5000.0
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": ">5 s",
+      "ms": null,
+      "timeout_ms": 5000.0
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/dense-solver-synthetic-php/cnf-orig/php31x30-pairwise.cnf.xz",
+   "family": "dense-solver-synthetic-php",
+   "declared": "UNSAT",
+   "duplicates": [],
+   "cells": [
+    {
+     "collection": "combinatorial/dense-solver-synthetic-php",
+     "readme": "benchmarks/combinatorial/dense-solver-synthetic-php/README.md",
+     "readme_sha256": "9b150d9de037a5a351103cebefbf081f6cbbd01e0948a854cf288df0101fdb49",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "php31x30-pairwise",
+     "verdict": "UNSAT",
+     "via": "benchmarks/combinatorial/dense-solver-synthetic-php/cnf-orig/php31x30-pairwise.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "0.97 ms",
+      "ms": 0.97,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": ">5 s",
+      "ms": null,
+      "timeout_ms": 5000.0
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": ">5 s",
+      "ms": null,
+      "timeout_ms": 5000.0
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/dense-solver-synthetic-php/cnf-orig/php65x64-pairwise.cnf.xz",
+   "family": "dense-solver-synthetic-php",
+   "declared": "UNSAT",
+   "duplicates": [],
+   "cells": [
+    {
+     "collection": "combinatorial/dense-solver-synthetic-php",
+     "readme": "benchmarks/combinatorial/dense-solver-synthetic-php/README.md",
+     "readme_sha256": "9b150d9de037a5a351103cebefbf081f6cbbd01e0948a854cf288df0101fdb49",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "php65x64-pairwise",
+     "verdict": "UNSAT",
+     "via": "benchmarks/combinatorial/dense-solver-synthetic-php/cnf-orig/php65x64-pairwise.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "3.98 ms",
+      "ms": 3.98,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": ">5 s",
+      "ms": null,
+      "timeout_ms": 5000.0
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": ">5 s",
+      "ms": null,
+      "timeout_ms": 5000.0
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/satlib-dimacs-phole/cnf-orig/hole6.cnf.xz",
+   "family": "satlib-dimacs-phole",
+   "declared": "UNSAT",
+   "duplicates": [
+    {
+     "source": "SAT-benchmarks",
+     "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/hole6.cnf.xz",
+     "identical_bytes": false
+    }
+   ],
+   "cells": [
+    {
+     "collection": "combinatorial/satlib-dimacs-phole",
+     "readme": "benchmarks/combinatorial/satlib-dimacs-phole/README.md",
+     "readme_sha256": "846ba27cedb04299faee04e0fcb7b82bcf2368450ace03ab096da1d362dc9cd1",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "hole6",
+     "verdict": "UNSAT",
+     "via": "benchmarks/combinatorial/satlib-dimacs-phole/cnf-orig/hole6.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "0.61 ms",
+      "ms": 0.61,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "3.84 ms",
+      "ms": 3.84,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": "5.38 ms",
+      "ms": 5.38,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     }
+    },
+    {
+     "collection": "competition-suites/dense-solver-public",
+     "readme": "benchmarks/competition-suites/dense-solver-public/README.md",
+     "readme_sha256": "696717da07a2478cfcf7935183c53ff196ccfb3c0fec7f0895995bf6706bf785",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "hole6",
+     "verdict": "UNSAT",
+     "via": "benchmarks/competition-suites/dense-solver-public/cnf-orig/hole6.cnf.xz",
+     "identical_bytes": false,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "0.79 ms",
+      "ms": 0.79,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "4.28 ms",
+      "ms": 4.28,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": "5.03 ms",
+      "ms": 5.03,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/sc25-tseitin-formulas.cnf.xz",
+   "family": "dense-solver-public",
+   "declared": "UNSAT",
+   "duplicates": [],
+   "cells": [
+    {
+     "collection": "competition-suites/dense-solver-public",
+     "readme": "benchmarks/competition-suites/dense-solver-public/README.md",
+     "readme_sha256": "696717da07a2478cfcf7935183c53ff196ccfb3c0fec7f0895995bf6706bf785",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "sc25-tseitin-formulas",
+     "verdict": "UNSAT",
+     "via": "benchmarks/competition-suites/dense-solver-public/cnf-orig/sc25-tseitin-formulas.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "0.92 ms",
+      "ms": 0.92,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": ">5 s",
+      "ms": null,
+      "timeout_ms": 5000.0
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": ">5 s",
+      "ms": null,
+      "timeout_ms": 5000.0
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois100.cnf.xz",
+   "family": "satlib-dimacs-dubois",
+   "declared": "SAT",
+   "duplicates": [],
+   "cells": [
+    {
+     "collection": "random-phase-transition/satlib-dimacs-dubois",
+     "readme": "benchmarks/random-phase-transition/satlib-dimacs-dubois/README.md",
+     "readme_sha256": "0d4d4b006ec18d578506f9daa10f67143bd899d5aa56710d21689472bfd3018e",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "dubois100",
+     "verdict": "SAT",
+     "via": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois100.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "0.63 ms",
+      "ms": 0.63,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "1.53 ms",
+      "ms": 1.53,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": "2.60 ms",
+      "ms": 2.6,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois20.cnf.xz",
+   "family": "satlib-dimacs-dubois",
+   "declared": "UNSAT",
+   "duplicates": [],
+   "cells": [
+    {
+     "collection": "random-phase-transition/satlib-dimacs-dubois",
+     "readme": "benchmarks/random-phase-transition/satlib-dimacs-dubois/README.md",
+     "readme_sha256": "0d4d4b006ec18d578506f9daa10f67143bd899d5aa56710d21689472bfd3018e",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "dubois20",
+     "verdict": "UNSAT",
+     "via": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois20.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "0.59 ms",
+      "ms": 0.59,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "1.69 ms",
+      "ms": 1.69,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": "2.61 ms",
+      "ms": 2.61,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois21.cnf.xz",
+   "family": "satlib-dimacs-dubois",
+   "declared": "UNSAT",
+   "duplicates": [],
+   "cells": [
+    {
+     "collection": "random-phase-transition/satlib-dimacs-dubois",
+     "readme": "benchmarks/random-phase-transition/satlib-dimacs-dubois/README.md",
+     "readme_sha256": "0d4d4b006ec18d578506f9daa10f67143bd899d5aa56710d21689472bfd3018e",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "dubois21",
+     "verdict": "UNSAT",
+     "via": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois21.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "0.61 ms",
+      "ms": 0.61,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "1.48 ms",
+      "ms": 1.48,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": "2.46 ms",
+      "ms": 2.46,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois22.cnf.xz",
+   "family": "satlib-dimacs-dubois",
+   "declared": "UNSAT",
+   "duplicates": [],
+   "cells": [
+    {
+     "collection": "random-phase-transition/satlib-dimacs-dubois",
+     "readme": "benchmarks/random-phase-transition/satlib-dimacs-dubois/README.md",
+     "readme_sha256": "0d4d4b006ec18d578506f9daa10f67143bd899d5aa56710d21689472bfd3018e",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "dubois22",
+     "verdict": "UNSAT",
+     "via": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois22.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "0.59 ms",
+      "ms": 0.59,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "1.63 ms",
+      "ms": 1.63,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": "2.45 ms",
+      "ms": 2.45,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois23.cnf.xz",
+   "family": "satlib-dimacs-dubois",
+   "declared": "UNSAT",
+   "duplicates": [],
+   "cells": [
+    {
+     "collection": "random-phase-transition/satlib-dimacs-dubois",
+     "readme": "benchmarks/random-phase-transition/satlib-dimacs-dubois/README.md",
+     "readme_sha256": "0d4d4b006ec18d578506f9daa10f67143bd899d5aa56710d21689472bfd3018e",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "dubois23",
+     "verdict": "UNSAT",
+     "via": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois23.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "0.58 ms",
+      "ms": 0.58,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "1.54 ms",
+      "ms": 1.54,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": "2.94 ms",
+      "ms": 2.94,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois24.cnf.xz",
+   "family": "satlib-dimacs-dubois",
+   "declared": "UNSAT",
+   "duplicates": [],
+   "cells": [
+    {
+     "collection": "random-phase-transition/satlib-dimacs-dubois",
+     "readme": "benchmarks/random-phase-transition/satlib-dimacs-dubois/README.md",
+     "readme_sha256": "0d4d4b006ec18d578506f9daa10f67143bd899d5aa56710d21689472bfd3018e",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "dubois24",
+     "verdict": "UNSAT",
+     "via": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois24.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "0.59 ms",
+      "ms": 0.59,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "1.68 ms",
+      "ms": 1.68,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": "2.92 ms",
+      "ms": 2.92,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois25.cnf.xz",
+   "family": "satlib-dimacs-dubois",
+   "declared": "UNSAT",
+   "duplicates": [],
+   "cells": [
+    {
+     "collection": "random-phase-transition/satlib-dimacs-dubois",
+     "readme": "benchmarks/random-phase-transition/satlib-dimacs-dubois/README.md",
+     "readme_sha256": "0d4d4b006ec18d578506f9daa10f67143bd899d5aa56710d21689472bfd3018e",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "dubois25",
+     "verdict": "UNSAT",
+     "via": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois25.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "0.59 ms",
+      "ms": 0.59,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "1.70 ms",
+      "ms": 1.7,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": "2.17 ms",
+      "ms": 2.17,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois26.cnf.xz",
+   "family": "satlib-dimacs-dubois",
+   "declared": "UNSAT",
+   "duplicates": [],
+   "cells": [
+    {
+     "collection": "random-phase-transition/satlib-dimacs-dubois",
+     "readme": "benchmarks/random-phase-transition/satlib-dimacs-dubois/README.md",
+     "readme_sha256": "0d4d4b006ec18d578506f9daa10f67143bd899d5aa56710d21689472bfd3018e",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "dubois26",
+     "verdict": "UNSAT",
+     "via": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois26.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "0.58 ms",
+      "ms": 0.58,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "1.54 ms",
+      "ms": 1.54,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": "2.39 ms",
+      "ms": 2.39,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois27.cnf.xz",
+   "family": "satlib-dimacs-dubois",
+   "declared": "UNSAT",
+   "duplicates": [],
+   "cells": [
+    {
+     "collection": "random-phase-transition/satlib-dimacs-dubois",
+     "readme": "benchmarks/random-phase-transition/satlib-dimacs-dubois/README.md",
+     "readme_sha256": "0d4d4b006ec18d578506f9daa10f67143bd899d5aa56710d21689472bfd3018e",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "dubois27",
+     "verdict": "UNSAT",
+     "via": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois27.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "0.58 ms",
+      "ms": 0.58,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "1.55 ms",
+      "ms": 1.55,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": "2.34 ms",
+      "ms": 2.34,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois28.cnf.xz",
+   "family": "satlib-dimacs-dubois",
+   "declared": "UNSAT",
+   "duplicates": [],
+   "cells": [
+    {
+     "collection": "random-phase-transition/satlib-dimacs-dubois",
+     "readme": "benchmarks/random-phase-transition/satlib-dimacs-dubois/README.md",
+     "readme_sha256": "0d4d4b006ec18d578506f9daa10f67143bd899d5aa56710d21689472bfd3018e",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "dubois28",
+     "verdict": "UNSAT",
+     "via": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois28.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "0.59 ms",
+      "ms": 0.59,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "1.50 ms",
+      "ms": 1.5,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": "2.52 ms",
+      "ms": 2.52,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois29.cnf.xz",
+   "family": "satlib-dimacs-dubois",
+   "declared": "UNSAT",
+   "duplicates": [],
+   "cells": [
+    {
+     "collection": "random-phase-transition/satlib-dimacs-dubois",
+     "readme": "benchmarks/random-phase-transition/satlib-dimacs-dubois/README.md",
+     "readme_sha256": "0d4d4b006ec18d578506f9daa10f67143bd899d5aa56710d21689472bfd3018e",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "dubois29",
+     "verdict": "UNSAT",
+     "via": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois29.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "0.59 ms",
+      "ms": 0.59,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "1.88 ms",
+      "ms": 1.88,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": "2.67 ms",
+      "ms": 2.67,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois30.cnf.xz",
+   "family": "satlib-dimacs-dubois",
+   "declared": "UNSAT",
+   "duplicates": [],
+   "cells": [
+    {
+     "collection": "random-phase-transition/satlib-dimacs-dubois",
+     "readme": "benchmarks/random-phase-transition/satlib-dimacs-dubois/README.md",
+     "readme_sha256": "0d4d4b006ec18d578506f9daa10f67143bd899d5aa56710d21689472bfd3018e",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "dubois30",
+     "verdict": "UNSAT",
+     "via": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois30.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "0.59 ms",
+      "ms": 0.59,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "1.71 ms",
+      "ms": 1.71,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": "2.50 ms",
+      "ms": 2.5,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     }
+    }
+   ],
+   "compared": 0
+  },
+  {
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois50.cnf.xz",
+   "family": "satlib-dimacs-dubois",
+   "declared": "UNSAT",
+   "duplicates": [],
+   "cells": [
+    {
+     "collection": "random-phase-transition/satlib-dimacs-dubois",
+     "readme": "benchmarks/random-phase-transition/satlib-dimacs-dubois/README.md",
+     "readme_sha256": "0d4d4b006ec18d578506f9daa10f67143bd899d5aa56710d21689472bfd3018e",
+     "host": "AMD Ryzen 9 5950X",
+     "table": 1,
+     "instance": "dubois50",
+     "verdict": "UNSAT",
+     "via": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois50.cnf.xz",
+     "identical_bytes": true,
+     "frobenius": {
+      "column": "Frobenius 1C",
+      "raw": "0.58 ms",
+      "ms": 0.58,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "kissat": {
+      "column": "Kissat 4.0.4",
+      "raw": "2.34 ms",
+      "ms": 2.34,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     },
+     "cadical": {
+      "column": "CaDiCaL 3.1.0",
+      "raw": "2.54 ms",
+      "ms": 2.54,
+      "timeout_ms": null,
+      "resolution_ms": 0.01
+     }
+    }
+   ],
+   "compared": 0
+  }
+ ]
+}
