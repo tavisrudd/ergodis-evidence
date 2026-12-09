@@ -1,0 +1,2102 @@
+{
+ "schema": "sat-frobenius-published.v1",
+ "note": "Frobenius is not available to us, so its times are the ones published in the SAT-benchmarks repository.",
+ "hosts_note": "The published times come from the host each README names; the Ergodis times from the host and CPU recorded in the same-host comparison. No host factor is applied.",
+ "ratio": "published Frobenius time divided by the Ergodis median, so a value above one means the Ergodis time is lower",
+ "match_rule": "a published cell belongs to a manifest formula when one of its instance's input files (same stem in the README's collection) is the formula's kept file or one of its duplicates; the cell compared is the one reached through the kept file or a duplicate with identical bytes, the first such path in the manifest's dedupe order, then by table and column; every other cell of the formula is listed",
+ "columns": "Frobenius on one core reading CNF input (the \"Frobenius 1C\" columns, without AIG, ANF or XCNF variants); Kissat 4.0.4 and CaDiCaL 3.1.0 on one core",
+ "clocks": {
+  "frobenius": "The published runner records both the process wall time, polled at 10 ms intervals, and the time Frobenius prints for itself (time=). The READMEs do not say which they print; times down to 0.58 ms are below what that wall clock can record, so the published figure is taken to be Frobenius's self-reported time. What that interval covers (reading, parsing, solving) is not documented.",
+  "ergodis": "wall-clock interval inside the example process from before the CNF file read to the complete certificate in memory (reading, parsing, recognition, certificate construction); process start, the untimed certificate check afterwards and JSON output are outside it; no dense form; clock stops before JSON output"
+ },
+ "clock_bias": "Ergodis's interval includes reading and parsing the file, which favours Frobenius if its self-reported time excludes them; Frobenius's published times do not go below about 0.58 ms, which favours Ergodis on the smallest files. The net direction is not known.",
+ "version": "The READMEs these cells come from do not name a Frobenius version or build.",
+ "near_one": "No threshold separates the two: this host takes a median 0.82 of the published Kissat time, but individual instances range from 0.25 to 0.95, all on runs of 0.5 s or longer, and the clock difference is not known, so ratios close to one do not show which is lower on equal hardware.",
+ "published_hosts": [
+  "AMD Ryzen 9 5950X"
+ ],
+ "source": {
+  "url": "https://github.com/guwidoe/SAT-benchmarks",
+  "revision": "4b002ee36265abdb75f0d5397cd3c575760b970d"
+ },
+ "ergodis_host": {
+  "cpu_model": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+  "cpu": 3,
+  "governor": "performance",
+  "max_khz": "5157895",
+  "system": "Linux 7.2.14"
+ },
+ "ergodis_revision": "f2ff4164",
+ "rounds": 3,
+ "calibration": {
+  "runs": 46,
+  "unchecked": 0,
+  "median": 0.8231273578210592,
+  "min": 0.24577406252074066,
+  "max": 0.9458368192802056,
+  "solver": "Kissat 4.0.4",
+  "host": {
+   "cpu_model": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+   "measured_cpu": {
+    "cpu": 2
+   },
+   "recorded": false,
+   "note": "The recorded calibration has no host record; it ran on the same machine as the structured SAT comparison, pinned to CPU 2, with the governor and frequency not recorded. This header is reconstructed from the calibration script's defaults, and the input paths were made relative to the checkout."
+  },
+  "clock": "process wall time of one fresh Kissat process, launch to exit, input decompressed before the clock",
+  "started": "2026-12-04",
+  "meaning": "local / published Kissat 4.0.4 time on the same instances; below one means this host took less time than the published host"
+ },
+ "collections": [
+  {
+   "collection": "aloul-dac02-bench",
+   "formulas": 13,
+   "published": 13,
+   "timeouts": 0,
+   "without_cell": 0,
+   "frobenius_median_ms": 2.36,
+   "ergodis_median_ms": 0.077705,
+   "frobenius_geomean_ms": 2.368575035252498,
+   "ergodis_geomean_ms": 0.09345739322414512,
+   "ratio_geomean": 25.343902216187285,
+   "ratio_min": 8.06283492954983,
+   "ratio_max": 47.32615470870505,
+   "frobenius_lower": 0
+  },
+  {
+   "collection": "dense-solver-public",
+   "formulas": 1,
+   "published": 1,
+   "timeouts": 0,
+   "without_cell": 0,
+   "frobenius_median_ms": 0.92,
+   "ergodis_median_ms": 0.111678,
+   "frobenius_geomean_ms": 0.92,
+   "ergodis_geomean_ms": 0.11167799999999999,
+   "ratio_geomean": 8.237969877684055,
+   "ratio_min": 8.237969877684057,
+   "ratio_max": 8.237969877684057,
+   "frobenius_lower": 0
+  },
+  {
+   "collection": "dense-solver-synthetic-php",
+   "formulas": 2,
+   "published": 2,
+   "timeouts": 0,
+   "without_cell": 0,
+   "frobenius_median_ms": 2.475,
+   "ergodis_median_ms": 1.4833415,
+   "frobenius_geomean_ms": 1.9648409604850974,
+   "ergodis_geomean_ms": 0.8952218631802956,
+   "ratio_geomean": 2.1948089532855644,
+   "ratio_min": 1.4928261825208808,
+   "ratio_max": 3.226890309016331,
+   "frobenius_lower": 0
+  },
+  {
+   "collection": "f2-frobenius-circulants",
+   "formulas": 6,
+   "published": 6,
+   "timeouts": 0,
+   "without_cell": 0,
+   "frobenius_median_ms": 0.745,
+   "ergodis_median_ms": 0.494124,
+   "frobenius_geomean_ms": 0.8024760179615433,
+   "ergodis_geomean_ms": 0.5392118759852684,
+   "ratio_geomean": 1.4882387679151698,
+   "ratio_min": 0.24021561753830237,
+   "ratio_max": 8.936292879792447,
+   "frobenius_lower": 2,
+   "interim": true
+  },
+  {
+   "collection": "pretolani-pret",
+   "formulas": 8,
+   "published": 0,
+   "timeouts": 0,
+   "without_cell": 8,
+   "frobenius_median_ms": null,
+   "ergodis_median_ms": null,
+   "frobenius_geomean_ms": null,
+   "ergodis_geomean_ms": null,
+   "ratio_geomean": null,
+   "ratio_min": null,
+   "ratio_max": null,
+   "frobenius_lower": 0
+  },
+  {
+   "collection": "satlib-dimacs-dubois",
+   "formulas": 13,
+   "published": 13,
+   "timeouts": 0,
+   "without_cell": 0,
+   "frobenius_median_ms": 0.59,
+   "ergodis_median_ms": 0.026469,
+   "frobenius_geomean_ms": 0.5913884019669894,
+   "ergodis_geomean_ms": 0.030803107925891682,
+   "ratio_geomean": 19.19898483587415,
+   "ratio_min": 5.916715189992299,
+   "ratio_max": 27.550697800460682,
+   "frobenius_lower": 0
+  },
+  {
+   "collection": "satlib-dimacs-phole",
+   "formulas": 1,
+   "published": 1,
+   "timeouts": 0,
+   "without_cell": 0,
+   "frobenius_median_ms": 0.61,
+   "ergodis_median_ms": 0.018234,
+   "frobenius_geomean_ms": 0.61,
+   "ergodis_geomean_ms": 0.018234000000000004,
+   "ratio_geomean": 33.45398705714599,
+   "ratio_min": 33.45398705714599,
+   "ratio_max": 33.45398705714599,
+   "frobenius_lower": 0
+  },
+  {
+   "collection": "shortcut-tier1-php",
+   "formulas": 5,
+   "published": 5,
+   "timeouts": 0,
+   "without_cell": 0,
+   "frobenius_median_ms": 0.65,
+   "ergodis_median_ms": 0.037891,
+   "frobenius_geomean_ms": 0.6554938248290936,
+   "ergodis_geomean_ms": 0.03955960645024317,
+   "ratio_geomean": 16.569776184542015,
+   "ratio_min": 12.428717648779063,
+   "ratio_max": 20.48131080389145,
+   "frobenius_lower": 0
+  },
+  {
+   "collection": "shortcut-tier1-tseitin",
+   "formulas": 9,
+   "published": 9,
+   "timeouts": 0,
+   "without_cell": 0,
+   "frobenius_median_ms": 0.69,
+   "ergodis_median_ms": 0.044874,
+   "frobenius_geomean_ms": 0.6911453345424818,
+   "ergodis_geomean_ms": 0.05597367885416338,
+   "ratio_geomean": 12.34768463840346,
+   "ratio_min": 5.249110978035058,
+   "ratio_max": 17.486235497058058,
+   "frobenius_lower": 0
+  },
+  {
+   "collection": "tseitin-expanders",
+   "formulas": 4,
+   "published": 4,
+   "timeouts": 0,
+   "without_cell": 0,
+   "frobenius_median_ms": 0.65,
+   "ergodis_median_ms": 0.148166,
+   "frobenius_geomean_ms": 0.6443117006235735,
+   "ergodis_geomean_ms": 0.13868806433564848,
+   "ratio_geomean": 4.645761722250521,
+   "ratio_min": 2.4039566297942145,
+   "ratio_max": 9.061664627792126,
+   "frobenius_lower": 0
+  },
+  {
+   "collection": "vlsat-2",
+   "formulas": 9,
+   "published": 9,
+   "timeouts": 0,
+   "without_cell": 0,
+   "frobenius_median_ms": 2.57,
+   "ergodis_median_ms": 0.283357,
+   "frobenius_geomean_ms": 2.1870005426635015,
+   "ergodis_geomean_ms": 0.3199075652696996,
+   "ratio_geomean": 6.836351434264271,
+   "ratio_min": 4.37610505475425,
+   "ratio_max": 10.553417952308406,
+   "frobenius_lower": 0
+  }
+ ],
+ "total": {
+  "collection": "All",
+  "formulas": 71,
+  "published": 63,
+  "timeouts": 0,
+  "without_cell": 8,
+  "frobenius_median_ms": 0.69,
+  "ergodis_median_ms": 0.06938,
+  "frobenius_geomean_ms": 1.060184668889664,
+  "ergodis_geomean_ms": 0.09784690070903006,
+  "ratio_geomean": 10.835137967653806,
+  "ratio_min": 0.24021561753830237,
+  "ratio_max": 47.32615470870505,
+  "frobenius_lower": 2,
+  "interim": true
+ },
+ "formulas": [
+  {
+   "name": "Urq3_5",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/Urq3_5.cnf.xz",
+   "collection": "aloul-dac02-bench",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.077705,
+   "ergodis_range_ms": [
+    0.075862,
+    0.081953
+   ],
+   "status": "published",
+   "published": {
+    "collection": "combinatorial/aloul-dac02-bench",
+    "instance": "Urq3_5",
+    "readme": "benchmarks/combinatorial/aloul-dac02-bench/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "3.12 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 3.12,
+   "kissat_published": ">5 s",
+   "cadical_published": ">5 s",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 40.151856379898334
+  },
+  {
+   "name": "Urq4_5",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/Urq4_5.cnf.xz",
+   "collection": "aloul-dac02-bench",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.098683,
+   "ergodis_range_ms": [
+    0.095989,
+    0.100237
+   ],
+   "status": "published",
+   "published": {
+    "collection": "combinatorial/aloul-dac02-bench",
+    "instance": "Urq4_5",
+    "readme": "benchmarks/combinatorial/aloul-dac02-bench/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "3.14 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 3.14,
+   "kissat_published": ">5 s",
+   "cadical_published": ">5 s",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 31.819056980432293
+  },
+  {
+   "name": "Urq5_5",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/Urq5_5.cnf.xz",
+   "collection": "aloul-dac02-bench",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.141043,
+   "ergodis_range_ms": [
+    0.141003,
+    0.148116
+   ],
+   "status": "published",
+   "published": {
+    "collection": "combinatorial/aloul-dac02-bench",
+    "instance": "Urq5_5",
+    "readme": "benchmarks/combinatorial/aloul-dac02-bench/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "2.58 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 2.58,
+   "kissat_published": ">5 s",
+   "cadical_published": ">5 s",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 18.292293839467398
+  },
+  {
+   "name": "Urq6_5",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/Urq6_5.cnf.xz",
+   "collection": "aloul-dac02-bench",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.205593,
+   "ergodis_range_ms": [
+    0.198119,
+    0.338992
+   ],
+   "status": "published",
+   "published": {
+    "collection": "combinatorial/aloul-dac02-bench",
+    "instance": "Urq6_5",
+    "readme": "benchmarks/combinatorial/aloul-dac02-bench/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "2.36 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 2.36,
+   "kissat_published": ">5 s",
+   "cadical_published": ">5 s",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 11.478990043435331
+  },
+  {
+   "name": "Urq7_5",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/Urq7_5.cnf.xz",
+   "collection": "aloul-dac02-bench",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.222735,
+   "ergodis_range_ms": [
+    0.221623,
+    0.223145
+   ],
+   "status": "published",
+   "published": {
+    "collection": "combinatorial/aloul-dac02-bench",
+    "instance": "Urq7_5",
+    "readme": "benchmarks/combinatorial/aloul-dac02-bench/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "2.69 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 2.69,
+   "kissat_published": ">5 s",
+   "cadical_published": ">5 s",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 12.077132017868768
+  },
+  {
+   "name": "Urq8_5",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/Urq8_5.cnf.xz",
+   "collection": "aloul-dac02-bench",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.326188,
+   "ergodis_range_ms": [
+    0.288047,
+    0.335024
+   ],
+   "status": "published",
+   "published": {
+    "collection": "combinatorial/aloul-dac02-bench",
+    "instance": "Urq8_5",
+    "readme": "benchmarks/combinatorial/aloul-dac02-bench/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "2.63 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 2.63,
+   "kissat_published": ">5 s",
+   "cadical_published": ">5 s",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 8.06283492954983
+  },
+  {
+   "name": "chnl10_11",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/chnl10_11.cnf.xz",
+   "collection": "aloul-dac02-bench",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.052317,
+   "ergodis_range_ms": [
+    0.050744,
+    0.110786
+   ],
+   "status": "published",
+   "published": {
+    "collection": "combinatorial/aloul-dac02-bench",
+    "instance": "chnl10_11",
+    "readme": "benchmarks/combinatorial/aloul-dac02-bench/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "2.12 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 2.12,
+   "kissat_published": "199.97 ms",
+   "cadical_published": ">5 s",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 40.52220119655179
+  },
+  {
+   "name": "chnl10_12",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/chnl10_12.cnf.xz",
+   "collection": "aloul-dac02-bench",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.053249,
+   "ergodis_range_ms": [
+    0.041146,
+    0.056986
+   ],
+   "status": "published",
+   "published": {
+    "collection": "combinatorial/aloul-dac02-bench",
+    "instance": "chnl10_12",
+    "readme": "benchmarks/combinatorial/aloul-dac02-bench/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "2.15 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 2.15,
+   "kissat_published": "528.05 ms",
+   "cadical_published": ">5 s",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 40.376345095682545
+  },
+  {
+   "name": "chnl10_13",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/chnl10_13.cnf.xz",
+   "collection": "aloul-dac02-bench",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.060643,
+   "ergodis_range_ms": [
+    0.05878,
+    0.063098
+   ],
+   "status": "published",
+   "published": {
+    "collection": "combinatorial/aloul-dac02-bench",
+    "instance": "chnl10_13",
+    "readme": "benchmarks/combinatorial/aloul-dac02-bench/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "2.87 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 2.87,
+   "kissat_published": "1,122.17 ms",
+   "cadical_published": ">5 s",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 47.32615470870505
+  },
+  {
+   "name": "chnl11_12",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/chnl11_12.cnf.xz",
+   "collection": "aloul-dac02-bench",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.056475,
+   "ergodis_range_ms": [
+    0.055965,
+    0.05919
+   ],
+   "status": "published",
+   "published": {
+    "collection": "combinatorial/aloul-dac02-bench",
+    "instance": "chnl11_12",
+    "readme": "benchmarks/combinatorial/aloul-dac02-bench/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "1.87 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 1.87,
+   "kissat_published": "1,035.18 ms",
+   "cadical_published": ">5 s",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 33.11199645861001
+  },
+  {
+   "name": "chnl11_13",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/chnl11_13.cnf.xz",
+   "collection": "aloul-dac02-bench",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.059331,
+   "ergodis_range_ms": [
+    0.057908,
+    0.065903
+   ],
+   "status": "published",
+   "published": {
+    "collection": "combinatorial/aloul-dac02-bench",
+    "instance": "chnl11_13",
+    "readme": "benchmarks/combinatorial/aloul-dac02-bench/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "1.79 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 1.79,
+   "kissat_published": "1,528.22 ms",
+   "cadical_published": ">5 s",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 30.169725775732754
+  },
+  {
+   "name": "chnl11_20",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/chnl11_20.cnf.xz",
+   "collection": "aloul-dac02-bench",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.10709,
+   "ergodis_range_ms": [
+    0.103623,
+    0.110586
+   ],
+   "status": "published",
+   "published": {
+    "collection": "combinatorial/aloul-dac02-bench",
+    "instance": "chnl11_20",
+    "readme": "benchmarks/combinatorial/aloul-dac02-bench/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "2.31 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 2.31,
+   "kissat_published": "231.50 ms",
+   "cadical_published": ">5 s",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 21.570641516481462
+  },
+  {
+   "name": "hole11",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/hole11.cnf.xz",
+   "collection": "aloul-dac02-bench",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.042369,
+   "ergodis_range_ms": [
+    0.040185,
+    0.083786
+   ],
+   "status": "published",
+   "published": {
+    "collection": "combinatorial/aloul-dac02-bench",
+    "instance": "hole11",
+    "readme": "benchmarks/combinatorial/aloul-dac02-bench/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "1.73 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 1.73,
+   "kissat_published": ">5 s",
+   "cadical_published": ">5 s",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 40.83174018740117
+  },
+  {
+   "name": "sc25-tseitin-formulas",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/sc25-tseitin-formulas.cnf.xz",
+   "collection": "dense-solver-public",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.111678,
+   "ergodis_range_ms": [
+    0.089176,
+    0.158816
+   ],
+   "status": "published",
+   "published": {
+    "collection": "competition-suites/dense-solver-public",
+    "instance": "sc25-tseitin-formulas",
+    "readme": "benchmarks/competition-suites/dense-solver-public/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "0.92 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 0.92,
+   "kissat_published": ">5 s",
+   "cadical_published": ">5 s",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 8.237969877684057
+  },
+  {
+   "name": "php31x30-pairwise",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/dense-solver-synthetic-php/cnf-orig/php31x30-pairwise.cnf.xz",
+   "collection": "dense-solver-synthetic-php",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.300599,
+   "ergodis_range_ms": [
+    0.277757,
+    0.893783
+   ],
+   "status": "published",
+   "published": {
+    "collection": "combinatorial/dense-solver-synthetic-php",
+    "instance": "php31x30-pairwise",
+    "readme": "benchmarks/combinatorial/dense-solver-synthetic-php/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "0.97 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 0.97,
+   "kissat_published": ">5 s",
+   "cadical_published": ">5 s",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 3.226890309016331
+  },
+  {
+   "name": "php65x64-pairwise",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/dense-solver-synthetic-php/cnf-orig/php65x64-pairwise.cnf.xz",
+   "collection": "dense-solver-synthetic-php",
+   "declared": "UNSAT",
+   "ergodis_ms": 2.666084,
+   "ergodis_range_ms": [
+    2.370874,
+    5.470842
+   ],
+   "status": "published",
+   "published": {
+    "collection": "combinatorial/dense-solver-synthetic-php",
+    "instance": "php65x64-pairwise",
+    "readme": "benchmarks/combinatorial/dense-solver-synthetic-php/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "3.98 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 3.98,
+   "kissat_published": ">5 s",
+   "cadical_published": ">5 s",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 1.4928261825208808
+  },
+  {
+   "name": "f2_frobenius_n1024",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/algebraic/f2-frobenius-circulants/cnf-converted/f2_frobenius_n1024.cnf.xz",
+   "collection": "f2-frobenius-circulants",
+   "declared": "SAT",
+   "ergodis_ms": 0.723314,
+   "ergodis_range_ms": [
+    0.721931,
+    0.765533
+   ],
+   "status": "published",
+   "published": {
+    "collection": "algebraic/f2-frobenius-circulants",
+    "instance": "f2_frobenius_n1024",
+    "readme": "benchmarks/algebraic/f2-frobenius-circulants/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "0.80 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 0.8,
+   "kissat_published": "2,923.48 ms",
+   "cadical_published": "13,775.17 ms",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 1.1060203452442507
+  },
+  {
+   "name": "f2_frobenius_n1024_unsat",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/algebraic/f2-frobenius-circulants/cnf-converted/f2_frobenius_n1024_unsat.cnf.xz",
+   "collection": "f2-frobenius-circulants",
+   "declared": "UNSAT",
+   "ergodis_ms": 2.006322,
+   "ergodis_range_ms": [
+    1.8983,
+    2.041267
+   ],
+   "interim": true,
+   "status": "published",
+   "published": {
+    "collection": "algebraic/f2-frobenius-circulants",
+    "instance": "f2_frobenius_n1024_unsat",
+    "readme": "benchmarks/algebraic/f2-frobenius-circulants/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "0.85 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 0.85,
+   "kissat_published": "928.70 ms",
+   "cadical_published": ">30 s",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 0.4236608081853262
+  },
+  {
+   "name": "f2_frobenius_n256",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/algebraic/f2-frobenius-circulants/cnf-converted/f2_frobenius_n256.cnf.xz",
+   "collection": "f2-frobenius-circulants",
+   "declared": "SAT",
+   "ergodis_ms": 0.163955,
+   "ergodis_range_ms": [
+    0.162112,
+    0.239846
+   ],
+   "status": "published",
+   "published": {
+    "collection": "algebraic/f2-frobenius-circulants",
+    "instance": "f2_frobenius_n256",
+    "readme": "benchmarks/algebraic/f2-frobenius-circulants/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "0.68 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 0.68,
+   "kissat_published": "156.50 ms",
+   "cadical_published": "388.02 ms",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 4.147479491323839
+  },
+  {
+   "name": "f2_frobenius_n256_unsat",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/algebraic/f2-frobenius-circulants/cnf-converted/f2_frobenius_n256_unsat.cnf.xz",
+   "collection": "f2-frobenius-circulants",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.264934,
+   "ergodis_range_ms": [
+    0.264443,
+    0.265245
+   ],
+   "interim": true,
+   "status": "published",
+   "published": {
+    "collection": "algebraic/f2-frobenius-circulants",
+    "instance": "f2_frobenius_n256_unsat",
+    "readme": "benchmarks/algebraic/f2-frobenius-circulants/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "0.69 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 0.69,
+   "kissat_published": "62.87 ms",
+   "cadical_published": "75.75 ms",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 2.6044222334619187
+  },
+  {
+   "name": "f2_frobenius_n4096",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/algebraic/f2-frobenius-circulants/cnf-converted/f2_frobenius_n4096.cnf.xz",
+   "collection": "f2-frobenius-circulants",
+   "declared": "SAT",
+   "ergodis_ms": 5.619951,
+   "ergodis_range_ms": [
+    5.408998,
+    5.986566
+   ],
+   "interim": true,
+   "status": "published",
+   "published": {
+    "collection": "algebraic/f2-frobenius-circulants",
+    "instance": "f2_frobenius_n4096",
+    "readme": "benchmarks/algebraic/f2-frobenius-circulants/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "1.35 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 1.35,
+   "kissat_published": "364,047.66 ms",
+   "cadical_published": "210,776.92 ms",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 0.24021561753830237
+  },
+  {
+   "name": "f2_frobenius_n64",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/algebraic/f2-frobenius-circulants/cnf-converted/f2_frobenius_n64.cnf.xz",
+   "collection": "f2-frobenius-circulants",
+   "declared": "SAT",
+   "ergodis_ms": 0.06938,
+   "ergodis_range_ms": [
+    0.0643,
+    0.137708
+   ],
+   "status": "published",
+   "published": {
+    "collection": "algebraic/f2-frobenius-circulants",
+    "instance": "f2_frobenius_n64",
+    "readme": "benchmarks/algebraic/f2-frobenius-circulants/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "0.62 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 0.62,
+   "kissat_published": "2.68 ms",
+   "cadical_published": "2.91 ms",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 8.936292879792447
+  },
+  {
+   "name": "pret150_25",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/algebraic/pretolani-pret/cnf-orig/pret150_25.cnf.xz",
+   "collection": "pretolani-pret",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.062477,
+   "ergodis_range_ms": [
+    0.061655,
+    0.126707
+   ],
+   "status": "no per-instance cell"
+  },
+  {
+   "name": "pret150_40",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/algebraic/pretolani-pret/cnf-orig/pret150_40.cnf.xz",
+   "collection": "pretolani-pret",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.061295,
+   "ergodis_range_ms": [
+    0.061024,
+    0.074369
+   ],
+   "status": "no per-instance cell"
+  },
+  {
+   "name": "pret150_60",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/algebraic/pretolani-pret/cnf-orig/pret150_60.cnf.xz",
+   "collection": "pretolani-pret",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.05909,
+   "ergodis_range_ms": [
+    0.056856,
+    0.060964
+   ],
+   "status": "no per-instance cell"
+  },
+  {
+   "name": "pret150_75",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/algebraic/pretolani-pret/cnf-orig/pret150_75.cnf.xz",
+   "collection": "pretolani-pret",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.058941,
+   "ergodis_range_ms": [
+    0.05891,
+    0.059802
+   ],
+   "status": "no per-instance cell"
+  },
+  {
+   "name": "pret60_25",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/algebraic/pretolani-pret/cnf-orig/pret60_25.cnf.xz",
+   "collection": "pretolani-pret",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.041508,
+   "ergodis_range_ms": [
+    0.041197,
+    0.041708
+   ],
+   "status": "no per-instance cell"
+  },
+  {
+   "name": "pret60_40",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/algebraic/pretolani-pret/cnf-orig/pret60_40.cnf.xz",
+   "collection": "pretolani-pret",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.042509,
+   "ergodis_range_ms": [
+    0.041087,
+    0.044974
+   ],
+   "status": "no per-instance cell"
+  },
+  {
+   "name": "pret60_60",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/algebraic/pretolani-pret/cnf-orig/pret60_60.cnf.xz",
+   "collection": "pretolani-pret",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.043912,
+   "ergodis_range_ms": [
+    0.042189,
+    0.045715
+   ],
+   "status": "no per-instance cell"
+  },
+  {
+   "name": "pret60_75",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/algebraic/pretolani-pret/cnf-orig/pret60_75.cnf.xz",
+   "collection": "pretolani-pret",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.045465,
+   "ergodis_range_ms": [
+    0.04278,
+    0.046767
+   ],
+   "status": "no per-instance cell"
+  },
+  {
+   "name": "dubois100",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois100.cnf.xz",
+   "collection": "satlib-dimacs-dubois",
+   "declared": "SAT",
+   "ergodis_ms": 0.106478,
+   "ergodis_range_ms": [
+    0.044533,
+    0.118711
+   ],
+   "status": "published",
+   "published": {
+    "collection": "random-phase-transition/satlib-dimacs-dubois",
+    "instance": "dubois100",
+    "readme": "benchmarks/random-phase-transition/satlib-dimacs-dubois/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "0.63 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 0.63,
+   "kissat_published": "1.53 ms",
+   "cadical_published": "2.60 ms",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 5.916715189992299
+  },
+  {
+   "name": "dubois20",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois20.cnf.xz",
+   "collection": "satlib-dimacs-dubois",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.029925,
+   "ergodis_range_ms": [
+    0.024125,
+    0.033623
+   ],
+   "status": "published",
+   "published": {
+    "collection": "random-phase-transition/satlib-dimacs-dubois",
+    "instance": "dubois20",
+    "readme": "benchmarks/random-phase-transition/satlib-dimacs-dubois/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "0.59 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 0.59,
+   "kissat_published": "1.69 ms",
+   "cadical_published": "2.61 ms",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 19.71595655806182
+  },
+  {
+   "name": "dubois21",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois21.cnf.xz",
+   "collection": "satlib-dimacs-dubois",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.022141,
+   "ergodis_range_ms": [
+    0.020768,
+    0.032019
+   ],
+   "status": "published",
+   "published": {
+    "collection": "random-phase-transition/satlib-dimacs-dubois",
+    "instance": "dubois21",
+    "readme": "benchmarks/random-phase-transition/satlib-dimacs-dubois/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "0.61 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 0.61,
+   "kissat_published": "1.48 ms",
+   "cadical_published": "2.46 ms",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 27.550697800460682
+  },
+  {
+   "name": "dubois22",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois22.cnf.xz",
+   "collection": "satlib-dimacs-dubois",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.024265,
+   "ergodis_range_ms": [
+    0.022993,
+    0.026359
+   ],
+   "status": "published",
+   "published": {
+    "collection": "random-phase-transition/satlib-dimacs-dubois",
+    "instance": "dubois22",
+    "readme": "benchmarks/random-phase-transition/satlib-dimacs-dubois/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "0.59 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 0.59,
+   "kissat_published": "1.63 ms",
+   "cadical_published": "2.45 ms",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 24.314856789614673
+  },
+  {
+   "name": "dubois23",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois23.cnf.xz",
+   "collection": "satlib-dimacs-dubois",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.021731,
+   "ergodis_range_ms": [
+    0.02135,
+    0.028383
+   ],
+   "status": "published",
+   "published": {
+    "collection": "random-phase-transition/satlib-dimacs-dubois",
+    "instance": "dubois23",
+    "readme": "benchmarks/random-phase-transition/satlib-dimacs-dubois/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "0.58 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 0.58,
+   "kissat_published": "1.54 ms",
+   "cadical_published": "2.94 ms",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 26.689982053287927
+  },
+  {
+   "name": "dubois24",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois24.cnf.xz",
+   "collection": "satlib-dimacs-dubois",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.024786,
+   "ergodis_range_ms": [
+    0.023213,
+    0.026449
+   ],
+   "status": "published",
+   "published": {
+    "collection": "random-phase-transition/satlib-dimacs-dubois",
+    "instance": "dubois24",
+    "readme": "benchmarks/random-phase-transition/satlib-dimacs-dubois/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "0.59 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 0.59,
+   "kissat_published": "1.68 ms",
+   "cadical_published": "2.92 ms",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 23.803760187202453
+  },
+  {
+   "name": "dubois25",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois25.cnf.xz",
+   "collection": "satlib-dimacs-dubois",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.026169,
+   "ergodis_range_ms": [
+    0.022482,
+    0.029064
+   ],
+   "status": "published",
+   "published": {
+    "collection": "random-phase-transition/satlib-dimacs-dubois",
+    "instance": "dubois25",
+    "readme": "benchmarks/random-phase-transition/satlib-dimacs-dubois/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "0.59 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 0.59,
+   "kissat_published": "1.70 ms",
+   "cadical_published": "2.17 ms",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 22.54576025067828
+  },
+  {
+   "name": "dubois26",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois26.cnf.xz",
+   "collection": "satlib-dimacs-dubois",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.026469,
+   "ergodis_range_ms": [
+    0.022763,
+    0.027311
+   ],
+   "status": "published",
+   "published": {
+    "collection": "random-phase-transition/satlib-dimacs-dubois",
+    "instance": "dubois26",
+    "readme": "benchmarks/random-phase-transition/satlib-dimacs-dubois/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "0.58 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 0.58,
+   "kissat_published": "1.54 ms",
+   "cadical_published": "2.39 ms",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 21.91242585666251
+  },
+  {
+   "name": "dubois27",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois27.cnf.xz",
+   "collection": "satlib-dimacs-dubois",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.039904,
+   "ergodis_range_ms": [
+    0.039133,
+    0.041667
+   ],
+   "status": "published",
+   "published": {
+    "collection": "random-phase-transition/satlib-dimacs-dubois",
+    "instance": "dubois27",
+    "readme": "benchmarks/random-phase-transition/satlib-dimacs-dubois/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "0.58 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 0.58,
+   "kissat_published": "1.55 ms",
+   "cadical_published": "2.34 ms",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 14.53488372093023
+  },
+  {
+   "name": "dubois28",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois28.cnf.xz",
+   "collection": "satlib-dimacs-dubois",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.032521,
+   "ergodis_range_ms": [
+    0.031639,
+    0.036518
+   ],
+   "status": "published",
+   "published": {
+    "collection": "random-phase-transition/satlib-dimacs-dubois",
+    "instance": "dubois28",
+    "readme": "benchmarks/random-phase-transition/satlib-dimacs-dubois/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "0.59 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 0.59,
+   "kissat_published": "1.50 ms",
+   "cadical_published": "2.52 ms",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 18.142123550936315
+  },
+  {
+   "name": "dubois29",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois29.cnf.xz",
+   "collection": "satlib-dimacs-dubois",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.030346,
+   "ergodis_range_ms": [
+    0.029896,
+    0.033212
+   ],
+   "status": "published",
+   "published": {
+    "collection": "random-phase-transition/satlib-dimacs-dubois",
+    "instance": "dubois29",
+    "readme": "benchmarks/random-phase-transition/satlib-dimacs-dubois/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "0.59 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 0.59,
+   "kissat_published": "1.88 ms",
+   "cadical_published": "2.67 ms",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 19.44243063336189
+  },
+  {
+   "name": "dubois30",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois30.cnf.xz",
+   "collection": "satlib-dimacs-dubois",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.02639,
+   "ergodis_range_ms": [
+    0.025778,
+    0.034744
+   ],
+   "status": "published",
+   "published": {
+    "collection": "random-phase-transition/satlib-dimacs-dubois",
+    "instance": "dubois30",
+    "readme": "benchmarks/random-phase-transition/satlib-dimacs-dubois/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "0.59 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 0.59,
+   "kissat_published": "1.71 ms",
+   "cadical_published": "2.50 ms",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 22.35695339143615
+  },
+  {
+   "name": "dubois50",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois50.cnf.xz",
+   "collection": "satlib-dimacs-dubois",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.033863,
+   "ergodis_range_ms": [
+    0.031529,
+    0.036838
+   ],
+   "status": "published",
+   "published": {
+    "collection": "random-phase-transition/satlib-dimacs-dubois",
+    "instance": "dubois50",
+    "readme": "benchmarks/random-phase-transition/satlib-dimacs-dubois/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "0.58 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 0.58,
+   "kissat_published": "2.34 ms",
+   "cadical_published": "2.54 ms",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 17.127838643947673
+  },
+  {
+   "name": "hole6",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/combinatorial/satlib-dimacs-phole/cnf-orig/hole6.cnf.xz",
+   "collection": "satlib-dimacs-phole",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.018234,
+   "ergodis_range_ms": [
+    0.01604,
+    0.049592
+   ],
+   "status": "published",
+   "published": {
+    "collection": "combinatorial/satlib-dimacs-phole",
+    "instance": "hole6",
+    "readme": "benchmarks/combinatorial/satlib-dimacs-phole/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "0.61 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 0.61,
+   "kissat_published": "3.84 ms",
+   "cadical_published": "5.38 ms",
+   "other_cells": [
+    "0.79 ms"
+   ],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 33.45398705714599
+  },
+  {
+   "name": "php_10_9",
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/php_10_9.cnf",
+   "collection": "shortcut-tier1-php",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.054712,
+   "ergodis_range_ms": [
+    0.042259,
+    0.163404
+   ],
+   "status": "published",
+   "published": {
+    "collection": "competition-suites/sat-shortcut-challenge-tier1",
+    "instance": "php_10_9",
+    "readme": "benchmarks/competition-suites/sat-shortcut-challenge-tier1/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "0.68 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 0.68,
+   "kissat_published": "520.38 ms",
+   "cadical_published": "6,286.81 ms",
+   "other_cells": [
+    "0.61 ms",
+    "1.94 ms",
+    "0.84 ms"
+   ],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 12.428717648779063
+  },
+  {
+   "name": "php_11_10",
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/php_11_10.cnf",
+   "collection": "shortcut-tier1-php",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.037891,
+   "ergodis_range_ms": [
+    0.036428,
+    0.038171
+   ],
+   "status": "published",
+   "published": {
+    "collection": "competition-suites/sat-shortcut-challenge-tier1",
+    "instance": "php_11_10",
+    "readme": "benchmarks/competition-suites/sat-shortcut-challenge-tier1/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "0.65 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 0.65,
+   "kissat_published": "1,761.67 ms",
+   "cadical_published": "45.25 s",
+   "other_cells": [
+    "0.64 ms",
+    "1.66 ms",
+    "0.83 ms"
+   ],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 17.154469399065743
+  },
+  {
+   "name": "php_13_12",
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/php_13_12.cnf",
+   "collection": "shortcut-tier1-php",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.048881,
+   "ergodis_range_ms": [
+    0.046627,
+    0.057086
+   ],
+   "status": "published",
+   "published": {
+    "collection": "competition-suites/sat-shortcut-challenge-tier1",
+    "instance": "php_13_12",
+    "readme": "benchmarks/competition-suites/sat-shortcut-challenge-tier1/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "0.69 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 0.69,
+   "kissat_published": ">300 s",
+   "cadical_published": ">300 s",
+   "other_cells": [
+    "1.72 ms"
+   ],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 14.115914158875636
+  },
+  {
+   "name": "php_8_7",
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/php_8_7.cnf",
+   "collection": "shortcut-tier1-php",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.031248,
+   "ergodis_range_ms": [
+    0.023083,
+    0.077354
+   ],
+   "status": "published",
+   "published": {
+    "collection": "competition-suites/sat-shortcut-challenge-tier1",
+    "instance": "php_8_7",
+    "readme": "benchmarks/competition-suites/sat-shortcut-challenge-tier1/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "0.64 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 0.64,
+   "kissat_published": "51.06 ms",
+   "cadical_published": "42.37 ms",
+   "other_cells": [
+    "0.61 ms",
+    "1.76 ms",
+    "0.79 ms"
+   ],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 20.48131080389145
+  },
+  {
+   "name": "php_9_8",
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/php_9_8.cnf",
+   "collection": "shortcut-tier1-php",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.030597,
+   "ergodis_range_ms": [
+    0.026359,
+    0.03191
+   ],
+   "status": "published",
+   "published": {
+    "collection": "combinatorial/dense-solver-synthetic-php",
+    "instance": "php9x8-pairwise",
+    "readme": "benchmarks/combinatorial/dense-solver-synthetic-php/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "0.62 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 0.62,
+   "kissat_published": "65.15 ms",
+   "cadical_published": "280.57 ms",
+   "other_cells": [
+    "0.65 ms",
+    "0.61 ms",
+    "1.65 ms",
+    "0.81 ms"
+   ],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 20.26342451874367
+  },
+  {
+   "name": "tseitin_n100_sat",
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/tseitin_n100_sat.cnf",
+   "collection": "shortcut-tier1-tseitin",
+   "declared": "SAT",
+   "ergodis_ms": 0.042319,
+   "ergodis_range_ms": [
+    0.035576,
+    0.102941
+   ],
+   "status": "published",
+   "published": {
+    "collection": "competition-suites/sat-shortcut-challenge-tier1",
+    "instance": "tseitin_n100_sat",
+    "readme": "benchmarks/competition-suites/sat-shortcut-challenge-tier1/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "0.74 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 0.74,
+   "kissat_published": "6.15 ms",
+   "cadical_published": "10.65 ms",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 17.486235497058058
+  },
+  {
+   "name": "tseitin_n100_unsat",
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/tseitin_n100_unsat.cnf",
+   "collection": "shortcut-tier1-tseitin",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.07012,
+   "ergodis_range_ms": [
+    0.057716,
+    0.905315
+   ],
+   "status": "published",
+   "published": {
+    "collection": "competition-suites/sat-shortcut-challenge-tier1",
+    "instance": "tseitin_n100_unsat",
+    "readme": "benchmarks/competition-suites/sat-shortcut-challenge-tier1/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "0.69 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 0.69,
+   "kissat_published": "23.41 s",
+   "cadical_published": "271.99 s",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 9.840273816314888
+  },
+  {
+   "name": "tseitin_n200_sat",
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/tseitin_n200_sat.cnf",
+   "collection": "shortcut-tier1-tseitin",
+   "declared": "SAT",
+   "ergodis_ms": 0.071242,
+   "ergodis_range_ms": [
+    0.056275,
+    0.153063
+   ],
+   "status": "published",
+   "published": {
+    "collection": "competition-suites/sat-shortcut-challenge-tier1",
+    "instance": "tseitin_n200_sat",
+    "readme": "benchmarks/competition-suites/sat-shortcut-challenge-tier1/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "0.77 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 0.77,
+   "kissat_published": "5.86 ms",
+   "cadical_published": "9.05 ms",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 10.80823109963224
+  },
+  {
+   "name": "tseitin_n200_unsat",
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/tseitin_n200_unsat.cnf",
+   "collection": "shortcut-tier1-tseitin",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.135261,
+   "ergodis_range_ms": [
+    0.088584,
+    0.166929
+   ],
+   "status": "published",
+   "published": {
+    "collection": "competition-suites/sat-shortcut-challenge-tier1",
+    "instance": "tseitin_n200_unsat",
+    "readme": "benchmarks/competition-suites/sat-shortcut-challenge-tier1/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "0.71 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 0.71,
+   "kissat_published": ">300 s",
+   "cadical_published": ">300 s",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 5.249110978035058
+  },
+  {
+   "name": "tseitin_n20_unsat",
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/tseitin_n20_unsat.cnf",
+   "collection": "shortcut-tier1-tseitin",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.043541,
+   "ergodis_range_ms": [
+    0.040194,
+    0.072124
+   ],
+   "status": "published",
+   "published": {
+    "collection": "competition-suites/sat-shortcut-challenge-tier1",
+    "instance": "tseitin_n20_unsat",
+    "readme": "benchmarks/competition-suites/sat-shortcut-challenge-tier1/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "0.65 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 0.65,
+   "kissat_published": "3.44 ms",
+   "cadical_published": "7.97 ms",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 14.92845823476723
+  },
+  {
+   "name": "tseitin_n30_unsat",
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/tseitin_n30_unsat.cnf",
+   "collection": "shortcut-tier1-tseitin",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.044814,
+   "ergodis_range_ms": [
+    0.044012,
+    0.045284
+   ],
+   "status": "published",
+   "published": {
+    "collection": "competition-suites/sat-shortcut-challenge-tier1",
+    "instance": "tseitin_n30_unsat",
+    "readme": "benchmarks/competition-suites/sat-shortcut-challenge-tier1/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "0.65 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 0.65,
+   "kissat_published": "10.78 ms",
+   "cadical_published": "15.61 ms",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 14.504395947694917
+  },
+  {
+   "name": "tseitin_n40_sat",
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/tseitin_n40_sat.cnf",
+   "collection": "shortcut-tier1-tseitin",
+   "declared": "SAT",
+   "ergodis_ms": 0.041427,
+   "ergodis_range_ms": [
+    0.039463,
+    0.045475
+   ],
+   "status": "published",
+   "published": {
+    "collection": "competition-suites/sat-shortcut-challenge-tier1",
+    "instance": "tseitin_n40_sat",
+    "readme": "benchmarks/competition-suites/sat-shortcut-challenge-tier1/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "0.69 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 0.69,
+   "kissat_published": "2.94 ms",
+   "cadical_published": "10.21 ms",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 16.655804185676008
+  },
+  {
+   "name": "tseitin_n40_unsat",
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/tseitin_n40_unsat.cnf",
+   "collection": "shortcut-tier1-tseitin",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.044874,
+   "ergodis_range_ms": [
+    0.035455,
+    0.047088
+   ],
+   "status": "published",
+   "published": {
+    "collection": "competition-suites/sat-shortcut-challenge-tier1",
+    "instance": "tseitin_n40_unsat",
+    "readme": "benchmarks/competition-suites/sat-shortcut-challenge-tier1/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "0.66 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 0.66,
+   "kissat_published": "40.08 ms",
+   "cadical_published": "47.25 ms",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 14.707848642866695
+  },
+  {
+   "name": "tseitin_n60_unsat",
+   "source": "sat-shortcut-challenge",
+   "path": "instances/tier1/tseitin_n60_unsat.cnf",
+   "collection": "shortcut-tier1-tseitin",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.051997,
+   "ergodis_range_ms": [
+    0.046937,
+    0.055232
+   ],
+   "status": "published",
+   "published": {
+    "collection": "competition-suites/sat-shortcut-challenge-tier1",
+    "instance": "tseitin_n60_unsat",
+    "readme": "benchmarks/competition-suites/sat-shortcut-challenge-tier1/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "0.67 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 0.67,
+   "kissat_published": "307.68 ms",
+   "cadical_published": "517.35 ms",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 12.88535877069831
+  },
+  {
+   "name": "tseitin_exp_n120",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/algebraic/tseitin-expanders/cnf-converted/tseitin_exp_n120.cnf.xz",
+   "collection": "tseitin-expanders",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.101259,
+   "ergodis_range_ms": [
+    0.0856,
+    0.103583
+   ],
+   "status": "published",
+   "published": {
+    "collection": "algebraic/tseitin-expanders",
+    "instance": "tseitin_exp_n120",
+    "readme": "benchmarks/algebraic/tseitin-expanders/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "0.64 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 0.64,
+   "kissat_published": ">5,000 s (T/O)",
+   "cadical_published": ">5,000 s (T/O)",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 6.320425838690882
+  },
+  {
+   "name": "tseitin_exp_n300",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/algebraic/tseitin-expanders/cnf-converted/tseitin_exp_n300.cnf.xz",
+   "collection": "tseitin-expanders",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.195073,
+   "ergodis_range_ms": [
+    0.194002,
+    0.195184
+   ],
+   "status": "published",
+   "published": {
+    "collection": "algebraic/tseitin-expanders",
+    "instance": "tseitin_exp_n300",
+    "readme": "benchmarks/algebraic/tseitin-expanders/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "0.66 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 0.66,
+   "kissat_published": ">5,000 s (T/O)",
+   "cadical_published": ">5,000 s (T/O)",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 3.3833487976296057
+  },
+  {
+   "name": "tseitin_exp_n60",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/algebraic/tseitin-expanders/cnf-converted/tseitin_exp_n60.cnf.xz",
+   "collection": "tseitin-expanders",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.066213,
+   "ergodis_range_ms": [
+    0.062817,
+    0.119012
+   ],
+   "status": "published",
+   "published": {
+    "collection": "algebraic/tseitin-expanders",
+    "instance": "tseitin_exp_n60",
+    "readme": "benchmarks/algebraic/tseitin-expanders/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "0.60 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 0.6,
+   "kissat_published": "58.59 ms",
+   "cadical_published": "546.39 ms",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 9.061664627792126
+  },
+  {
+   "name": "tseitin_prism_n400",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/algebraic/tseitin-expanders/cnf-converted/tseitin_prism_n400.cnf.xz",
+   "collection": "tseitin-expanders",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.282867,
+   "ergodis_range_ms": [
+    0.276876,
+    0.309066
+   ],
+   "status": "published",
+   "published": {
+    "collection": "algebraic/tseitin-expanders",
+    "instance": "tseitin_prism_n400",
+    "readme": "benchmarks/algebraic/tseitin-expanders/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "0.68 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 0.68,
+   "kissat_published": "13.60 ms",
+   "cadical_published": "9.56 ms",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 2.4039566297942145
+  },
+  {
+   "name": "vlsat2_1022_14955",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/circuits-hardware/vlsat-2/cnf-orig/vlsat2_1022_14955.cnf.xz",
+   "collection": "vlsat-2",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.662194,
+   "ergodis_range_ms": [
+    0.361333,
+    2.750167
+   ],
+   "status": "published",
+   "published": {
+    "collection": "circuits-hardware/vlsat-2",
+    "instance": "vlsat2_1022_14955",
+    "readme": "benchmarks/circuits-hardware/vlsat-2/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "3.52 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 3.52,
+   "kissat_published": "2,513.63 ms",
+   "cadical_published": ">5 s",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 5.315662781601767
+  },
+  {
+   "name": "vlsat2_1125_15795",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/circuits-hardware/vlsat-2/cnf-orig/vlsat2_1125_15795.cnf.xz",
+   "collection": "vlsat-2",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.371653,
+   "ergodis_range_ms": [
+    0.37026,
+    0.383625
+   ],
+   "status": "published",
+   "published": {
+    "collection": "circuits-hardware/vlsat-2",
+    "instance": "vlsat2_1125_15795",
+    "readme": "benchmarks/circuits-hardware/vlsat-2/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "3.74 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 3.74,
+   "kissat_published": ">5 s",
+   "cadical_published": ">5 s",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 10.063150304181589
+  },
+  {
+   "name": "vlsat2_544_8738",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/circuits-hardware/vlsat-2/cnf-orig/vlsat2_544_8738.cnf.xz",
+   "collection": "vlsat-2",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.208739,
+   "ergodis_range_ms": [
+    0.191597,
+    0.213979
+   ],
+   "status": "published",
+   "published": {
+    "collection": "circuits-hardware/vlsat-2",
+    "instance": "vlsat2_544_8738",
+    "readme": "benchmarks/circuits-hardware/vlsat-2/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "1.07 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 1.07,
+   "kissat_published": ">5 s",
+   "cadical_published": ">5 s",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 5.126018616549854
+  },
+  {
+   "name": "vlsat2_600_11440",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/circuits-hardware/vlsat-2/cnf-orig/vlsat2_600_11440.cnf.xz",
+   "collection": "vlsat-2",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.283357,
+   "ergodis_range_ms": [
+    0.278138,
+    0.335334
+   ],
+   "status": "published",
+   "published": {
+    "collection": "circuits-hardware/vlsat-2",
+    "instance": "vlsat2_600_11440",
+    "readme": "benchmarks/circuits-hardware/vlsat-2/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "1.24 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 1.24,
+   "kissat_published": ">5 s",
+   "cadical_published": ">5 s",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 4.37610505475425
+  },
+  {
+   "name": "vlsat2_684_13953",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/circuits-hardware/vlsat-2/cnf-orig/vlsat2_684_13953.cnf.xz",
+   "collection": "vlsat-2",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.331016,
+   "ergodis_range_ms": [
+    0.319786,
+    0.401288
+   ],
+   "status": "published",
+   "published": {
+    "collection": "circuits-hardware/vlsat-2",
+    "instance": "vlsat2_684_13953",
+    "readme": "benchmarks/circuits-hardware/vlsat-2/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "2.66 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 2.66,
+   "kissat_published": "869.17 ms",
+   "cadical_published": ">5 s",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 8.035865335814584
+  },
+  {
+   "name": "vlsat2_684_9417",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/circuits-hardware/vlsat-2/cnf-orig/vlsat2_684_9417.cnf.xz",
+   "collection": "vlsat-2",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.26858,
+   "ergodis_range_ms": [
+    0.24676,
+    0.394705
+   ],
+   "status": "published",
+   "published": {
+    "collection": "circuits-hardware/vlsat-2",
+    "instance": "vlsat2_684_9417",
+    "readme": "benchmarks/circuits-hardware/vlsat-2/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "2.44 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 2.44,
+   "kissat_published": "807.75 ms",
+   "cadical_published": ">5 s",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 9.084816442028446
+  },
+  {
+   "name": "vlsat2_708_10259",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/circuits-hardware/vlsat-2/cnf-orig/vlsat2_708_10259.cnf.xz",
+   "collection": "vlsat-2",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.243523,
+   "ergodis_range_ms": [
+    0.231191,
+    0.380679
+   ],
+   "status": "published",
+   "published": {
+    "collection": "circuits-hardware/vlsat-2",
+    "instance": "vlsat2_708_10259",
+    "readme": "benchmarks/circuits-hardware/vlsat-2/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "2.57 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 2.57,
+   "kissat_published": "652.52 ms",
+   "cadical_published": ">5 s",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 10.553417952308406
+  },
+  {
+   "name": "vlsat2_736_11022",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/circuits-hardware/vlsat-2/cnf-orig/vlsat2_736_11022.cnf.xz",
+   "collection": "vlsat-2",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.245938,
+   "ergodis_range_ms": [
+    0.243324,
+    0.250487
+   ],
+   "status": "published",
+   "published": {
+    "collection": "circuits-hardware/vlsat-2",
+    "instance": "vlsat2_736_11022",
+    "readme": "benchmarks/circuits-hardware/vlsat-2/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "1.22 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 1.22,
+   "kissat_published": ">5 s",
+   "cadical_published": ">5 s",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 4.9605998259724
+  },
+  {
+   "name": "vlsat2_798_17543",
+   "source": "SAT-benchmarks",
+   "path": "benchmarks/circuits-hardware/vlsat-2/cnf-orig/vlsat2_798_17543.cnf.xz",
+   "collection": "vlsat-2",
+   "declared": "UNSAT",
+   "ergodis_ms": 0.452764,
+   "ergodis_range_ms": [
+    0.377634,
+    0.548292
+   ],
+   "status": "published",
+   "published": {
+    "collection": "circuits-hardware/vlsat-2",
+    "instance": "vlsat2_798_17543",
+    "readme": "benchmarks/circuits-hardware/vlsat-2/README.md",
+    "host": "AMD Ryzen 9 5950X",
+    "raw": "3.22 ms",
+    "column": "Frobenius 1C"
+   },
+   "frobenius_ms": 3.22,
+   "kissat_published": ">5 s",
+   "cadical_published": ">5 s",
+   "other_cells": [],
+   "frobenius_resolution_ms": 0.01,
+   "ratio": 7.11187285208188
+  }
+ ],
+ "inputs": {
+  "sat-structured-2026-12-09.raw.jsonl": "069af76e1d81aba3618bb073afa78880c42c75e5d08e678d7b1e13944c2c6e70",
+  "sat-frobenius-published-cells-2026-12-09.json": "d316da7f69aa63bb9ae76d04ab21a05f67a79dee971670a9cd22f59fd6d84a9b",
+  "sat-kissat-calibration-2026-12-04.jsonl": "7abed574be2d7c42edc2f20dc3a0d4ef5ea375adf980a98e63d65ac1bd14d708",
+  "sat-structured-ergodis-interim-2026-12-09.raw.jsonl": "614d46458f4ead73d4f687f1ab9ff5a31797b3fd0fbee78687fef88bd9ddd9b2"
+ },
+ "interim": {
+  "file": "sat-structured-ergodis-interim-2026-12-09.raw.jsonl",
+  "sha256": "614d46458f4ead73d4f687f1ab9ff5a31797b3fd0fbee78687fef88bd9ddd9b2",
+  "ergodis_revision": "53dc0968",
+  "executables": {
+   "parity": "33e21c2e104babd22d92e9221269236b9ff4e8c1653846dfb5eb2e8a307b9427",
+   "clique": "5d2c5383a9d7869e9e2545f7a7db485dad94f5e59b16a734f08661dd2e926082"
+  },
+  "started": "2026-12-09T15:33:10-0700",
+  "host": "CPU 1 (AMD Ryzen AI 9 HX 370 w/ Radeon 890M, max 5157895 kHz, governor performance)",
+  "cpu": 1,
+  "load_1m": {
+   "median": 6.85302734375,
+   "min": 6.85302734375,
+   "max": 6.85302734375
+  },
+  "families": [
+   "f2-frobenius-circulants"
+  ],
+  "files": [
+   "benchmarks/algebraic/f2-frobenius-circulants/cnf-converted/f2_frobenius_n1024_unsat.cnf.xz",
+   "benchmarks/algebraic/f2-frobenius-circulants/cnf-converted/f2_frobenius_n256_unsat.cnf.xz",
+   "benchmarks/algebraic/f2-frobenius-circulants/cnf-converted/f2_frobenius_n4096.cnf.xz"
+  ],
+  "reused": {
+   "file": "sat-structured-2026-12-09.raw.jsonl",
+   "raw_sha256": "069af76e1d81aba3618bb073afa78880c42c75e5d08e678d7b1e13944c2c6e70",
+   "ergodis_revision": "f2ff4164",
+   "started": "2026-12-08T19:18:05-0700"
+  }
+ }
+}

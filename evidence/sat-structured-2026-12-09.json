@@ -1383,7 +1383,7 @@
    "count": "Each distinct formula counts once, against the fastest baseline that decided it: win, level, loss, or only when no baseline decided it.",
    "self_reported": "When the fastest baseline's own reading is above 0.00 s, the formula is ranked on the comparison's clocks by the shared rule: a tie when the round ranges overlap, the baseline's range widened by half its 10 ms print resolution.",
    "process_wall": "When the fastest baseline's own reading is 0.00 s, below its clock resolution, the formula is ranked by process wall time from launch to exit against the decided baseline whose process finished first, by the same round-range overlap rule. The rule also applies when another baseline reads 0.01 s or more. The baseline is chosen by its median process wall time while the rule compares round ranges, so another decided baseline could rank a formula better for the baselines; on this data, no formula ranks better for the baselines against another decided baseline. The Ergodis process also checks its certificate and writes JSON output, so this ranking can only favour the baselines.",
-   "refused": "Every other distinct formula in the collections the inputs come from counts as refused, whatever the baselines would take. Both examples explicitly refuse every one they run on, with no timeout or crash. Gate-family inputs, which Ergodis decides only with a separate tool outside this comparison, count here, as would files over the examples' input limit."
+   "refused": "Every other distinct formula in the collections the inputs come from counts as refused, whatever the baselines would take. Both examples explicitly refuse every one they run on, with no timeout or crash. Gate-family inputs count here because the two public examples do not decide them, even where an Ergodis route that is not yet public does. Files over the examples' input limit would count here too."
   },
   "counts": {
    "win": 59,
@@ -3274,6 +3274,6 @@
  },
  "refusals": {
   "file": "sat-structured-2026-12-09.refusals.json",
-  "sha256": "f2ae84a4031b0857b22d3758e6bc6e69e2db77bfdc99346c7a6e5573e3ed7923"
+  "sha256": "a9a3dfa398a20d771710c08161675268848f603c703f572782f7e52e9fdb2001"
  }
 }

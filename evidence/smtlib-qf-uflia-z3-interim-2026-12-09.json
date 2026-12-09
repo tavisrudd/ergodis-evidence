@@ -1,0 +1,580 @@
+{
+  "schema": "smt-compare-summary.v1",
+  "raw_file": "smtlib-qf-uflia-z3-2026-12-07.raw.jsonl",
+  "raw_sha256": "17f9fc8521557a659e47b151af472ac70163e2ea971fa61c0628854e5cbe637b",
+  "header": {
+    "schema": "smt-compare.v3",
+    "manifest": "smt-qf-uflia-manifest.json",
+    "manifest_sha256": "9ae8bb35cbba32d7d7036b6b734f8761d5e73dff996c80f62d0cd7bd3e91abcd",
+    "files": 659,
+    "timeout_s": 10.0,
+    "check_timeout_s": 20.0,
+    "rounds": 3,
+    "host": {
+      "host_id": "f461a508-9aa5-42b4-b445-770aa2f14576",
+      "system": "Linux",
+      "release": "7.2.14",
+      "version": "#1-NixOS SMP PREEMPT_DYNAMIC Fri Oct 30 12:08:34 UTC 2026",
+      "machine": "x86_64",
+      "processor": "",
+      "cpu_model": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+      "logical_cpus": 24,
+      "physical_cores": 12,
+      "total_memory_bytes": 28871585792,
+      "measured_cpu": {
+        "cpu": 3,
+        "governor": "performance",
+        "max_khz": "5157895",
+        "boost": "1",
+        "no_turbo": null,
+        "thread_siblings": [
+          3,
+          15
+        ]
+      }
+    },
+    "harness": {
+      "cpus": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "started": "2026-12-07T14:32:05-0700",
+      "scripts": {
+        "scripts/smtlib_z3_comparison.py": "42073876fa04448b5fee10ae0d4aec4551d5d093ef143242770e9c60b2289890",
+        "python/provenance.py": "99ba87ffc848c03772dccf4b4eb61d88eb6cb4350973d0153d58c1223f8e3977"
+      }
+    },
+    "ergodis": {
+      "exe": "ergodis-85750c4a-set-production",
+      "sha256": "6273859feec0f4b1a41f9e26a1e7c335780dfd5b11909ed17c9f1ead29f45843",
+      "version": "ergodis 0.1.0",
+      "build": {
+        "source_revision": "85750c4a",
+        "source_dirty": false,
+        "sha256": "6273859feec0f4b1a41f9e26a1e7c335780dfd5b11909ed17c9f1ead29f45843",
+        "compiler": "rustc 1.95.0 (59807616e 2026-04-14) (built from a source tarball)",
+        "profile": "release",
+        "features": "-"
+      },
+      "revision": "85750c4a"
+    },
+    "z3": {
+      "exe": "z3",
+      "sha256": "9d864f53188ddc26eae4aa915b515d50885d4481f1d97e1503b225b5a5ee7824",
+      "version": "Z3 version 4.16.0 - 64 bit",
+      "build": null
+    },
+    "arms": [
+      "ergodis",
+      "z3proof",
+      "z3"
+    ],
+    "dense_boundary": false,
+    "boundary": {
+      "ergodis.ns": "solve_ns of `smt --no-check --check-time`: solve to the in-memory answer and proof; checking timed separately; no certificate bytes written",
+      "ergodis.emit_ns": "writing and flushing the dense certificate bytes, when the executable reports it; the dense boundary is ns + emit_ns",
+      "ergodis.check_ns": "in-process certificate checking of a separate checked run",
+      "z3proof.ns": "Z3 with proofs on; from sending each check-sat, after every earlier command is acknowledged, to reading its answer, including one pipe round trip (rtt_ns); the clock rankings use",
+      "z3proof.print_ns": "from sending (get-proof) or (get-model) to reading the echo after its text: text output and pipe transfer, under its own time limit",
+      "z3.ns": "Z3 at its default options, without proofs, a reference; from sending each check-sat, after every earlier command is acknowledged, to reading its answer, including one pipe round trip (rtt_ns)",
+      "wall_ns": "process launch to exit, diagnostic only",
+      "maxrss_kib": "peak resident memory of the solver process, from GNU time",
+      "limit": "wall limit per process from launch, extended by any proof or model printing; Ergodis also gets it as --timeout, and an answer counts only when Ergodis exits, or Z3 gives its last answer, within it"
+    }
+  },
+  "families": [
+    {
+      "family": "TwoSquares",
+      "files": 21,
+      "ergodis_decided": 21,
+      "ergodis_refused": 0,
+      "z3_proofs_decided": 21,
+      "z3_default_decided": 21,
+      "both_decided": 21,
+      "ergodis_faster": 14,
+      "z3_proofs_faster": 4,
+      "tied": 3,
+      "findings": 0,
+      "ergodis_par2_ms": 0.071,
+      "z3_proofs_par2_ms": 0.3515,
+      "z3_default_par2_ms": 0.345,
+      "ergodis_par2_s": 0.0001,
+      "z3_proofs_par2_s": 0.0004,
+      "z3_default_par2_s": 0.0003,
+      "peak_rss": {
+        "ergodis": {
+          "median_kib": 3752,
+          "max_kib": 3924
+        },
+        "z3_proofs": {
+          "median_kib": 26336,
+          "max_kib": 26684
+        },
+        "z3_default": {
+          "median_kib": 26380,
+          "max_kib": 26768
+        }
+      },
+      "both_times_ms": {
+        "ergodis_median": 0.066584,
+        "ergodis_p95": 0.089948,
+        "ergodis_geomean": 0.07023408083464416,
+        "ergodis_geomean_ci95": [
+          0.06618365603610825,
+          0.07488442722699265
+        ],
+        "z3_proofs_median": 0.449256,
+        "z3_proofs_p95": 0.5298269999999999,
+        "z3_proofs_geomean": 0.23904997939450764,
+        "z3_proofs_geomean_ci95": [
+          0.14824827686067382,
+          0.3629113422682892
+        ],
+        "z3_default_median": 0.43587200000000004,
+        "z3_default_geomean": 0.2224361976801465,
+        "z3_default_geomean_ci95": [
+          0.13478697740104612,
+          0.3643308195587124
+        ],
+        "ratio_geomean": 3.403617966572607,
+        "ratio_ci95": [
+          2.157866730797511,
+          5.232024112870154
+        ]
+      },
+      "checking": {
+        "accepted": 21,
+        "median_ms": 0.007123,
+        "p95_ms": 0.02162,
+        "median_ratio_to_solve": 0.09406057118945496
+      }
+    },
+    {
+      "family": "Wisa",
+      "files": 223,
+      "ergodis_decided": 223,
+      "ergodis_refused": 0,
+      "z3_proofs_decided": 223,
+      "z3_default_decided": 223,
+      "both_decided": 223,
+      "ergodis_faster": 212,
+      "z3_proofs_faster": 11,
+      "tied": 0,
+      "findings": 0,
+      "ergodis_par2_ms": 2.5917,
+      "z3_proofs_par2_ms": 7.2425,
+      "z3_default_par2_ms": 4.609,
+      "ergodis_par2_s": 0.0026,
+      "z3_proofs_par2_s": 0.0072,
+      "z3_default_par2_s": 0.0046,
+      "peak_rss": {
+        "ergodis": {
+          "median_kib": 4696,
+          "max_kib": 9576
+        },
+        "z3_proofs": {
+          "median_kib": 28148,
+          "max_kib": 29648
+        },
+        "z3_default": {
+          "median_kib": 27556,
+          "max_kib": 28228
+        }
+      },
+      "both_times_ms": {
+        "ergodis_median": 1.69688,
+        "ergodis_p95": 10.164066,
+        "ergodis_geomean": 1.6436840188964572,
+        "ergodis_geomean_ci95": [
+          1.456253718318329,
+          1.8578763769932682
+        ],
+        "z3_proofs_median": 5.095728,
+        "z3_proofs_p95": 17.941397000000002,
+        "z3_proofs_geomean": 5.759102025761269,
+        "z3_proofs_geomean_ci95": [
+          5.291924593304766,
+          6.275522719226802
+        ],
+        "z3_default_median": 3.594693,
+        "z3_default_geomean": 3.503991697963386,
+        "z3_default_geomean_ci95": [
+          3.1936047043502214,
+          3.8561103287339544
+        ],
+        "ratio_geomean": 3.503776857079767,
+        "ratio_ci95": [
+          3.186743304576878,
+          3.8280148195983488
+        ]
+      },
+      "checking": {
+        "accepted": 223,
+        "median_ms": 0.016561,
+        "p95_ms": 1.050446,
+        "median_ratio_to_solve": 0.00996259348875713
+      }
+    },
+    {
+      "family": "wisas",
+      "files": 108,
+      "ergodis_decided": 102,
+      "ergodis_refused": 0,
+      "z3_proofs_decided": 107,
+      "z3_default_decided": 107,
+      "both_decided": 102,
+      "ergodis_faster": 47,
+      "z3_proofs_faster": 57,
+      "tied": 3,
+      "findings": 0,
+      "ergodis_par2_ms": 1315.7865,
+      "z3_proofs_par2_ms": 382.5632,
+      "z3_default_par2_ms": 349.3452,
+      "ergodis_par2_s": 1.3158,
+      "z3_proofs_par2_s": 0.3826,
+      "z3_default_par2_s": 0.3493,
+      "peak_rss": {
+        "ergodis": {
+          "median_kib": 8962,
+          "max_kib": 2557376
+        },
+        "z3_proofs": {
+          "median_kib": 29128,
+          "max_kib": 520332
+        },
+        "z3_default": {
+          "median_kib": 28376,
+          "max_kib": 35584
+        }
+      },
+      "both_times_ms": {
+        "ergodis_median": 10.579556,
+        "ergodis_p95": 883.646558,
+        "ergodis_geomean": 12.827499578374832,
+        "ergodis_geomean_ci95": [
+          8.442747494830845,
+          19.89682303905142
+        ],
+        "z3_proofs_median": 6.319155,
+        "z3_proofs_p95": 349.10822,
+        "z3_proofs_geomean": 11.137203002300605,
+        "z3_proofs_geomean_ci95": [
+          8.367143392709936,
+          15.433382887682733
+        ],
+        "z3_default_median": 8.944332,
+        "z3_default_geomean": 15.783577801305363,
+        "z3_default_geomean_ci95": [
+          11.09841769153091,
+          22.587780226174885
+        ],
+        "ratio_geomean": 0.8682286781031119,
+        "ratio_ci95": [
+          0.6587832408890194,
+          1.150408092179793
+        ]
+      },
+      "checking": {
+        "accepted": 102,
+        "median_ms": 0.031419,
+        "p95_ms": 108.332362,
+        "median_ratio_to_solve": 0.003836620251076293
+      }
+    },
+    {
+      "family": "Hash",
+      "files": 198,
+      "ergodis_decided": 198,
+      "ergodis_refused": 0,
+      "z3_proofs_decided": 198,
+      "z3_default_decided": 198,
+      "both_decided": 198,
+      "ergodis_faster": 69,
+      "z3_proofs_faster": 127,
+      "tied": 2,
+      "findings": 0,
+      "ergodis_par2_ms": 39.7415,
+      "z3_proofs_par2_ms": 2.3887,
+      "z3_default_par2_ms": 1.8977,
+      "ergodis_par2_s": 0.0397,
+      "z3_proofs_par2_s": 0.0024,
+      "z3_default_par2_s": 0.0019,
+      "peak_rss": {
+        "ergodis": {
+          "median_kib": 5864,
+          "max_kib": 125792
+        },
+        "z3_proofs": {
+          "median_kib": 27746,
+          "max_kib": 37396
+        },
+        "z3_default": {
+          "median_kib": 27194,
+          "max_kib": 29932
+        }
+      },
+      "both_times_ms": {
+        "ergodis_median": 4.389874,
+        "ergodis_p95": 150.445574,
+        "ergodis_geomean": 1.4716081471722957,
+        "ergodis_geomean_ci95": [
+          0.8911582228349039,
+          2.4635149359537247
+        ],
+        "z3_proofs_median": 1.8315,
+        "z3_proofs_p95": 6.720865000000001,
+        "z3_proofs_geomean": 1.3059329769826131,
+        "z3_proofs_geomean_ci95": [
+          1.0922540837954733,
+          1.5677760698706809
+        ],
+        "z3_default_median": 1.563682,
+        "z3_default_geomean": 0.8983375964676228,
+        "z3_default_geomean_ci95": [
+          0.7164509462919043,
+          1.1148279024610712
+        ],
+        "ratio_geomean": 0.8874189637315962,
+        "ratio_ci95": [
+          0.6372542045346246,
+          1.2507120886619836
+        ]
+      },
+      "checking": {
+        "accepted": 198,
+        "median_ms": 0.019146,
+        "p95_ms": 0.048961,
+        "median_ratio_to_solve": 0.0026487270354248913
+      }
+    },
+    {
+      "family": "EufLaArithmetic",
+      "interim_files": 33,
+      "files": 33,
+      "ergodis_decided": 33,
+      "ergodis_refused": 0,
+      "z3_proofs_decided": 33,
+      "z3_default_decided": 33,
+      "both_decided": 33,
+      "ergodis_faster": 33,
+      "z3_proofs_faster": 0,
+      "tied": 0,
+      "findings": 0,
+      "ergodis_par2_ms": 2.3566,
+      "z3_proofs_par2_ms": 17.8628,
+      "z3_default_par2_ms": 12.3565,
+      "ergodis_par2_s": 0.0024,
+      "z3_proofs_par2_s": 0.0179,
+      "z3_default_par2_s": 0.0124,
+      "peak_rss": {
+        "ergodis": {
+          "median_kib": 9288,
+          "max_kib": 20832
+        },
+        "z3_proofs": {
+          "median_kib": 28272,
+          "max_kib": 31156
+        },
+        "z3_default": {
+          "median_kib": 27228,
+          "max_kib": 27908
+        }
+      },
+      "both_times_ms": {
+        "ergodis_median": 2.055614,
+        "ergodis_p95": 5.097328,
+        "ergodis_geomean": 1.7622656854025691,
+        "ergodis_geomean_ci95": [
+          1.3264265240223507,
+          2.329432602229745
+        ],
+        "z3_proofs_median": 9.630764,
+        "z3_proofs_p95": 56.133436,
+        "z3_proofs_geomean": 11.151007186060358,
+        "z3_proofs_geomean_ci95": [
+          7.8927730037271795,
+          15.495699841834028
+        ],
+        "z3_default_median": 6.498711,
+        "z3_default_geomean": 7.896712048495774,
+        "z3_default_geomean_ci95": [
+          5.690385423978903,
+          11.045448006280175
+        ],
+        "ratio_geomean": 6.327653814307257,
+        "ratio_ci95": [
+          5.008132509148962,
+          7.838464164031138
+        ]
+      },
+      "checking": {
+        "accepted": 33,
+        "median_ms": 6.852432,
+        "p95_ms": 20.059176,
+        "median_ratio_to_solve": 3.6561430804219524
+      }
+    },
+    {
+      "family": "Certora",
+      "files": 76,
+      "ergodis_decided": 0,
+      "ergodis_refused": 76,
+      "z3_proofs_decided": 24,
+      "z3_default_decided": 32,
+      "both_decided": 0,
+      "ergodis_faster": 0,
+      "z3_proofs_faster": 24,
+      "tied": 0,
+      "findings": 0,
+      "ergodis_par2_ms": 20000.0,
+      "z3_proofs_par2_ms": 14664.3291,
+      "z3_default_par2_ms": 12803.1105,
+      "ergodis_par2_s": 20.0,
+      "z3_proofs_par2_s": 14.6643,
+      "z3_default_par2_s": 12.8031,
+      "peak_rss": {
+        "ergodis": {
+          "median_kib": 6442,
+          "max_kib": 113404
+        },
+        "z3_proofs": {
+          "median_kib": 83338,
+          "max_kib": 220588
+        },
+        "z3_default": {
+          "median_kib": 64388,
+          "max_kib": 559008
+        }
+      },
+      "both_times_ms": null,
+      "z3_proofs_only_ms": {
+        "median": 1786.673318,
+        "geomean": 976.5454772544533,
+        "geomean_ci95": [
+          422.63590951898044,
+          2135.7154688987616
+        ]
+      },
+      "z3_default_only_ms": {
+        "median": 2040.24174,
+        "geomean": 1050.159758368827,
+        "geomean_ci95": [
+          529.8853751578928,
+          2085.1725445765305
+        ]
+      },
+      "checking": null
+    }
+  ],
+  "total": {
+    "family": "All",
+    "interim_files": 33,
+    "files": 659,
+    "ergodis_decided": 577,
+    "ergodis_refused": 76,
+    "z3_proofs_decided": 606,
+    "z3_default_decided": 614,
+    "both_decided": 577,
+    "ergodis_faster": 375,
+    "z3_proofs_faster": 223,
+    "tied": 8,
+    "findings": 0,
+    "ergodis_par2_ms": 2535.1001,
+    "z3_proofs_par2_ms": 1757.9526,
+    "z3_default_par2_ms": 1536.5466,
+    "ergodis_par2_s": 2.5351,
+    "z3_proofs_par2_s": 1.758,
+    "z3_default_par2_s": 1.5365,
+    "peak_rss": {
+      "ergodis": {
+        "median_kib": 5036,
+        "max_kib": 2557376
+      },
+      "z3_proofs": {
+        "median_kib": 28206,
+        "max_kib": 520332
+      },
+      "z3_default": {
+        "median_kib": 27524,
+        "max_kib": 559008
+      }
+    },
+    "both_times_ms": {
+      "ergodis_median": 2.152958,
+      "ergodis_p95": 135.202845,
+      "ergodis_geomean": 2.0369257307588264,
+      "ergodis_geomean_ci95": [
+        1.625457640991769,
+        2.505325202880219
+      ],
+      "z3_proofs_median": 4.211822,
+      "z3_proofs_p95": 31.395241,
+      "z3_proofs_geomean": 3.597209743236449,
+      "z3_proofs_geomean_ci95": [
+        3.182846666497547,
+        4.066058086595052
+      ],
+      "z3_default_median": 3.2067520000000003,
+      "z3_default_geomean": 2.71562202945487,
+      "z3_default_geomean_ci95": [
+        2.343987107111176,
+        3.12361494106703
+      ],
+      "ratio_geomean": 1.765999461304052,
+      "ratio_ci95": [
+        1.5306857744877076,
+        2.0487143441978977
+      ]
+    },
+    "checking": {
+      "accepted": 577,
+      "median_ms": 0.018815,
+      "p95_ms": 5.845794,
+      "median_ratio_to_solve": 0.008820492106468528
+    }
+  },
+  "interim": {
+    "evidence": "evidence/smtlib-qf-uflia-ergodis-interim-2026-12-09.raw.jsonl",
+    "raw_sha256": "9b48a777f6c49e5d432339ee7fdcfae65101522728acb521e264f856c6932315",
+    "ergodis_revision": "53dc0968",
+    "ergodis_sha256": "2e22deaeb34da3fb7a8c04d80a2bcadb19cde4ec41cd35da293288343d39f3a6",
+    "started": "2026-12-09T15:32:41-0700",
+    "host": "CPU 1 (AMD Ryzen AI 9 HX 370 w/ Radeon 890M, max 5157895 kHz, governor performance)",
+    "load_1m": {
+      "median": 8.501953125,
+      "min": 8.501953125,
+      "max": 8.501953125
+    },
+    "files": 33,
+    "families": [
+      "EufLaArithmetic"
+    ],
+    "dense_boundary": true,
+    "reused": {
+      "file": "smtlib-qf-uflia-z3-2026-12-07.raw.jsonl",
+      "raw_sha256": "17f9fc8521557a659e47b151af472ac70163e2ea971fa61c0628854e5cbe637b",
+      "ergodis_revision": "85750c4a",
+      "started": "2026-12-07T14:32:05-0700"
+    }
+  }
+}

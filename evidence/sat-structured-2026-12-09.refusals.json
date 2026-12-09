@@ -16,7 +16,7 @@
  "dedupe_rule": "one row per formula, identified by its variable count and its multiset of clauses with the literals of each clause sorted; the row kept is the first in this order: sat-shortcut-challenge, then SATLIB collections (satlib-*), then the other SAT-benchmarks collections, then SAT-benchmarks competition-suites re-publications, each by path",
  "reasons": {
   "refused": "both examples ran and neither decided it; `examples` records how each run ended, an explicit refusal (the input not recognised or over the workspace capacity), a timeout or a crash",
-  "gate-family": "a gate-family input (miter, chessboard, SHA-256): both examples ran and neither decided it; Ergodis decides such inputs only with a separate gate-family tool outside this comparison",
+  "gate-family": "a gate-family input (miter, chessboard, SHA-256): both examples ran and neither decided it. Ergodis routes that are not yet public decide some such inputs, but this comparison runs only the two public examples, so it counts as refused",
   "input-limit": "larger than the examples' input limit, so they refuse it before reading it"
  },
  "scan": {

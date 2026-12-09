@@ -1,0 +1,3310 @@
+{
+ "schema": "sat-compare-summary.v1",
+ "label": "no dense form; clock stops before JSON output",
+ "cohort": "The cohort is the set of inputs the two Ergodis examples decide, so decided counts and PAR-2 describe this selection, not a neutral suite.",
+ "manifest": "sat-structured-manifest.json",
+ "manifest_sha256": "0e587d8e6a96f5a67bc90f9e2b20a7e2ae13e72fce6d694891bc4d3081da6500",
+ "timeout_s": 300.0,
+ "rounds": 3,
+ "files_run": 71,
+ "files": 71,
+ "host": "CPU 3 (AMD Ryzen AI 9 HX 370 w/ Radeon 890M, max 5157895 kHz, governor performance)",
+ "ergodis_revision": "f2ff4164",
+ "executables": {
+  "parity": {
+   "exe": "xor_certificate-f2ff4164-set-production",
+   "sha256": "e1545084d9f314ec33a0dd29a4d7c114881525051371f2d2c5b0accd2bb3f523",
+   "version": null
+  },
+  "clique": {
+   "exe": "vlsat_clique_certificate-f2ff4164-set-production",
+   "sha256": "e99fa43a39130084fe0c0057193af64c80751afef2d96abe21084fc9a500c500",
+   "version": null
+  },
+  "kissat": {
+   "exe": "kissat",
+   "sha256": "23c940d6caf9e96364ffd62d61a04e21683510fdadfdfbdf657243fd694ec3a1",
+   "version": "4.0.4"
+  },
+  "cadical": {
+   "exe": "cadical",
+   "sha256": "a37d87df1a13395fed65a022034b4c243c437343f55fd51f228656f45b4b04eb",
+   "version": "3.0.0"
+  },
+  "cryptominisat": {
+   "exe": "cryptominisat5",
+   "sha256": "b8c19cabfe7beaeed3b40f1822279b64e6b6f10903880b153e7b16d1e529d72a",
+   "version": "5.11.21"
+  }
+ },
+ "clocks": {
+  "ergodis.native_ns": "wall-clock interval inside the example process from before the CNF file read to the complete certificate in memory (reading, parsing, recognition, certificate construction); process start, the untimed certificate check afterwards and JSON output are outside it; no dense form; clock stops before JSON output",
+  "ergodis.certificates": "each distinct certificate checked once after the rounds, untimed: parity UNSAT checked by the core verifier (verify_parity); parity SAT assignments checked clause by clause; clique certificates replayed by replay_clique",
+  "kissat.self_s": "process-time as Kissat reports it: process CPU time from start, parsing included; process CPU time each solver reports for itself, from process start, so including loading and parsing; printed to 10 ms",
+  "cadical.self_s": "total process time since initialization as CaDiCaL reports it, parsing included; process CPU time each solver reports for itself, from process start, so including loading and parsing; printed to 10 ms",
+  "cryptominisat.self_s": "Total time (this thread) as CryptoMiniSat reports it, parsing included; process CPU time each solver reports for itself, from process start, so including loading and parsing; printed to 10 ms",
+  "inputs": "every arm reads the normalized copy of each input (normalized_sha256)",
+  "cohort": "The cohort is the set of inputs the two Ergodis examples decide, so decided counts and PAR-2 describe this selection, not a neutral suite.",
+  "wall_ns": "process launch to exit, every arm; diagnostic only",
+  "maxrss_kib": "peak resident memory of the solver process, from GNU time",
+  "limit": "wall limit per process from launch; a pair that times out is not run in later rounds"
+ },
+ "families": [
+  {
+   "family": "aloul-dac02-bench",
+   "files": 13,
+   "findings": 0,
+   "ergodis": {
+    "decided": 13,
+    "median_s": 7.7705e-05
+   },
+   "baselines": {
+    "kissat": {
+     "decided": 9,
+     "timeouts": 4,
+     "excluded": 0,
+     "both": 9,
+     "ergodis_median_s": 5.9331e-05,
+     "median_s": 1.01,
+     "ratio": 30056.09177599486,
+     "ratio_files": 9,
+     "ergodis_ratio_geomean_s": 6.463750592097045e-05,
+     "ratio_geomean_s": 1.9427508101320985,
+     "below_resolution": 0,
+     "process_wall_ratio": 697.2564040885045,
+     "process_wall_files": 9,
+     "ranked_process_wall_ratio": 697.2564040885045,
+     "ranked_process_wall_files": 9,
+     "ergodis_par2_s": 0.00011564776923076924,
+     "par2_s": 194.5907692307692,
+     "ergodis_faster": 13,
+     "baseline_faster": 0,
+     "tied": 0,
+     "below_resolution_note": "below the baseline's clock resolution: it reads 0.00 s, under 5 ms, so the file gives no ratio and is ranked only as a baseline win when Ergodis's fastest round exceeds the baseline's upper bound (5 ms when every round reads 0.00 s); it enters the PAR-2 as 0",
+     "proofs": {
+      "verified": 9
+     },
+     "resolved": {
+      "files": 0,
+      "missing": 0,
+      "ergodis_median_us": null,
+      "cpu_median_us": null,
+      "floor_median_us": null,
+      "above_floor_median_us": null
+     }
+    },
+    "cadical": {
+     "decided": 8,
+     "timeouts": 5,
+     "excluded": 0,
+     "both": 8,
+     "ergodis_median_s": 5.7903e-05,
+     "median_s": 0.24,
+     "ratio": 6042.833583171671,
+     "ratio_files": 8,
+     "ergodis_ratio_geomean_s": 6.130767851959278e-05,
+     "ratio_geomean_s": 0.37047209866448766,
+     "below_resolution": 0,
+     "process_wall_ratio": 130.19745483238398,
+     "process_wall_files": 8,
+     "ranked_process_wall_ratio": 130.19745483238398,
+     "ranked_process_wall_files": 8,
+     "ergodis_par2_s": 0.00011564776923076924,
+     "par2_s": 233.3623076923077,
+     "ergodis_faster": 13,
+     "baseline_faster": 0,
+     "tied": 0,
+     "below_resolution_note": "below the baseline's clock resolution: it reads 0.00 s, under 5 ms, so the file gives no ratio and is ranked only as a baseline win when Ergodis's fastest round exceeds the baseline's upper bound (5 ms when every round reads 0.00 s); it enters the PAR-2 as 0",
+     "proofs": {
+      "verified": 8
+     },
+     "resolved": {
+      "files": 0,
+      "missing": 0,
+      "ergodis_median_us": null,
+      "cpu_median_us": null,
+      "floor_median_us": null,
+      "above_floor_median_us": null
+     }
+    },
+    "cryptominisat": {
+     "decided": 12,
+     "timeouts": 1,
+     "excluded": 0,
+     "both": 12,
+     "ergodis_median_s": 6.9174e-05,
+     "median_s": 18.33,
+     "ratio": 63715.1715381661,
+     "ratio_files": 12,
+     "ergodis_ratio_geomean_s": 9.240292634474435e-05,
+     "ratio_geomean_s": 5.88746830268392,
+     "below_resolution": 0,
+     "process_wall_ratio": 2101.761113885669,
+     "process_wall_files": 12,
+     "ranked_process_wall_ratio": 2101.761113885669,
+     "ranked_process_wall_files": 12,
+     "ergodis_par2_s": 0.00011564776923076924,
+     "par2_s": 85.47307692307693,
+     "ergodis_faster": 13,
+     "baseline_faster": 0,
+     "tied": 0,
+     "below_resolution_note": "below the baseline's clock resolution: it reads 0.00 s, under 5 ms, so the file gives no ratio and is ranked only as a baseline win when Ergodis's fastest round exceeds the baseline's upper bound (5 ms when every round reads 0.00 s); it enters the PAR-2 as 0",
+     "resolved": {
+      "files": 0,
+      "missing": 0,
+      "ergodis_median_us": null,
+      "cpu_median_us": null,
+      "floor_median_us": null,
+      "above_floor_median_us": null
+     }
+    }
+   }
+  },
+  {
+   "family": "dense-solver-public",
+   "files": 1,
+   "findings": 0,
+   "ergodis": {
+    "decided": 1,
+    "median_s": 0.000111678
+   },
+   "baselines": {
+    "kissat": {
+     "decided": 1,
+     "timeouts": 0,
+     "excluded": 0,
+     "both": 1,
+     "ergodis_median_s": 0.000111678,
+     "median_s": 188.65,
+     "ratio": 1689231.5406794546,
+     "ratio_files": 1,
+     "ergodis_ratio_geomean_s": 0.00011167800000000005,
+     "ratio_geomean_s": 188.65000000000006,
+     "below_resolution": 0,
+     "process_wall_ratio": 48794.242373334375,
+     "process_wall_files": 1,
+     "ranked_process_wall_ratio": 48794.242373334375,
+     "ranked_process_wall_files": 1,
+     "ergodis_par2_s": 0.000111678,
+     "par2_s": 188.65,
+     "ergodis_faster": 1,
+     "baseline_faster": 0,
+     "tied": 0,
+     "below_resolution_note": "below the baseline's clock resolution: it reads 0.00 s, under 5 ms, so the file gives no ratio and is ranked only as a baseline win when Ergodis's fastest round exceeds the baseline's upper bound (5 ms when every round reads 0.00 s); it enters the PAR-2 as 0",
+     "proofs": {
+      "verified": 1
+     },
+     "resolved": {
+      "files": 0,
+      "missing": 0,
+      "ergodis_median_us": null,
+      "cpu_median_us": null,
+      "floor_median_us": null,
+      "above_floor_median_us": null
+     }
+    },
+    "cadical": {
+     "decided": 0,
+     "timeouts": 1,
+     "excluded": 0,
+     "both": 0,
+     "ergodis_median_s": null,
+     "median_s": null,
+     "ratio": null,
+     "ratio_files": 0,
+     "ergodis_ratio_geomean_s": null,
+     "ratio_geomean_s": null,
+     "below_resolution": 0,
+     "process_wall_ratio": null,
+     "process_wall_files": 0,
+     "ranked_process_wall_ratio": null,
+     "ranked_process_wall_files": 0,
+     "ergodis_par2_s": 0.000111678,
+     "par2_s": 600.0,
+     "ergodis_faster": 1,
+     "baseline_faster": 0,
+     "tied": 0,
+     "below_resolution_note": "below the baseline's clock resolution: it reads 0.00 s, under 5 ms, so the file gives no ratio and is ranked only as a baseline win when Ergodis's fastest round exceeds the baseline's upper bound (5 ms when every round reads 0.00 s); it enters the PAR-2 as 0",
+     "proofs": {},
+     "resolved": {
+      "files": 0,
+      "missing": 0,
+      "ergodis_median_us": null,
+      "cpu_median_us": null,
+      "floor_median_us": null,
+      "above_floor_median_us": null
+     }
+    },
+    "cryptominisat": {
+     "decided": 1,
+     "timeouts": 0,
+     "excluded": 0,
+     "both": 1,
+     "ergodis_median_s": 0.000111678,
+     "median_s": 0.64,
+     "ratio": 5730.76165404108,
+     "ratio_files": 1,
+     "ergodis_ratio_geomean_s": 0.00011167800000000005,
+     "ratio_geomean_s": 0.64,
+     "below_resolution": 0,
+     "process_wall_ratio": 168.72862944461008,
+     "process_wall_files": 1,
+     "ranked_process_wall_ratio": 168.72862944461008,
+     "ranked_process_wall_files": 1,
+     "ergodis_par2_s": 0.000111678,
+     "par2_s": 0.64,
+     "ergodis_faster": 1,
+     "baseline_faster": 0,
+     "tied": 0,
+     "below_resolution_note": "below the baseline's clock resolution: it reads 0.00 s, under 5 ms, so the file gives no ratio and is ranked only as a baseline win when Ergodis's fastest round exceeds the baseline's upper bound (5 ms when every round reads 0.00 s); it enters the PAR-2 as 0",
+     "resolved": {
+      "files": 0,
+      "missing": 0,
+      "ergodis_median_us": null,
+      "cpu_median_us": null,
+      "floor_median_us": null,
+      "above_floor_median_us": null
+     }
+    }
+   }
+  },
+  {
+   "family": "dense-solver-synthetic-php",
+   "files": 2,
+   "findings": 0,
+   "ergodis": {
+    "decided": 2,
+    "median_s": 0.0014833415
+   },
+   "baselines": {
+    "kissat": {
+     "decided": 0,
+     "timeouts": 2,
+     "excluded": 0,
+     "both": 0,
+     "ergodis_median_s": null,
+     "median_s": null,
+     "ratio": null,
+     "ratio_files": 0,
+     "ergodis_ratio_geomean_s": null,
+     "ratio_geomean_s": null,
+     "below_resolution": 0,
+     "process_wall_ratio": null,
+     "process_wall_files": 0,
+     "ranked_process_wall_ratio": null,
+     "ranked_process_wall_files": 0,
+     "ergodis_par2_s": 0.0014833415,
+     "par2_s": 600.0,
+     "ergodis_faster": 2,
+     "baseline_faster": 0,
+     "tied": 0,
+     "below_resolution_note": "below the baseline's clock resolution: it reads 0.00 s, under 5 ms, so the file gives no ratio and is ranked only as a baseline win when Ergodis's fastest round exceeds the baseline's upper bound (5 ms when every round reads 0.00 s); it enters the PAR-2 as 0",
+     "proofs": {},
+     "resolved": {
+      "files": 0,
+      "missing": 0,
+      "ergodis_median_us": null,
+      "cpu_median_us": null,
+      "floor_median_us": null,
+      "above_floor_median_us": null
+     }
+    },
+    "cadical": {
+     "decided": 0,
+     "timeouts": 2,
+     "excluded": 0,
+     "both": 0,
+     "ergodis_median_s": null,
+     "median_s": null,
+     "ratio": null,
+     "ratio_files": 0,
+     "ergodis_ratio_geomean_s": null,
+     "ratio_geomean_s": null,
+     "below_resolution": 0,
+     "process_wall_ratio": null,
+     "process_wall_files": 0,
+     "ranked_process_wall_ratio": null,
+     "ranked_process_wall_files": 0,
+     "ergodis_par2_s": 0.0014833415,
+     "par2_s": 600.0,
+     "ergodis_faster": 2,
+     "baseline_faster": 0,
+     "tied": 0,
+     "below_resolution_note": "below the baseline's clock resolution: it reads 0.00 s, under 5 ms, so the file gives no ratio and is ranked only as a baseline win when Ergodis's fastest round exceeds the baseline's upper bound (5 ms when every round reads 0.00 s); it enters the PAR-2 as 0",
+     "proofs": {},
+     "resolved": {
+      "files": 0,
+      "missing": 0,
+      "ergodis_median_us": null,
+      "cpu_median_us": null,
+      "floor_median_us": null,
+      "above_floor_median_us": null
+     }
+    },
+    "cryptominisat": {
+     "decided": 0,
+     "timeouts": 2,
+     "excluded": 0,
+     "both": 0,
+     "ergodis_median_s": null,
+     "median_s": null,
+     "ratio": null,
+     "ratio_files": 0,
+     "ergodis_ratio_geomean_s": null,
+     "ratio_geomean_s": null,
+     "below_resolution": 0,
+     "process_wall_ratio": null,
+     "process_wall_files": 0,
+     "ranked_process_wall_ratio": null,
+     "ranked_process_wall_files": 0,
+     "ergodis_par2_s": 0.0014833415,
+     "par2_s": 600.0,
+     "ergodis_faster": 2,
+     "baseline_faster": 0,
+     "tied": 0,
+     "below_resolution_note": "below the baseline's clock resolution: it reads 0.00 s, under 5 ms, so the file gives no ratio and is ranked only as a baseline win when Ergodis's fastest round exceeds the baseline's upper bound (5 ms when every round reads 0.00 s); it enters the PAR-2 as 0",
+     "resolved": {
+      "files": 0,
+      "missing": 0,
+      "ergodis_median_us": null,
+      "cpu_median_us": null,
+      "floor_median_us": null,
+      "above_floor_median_us": null
+     }
+    }
+   }
+  },
+  {
+   "family": "f2-frobenius-circulants",
+   "files": 6,
+   "findings": 0,
+   "ergodis": {
+    "decided": 6,
+    "median_s": 0.000494124
+   },
+   "baselines": {
+    "kissat": {
+     "decided": 6,
+     "timeouts": 0,
+     "excluded": 0,
+     "both": 6,
+     "ergodis_median_s": 0.000494124,
+     "median_s": 0.46,
+     "ratio": 1503.3342782167988,
+     "ratio_files": 5,
+     "ergodis_ratio_geomean_s": 0.0008125769140360782,
+     "ratio_geomean_s": 1.2215747285580614,
+     "below_resolution": 1,
+     "process_wall_ratio": 122.59512175190144,
+     "process_wall_files": 6,
+     "ranked_process_wall_ratio": 296.90416354067224,
+     "ranked_process_wall_files": 5,
+     "ergodis_par2_s": 0.0014746426666666665,
+     "par2_s": 21.128333333333334,
+     "ergodis_faster": 5,
+     "baseline_faster": 0,
+     "tied": 0,
+     "below_resolution_note": "below the baseline's clock resolution: it reads 0.00 s, under 5 ms, so the file gives no ratio and is ranked only as a baseline win when Ergodis's fastest round exceeds the baseline's upper bound (5 ms when every round reads 0.00 s); it enters the PAR-2 as 0",
+     "proofs": {
+      "verified": 2
+     },
+     "resolved": {
+      "files": 1,
+      "missing": 0,
+      "ergodis_median_us": 69.38000000000001,
+      "cpu_median_us": 1309,
+      "floor_median_us": 470,
+      "above_floor_median_us": 856
+     }
+    },
+    "cadical": {
+     "decided": 5,
+     "timeouts": 1,
+     "excluded": 0,
+     "both": 5,
+     "ergodis_median_s": 0.000264934,
+     "median_s": 2.95,
+     "ratio": 7828.128910628797,
+     "ratio_files": 4,
+     "ergodis_ratio_geomean_s": 0.0006482319617228534,
+     "ratio_geomean_s": 5.074443360356286,
+     "below_resolution": 1,
+     "process_wall_ratio": 357.96295295142943,
+     "process_wall_files": 5,
+     "ranked_process_wall_ratio": 1369.4688353701558,
+     "ranked_process_wall_files": 4,
+     "ergodis_par2_s": 0.0014746426666666665,
+     "par2_s": 138.375,
+     "ergodis_faster": 5,
+     "baseline_faster": 0,
+     "tied": 0,
+     "below_resolution_note": "below the baseline's clock resolution: it reads 0.00 s, under 5 ms, so the file gives no ratio and is ranked only as a baseline win when Ergodis's fastest round exceeds the baseline's upper bound (5 ms when every round reads 0.00 s); it enters the PAR-2 as 0",
+     "proofs": {
+      "verified": 1
+     },
+     "resolved": {
+      "files": 1,
+      "missing": 0,
+      "ergodis_median_us": 69.38000000000001,
+      "cpu_median_us": 1923,
+      "floor_median_us": 721,
+      "above_floor_median_us": 1199
+     }
+    },
+    "cryptominisat": {
+     "decided": 5,
+     "timeouts": 1,
+     "excluded": 0,
+     "both": 5,
+     "ergodis_median_s": 0.000264934,
+     "median_s": 0.18,
+     "ratio": 1426.4061070749722,
+     "ratio_files": 4,
+     "ergodis_ratio_geomean_s": 0.000501068921979067,
+     "ratio_geomean_s": 0.714727770376414,
+     "below_resolution": 1,
+     "process_wall_ratio": 78.90804899200961,
+     "process_wall_files": 5,
+     "ranked_process_wall_ratio": 207.3598205754336,
+     "ranked_process_wall_files": 4,
+     "ergodis_par2_s": 0.0014746426666666665,
+     "par2_s": 101.32166666666666,
+     "ergodis_faster": 5,
+     "baseline_faster": 0,
+     "tied": 0,
+     "below_resolution_note": "below the baseline's clock resolution: it reads 0.00 s, under 5 ms, so the file gives no ratio and is ranked only as a baseline win when Ergodis's fastest round exceeds the baseline's upper bound (5 ms when every round reads 0.00 s); it enters the PAR-2 as 0",
+     "resolved": {
+      "files": 1,
+      "missing": 0,
+      "ergodis_median_us": 69.38000000000001,
+      "cpu_median_us": 1434,
+      "floor_median_us": 987,
+      "above_floor_median_us": 447
+     }
+    }
+   }
+  },
+  {
+   "family": "pretolani-pret",
+   "files": 8,
+   "findings": 0,
+   "ergodis": {
+    "decided": 8,
+    "median_s": 5.2203e-05
+   },
+   "baselines": {
+    "kissat": {
+     "decided": 8,
+     "timeouts": 0,
+     "excluded": 0,
+     "both": 8,
+     "ergodis_median_s": 5.2203e-05,
+     "median_s": 0.005,
+     "ratio": 230.8244038308185,
+     "ratio_files": 4,
+     "ergodis_ratio_geomean_s": 4.3322975534811483e-05,
+     "ratio_geomean_s": 0.010000000000000004,
+     "below_resolution": 4,
+     "process_wall_ratio": 3.040283111506635,
+     "process_wall_files": 8,
+     "ranked_process_wall_ratio": 4.019687324382276,
+     "ranked_process_wall_files": 4,
+     "ergodis_par2_s": 5.1899625e-05,
+     "par2_s": 0.005,
+     "ergodis_faster": 4,
+     "baseline_faster": 0,
+     "tied": 0,
+     "below_resolution_note": "below the baseline's clock resolution: it reads 0.00 s, under 5 ms, so the file gives no ratio and is ranked only as a baseline win when Ergodis's fastest round exceeds the baseline's upper bound (5 ms when every round reads 0.00 s); it enters the PAR-2 as 0",
+     "proofs": {
+      "verified": 8
+     },
+     "resolved": {
+      "files": 4,
+      "missing": 0,
+      "ergodis_median_us": 60.192499999999995,
+      "cpu_median_us": 3624.0,
+      "floor_median_us": 496.5,
+      "above_floor_median_us": 3129.5
+     }
+    },
+    "cadical": {
+     "decided": 8,
+     "timeouts": 0,
+     "excluded": 0,
+     "both": 8,
+     "ergodis_median_s": 5.2203e-05,
+     "median_s": 0.01,
+     "ratio": 517.9628735308675,
+     "ratio_files": 4,
+     "ergodis_ratio_geomean_s": 6.0432307412473915e-05,
+     "ratio_geomean_s": 0.031301691601465745,
+     "below_resolution": 4,
+     "process_wall_ratio": 5.883340042018852,
+     "process_wall_files": 8,
+     "ranked_process_wall_ratio": 11.55455559085833,
+     "ranked_process_wall_files": 4,
+     "ergodis_par2_s": 5.1899625e-05,
+     "par2_s": 0.01625,
+     "ergodis_faster": 4,
+     "baseline_faster": 0,
+     "tied": 0,
+     "below_resolution_note": "below the baseline's clock resolution: it reads 0.00 s, under 5 ms, so the file gives no ratio and is ranked only as a baseline win when Ergodis's fastest round exceeds the baseline's upper bound (5 ms when every round reads 0.00 s); it enters the PAR-2 as 0",
+     "proofs": {
+      "verified": 8
+     },
+     "resolved": {
+      "files": 4,
+      "missing": 0,
+      "ergodis_median_us": 43.210499999999996,
+      "cpu_median_us": 4325.5,
+      "floor_median_us": 728.5,
+      "above_floor_median_us": 3603.5
+     }
+    },
+    "cryptominisat": {
+     "decided": 8,
+     "timeouts": 0,
+     "excluded": 0,
+     "both": 8,
+     "ergodis_median_s": 5.2203e-05,
+     "median_s": 0.0,
+     "ratio": null,
+     "ratio_files": 0,
+     "ergodis_ratio_geomean_s": null,
+     "ratio_geomean_s": null,
+     "below_resolution": 8,
+     "process_wall_ratio": 2.139134805496106,
+     "process_wall_files": 8,
+     "ranked_process_wall_ratio": null,
+     "ranked_process_wall_files": 0,
+     "ergodis_par2_s": 5.1899625e-05,
+     "par2_s": 0.0,
+     "ergodis_faster": 0,
+     "baseline_faster": 0,
+     "tied": 0,
+     "below_resolution_note": "below the baseline's clock resolution: it reads 0.00 s, under 5 ms, so the file gives no ratio and is ranked only as a baseline win when Ergodis's fastest round exceeds the baseline's upper bound (5 ms when every round reads 0.00 s); it enters the PAR-2 as 0",
+     "resolved": {
+      "files": 8,
+      "missing": 0,
+      "ergodis_median_us": 52.202999999999996,
+      "cpu_median_us": 2567.5,
+      "floor_median_us": 1012.5,
+      "above_floor_median_us": 1557.0
+     }
+    }
+   }
+  },
+  {
+   "family": "satlib-dimacs-dubois",
+   "files": 13,
+   "findings": 0,
+   "ergodis": {
+    "decided": 13,
+    "median_s": 2.6469e-05
+   },
+   "baselines": {
+    "kissat": {
+     "decided": 13,
+     "timeouts": 0,
+     "excluded": 0,
+     "both": 13,
+     "ergodis_median_s": 2.6469e-05,
+     "median_s": 0.0,
+     "ratio": null,
+     "ratio_files": 0,
+     "ergodis_ratio_geomean_s": null,
+     "ratio_geomean_s": null,
+     "below_resolution": 13,
+     "process_wall_ratio": 1.1251005483684813,
+     "process_wall_files": 13,
+     "ranked_process_wall_ratio": null,
+     "ranked_process_wall_files": 0,
+     "ergodis_par2_s": 3.4229846153846155e-05,
+     "par2_s": 0.0,
+     "ergodis_faster": 0,
+     "baseline_faster": 0,
+     "tied": 0,
+     "below_resolution_note": "below the baseline's clock resolution: it reads 0.00 s, under 5 ms, so the file gives no ratio and is ranked only as a baseline win when Ergodis's fastest round exceeds the baseline's upper bound (5 ms when every round reads 0.00 s); it enters the PAR-2 as 0",
+     "proofs": {
+      "verified": 12
+     },
+     "resolved": {
+      "files": 13,
+      "missing": 0,
+      "ergodis_median_us": 26.469,
+      "cpu_median_us": 530,
+      "floor_median_us": 439,
+      "above_floor_median_us": 91
+     }
+    },
+    "cadical": {
+     "decided": 13,
+     "timeouts": 0,
+     "excluded": 0,
+     "both": 13,
+     "ergodis_median_s": 2.6469e-05,
+     "median_s": 0.0,
+     "ratio": null,
+     "ratio_files": 0,
+     "ergodis_ratio_geomean_s": null,
+     "ratio_geomean_s": null,
+     "below_resolution": 13,
+     "process_wall_ratio": 1.2859195330365332,
+     "process_wall_files": 13,
+     "ranked_process_wall_ratio": null,
+     "ranked_process_wall_files": 0,
+     "ergodis_par2_s": 3.4229846153846155e-05,
+     "par2_s": 0.0,
+     "ergodis_faster": 0,
+     "baseline_faster": 0,
+     "tied": 0,
+     "below_resolution_note": "below the baseline's clock resolution: it reads 0.00 s, under 5 ms, so the file gives no ratio and is ranked only as a baseline win when Ergodis's fastest round exceeds the baseline's upper bound (5 ms when every round reads 0.00 s); it enters the PAR-2 as 0",
+     "proofs": {
+      "verified": 12
+     },
+     "resolved": {
+      "files": 13,
+      "missing": 0,
+      "ergodis_median_us": 26.469,
+      "cpu_median_us": 829,
+      "floor_median_us": 660,
+      "above_floor_median_us": 165
+     }
+    },
+    "cryptominisat": {
+     "decided": 13,
+     "timeouts": 0,
+     "excluded": 0,
+     "both": 13,
+     "ergodis_median_s": 2.6469e-05,
+     "median_s": 0.0,
+     "ratio": null,
+     "ratio_files": 0,
+     "ergodis_ratio_geomean_s": null,
+     "ratio_geomean_s": null,
+     "below_resolution": 13,
+     "process_wall_ratio": 1.6530660162221307,
+     "process_wall_files": 13,
+     "ranked_process_wall_ratio": null,
+     "ranked_process_wall_files": 0,
+     "ergodis_par2_s": 3.4229846153846155e-05,
+     "par2_s": 0.0,
+     "ergodis_faster": 0,
+     "baseline_faster": 0,
+     "tied": 0,
+     "below_resolution_note": "below the baseline's clock resolution: it reads 0.00 s, under 5 ms, so the file gives no ratio and is ranked only as a baseline win when Ergodis's fastest round exceeds the baseline's upper bound (5 ms when every round reads 0.00 s); it enters the PAR-2 as 0",
+     "resolved": {
+      "files": 13,
+      "missing": 0,
+      "ergodis_median_us": 26.469,
+      "cpu_median_us": 1304,
+      "floor_median_us": 967,
+      "above_floor_median_us": 335
+     }
+    }
+   }
+  },
+  {
+   "family": "satlib-dimacs-phole",
+   "files": 1,
+   "findings": 0,
+   "ergodis": {
+    "decided": 1,
+    "median_s": 1.8234e-05
+   },
+   "baselines": {
+    "kissat": {
+     "decided": 1,
+     "timeouts": 0,
+     "excluded": 0,
+     "both": 1,
+     "ergodis_median_s": 1.8234e-05,
+     "median_s": 0.0,
+     "ratio": null,
+     "ratio_files": 0,
+     "ergodis_ratio_geomean_s": null,
+     "ratio_geomean_s": null,
+     "below_resolution": 1,
+     "process_wall_ratio": 2.8715346513563182,
+     "process_wall_files": 1,
+     "ranked_process_wall_ratio": null,
+     "ranked_process_wall_files": 0,
+     "ergodis_par2_s": 1.8234e-05,
+     "par2_s": 0.0,
+     "ergodis_faster": 0,
+     "baseline_faster": 0,
+     "tied": 0,
+     "below_resolution_note": "below the baseline's clock resolution: it reads 0.00 s, under 5 ms, so the file gives no ratio and is ranked only as a baseline win when Ergodis's fastest round exceeds the baseline's upper bound (5 ms when every round reads 0.00 s); it enters the PAR-2 as 0",
+     "proofs": {
+      "verified": 1
+     },
+     "resolved": {
+      "files": 1,
+      "missing": 0,
+      "ergodis_median_us": 18.233999999999998,
+      "cpu_median_us": 2793,
+      "floor_median_us": 478,
+      "above_floor_median_us": 2320
+     }
+    },
+    "cadical": {
+     "decided": 1,
+     "timeouts": 0,
+     "excluded": 0,
+     "both": 1,
+     "ergodis_median_s": 1.8234e-05,
+     "median_s": 0.0,
+     "ratio": null,
+     "ratio_files": 0,
+     "ergodis_ratio_geomean_s": null,
+     "ratio_geomean_s": null,
+     "below_resolution": 1,
+     "process_wall_ratio": 2.389179847369871,
+     "process_wall_files": 1,
+     "ranked_process_wall_ratio": null,
+     "ranked_process_wall_files": 0,
+     "ergodis_par2_s": 1.8234e-05,
+     "par2_s": 0.0,
+     "ergodis_faster": 0,
+     "baseline_faster": 0,
+     "tied": 0,
+     "below_resolution_note": "below the baseline's clock resolution: it reads 0.00 s, under 5 ms, so the file gives no ratio and is ranked only as a baseline win when Ergodis's fastest round exceeds the baseline's upper bound (5 ms when every round reads 0.00 s); it enters the PAR-2 as 0",
+     "proofs": {
+      "verified": 1
+     },
+     "resolved": {
+      "files": 1,
+      "missing": 0,
+      "ergodis_median_us": 18.233999999999998,
+      "cpu_median_us": 2060,
+      "floor_median_us": 705,
+      "above_floor_median_us": 1358
+     }
+    },
+    "cryptominisat": {
+     "decided": 1,
+     "timeouts": 0,
+     "excluded": 0,
+     "both": 1,
+     "ergodis_median_s": 1.8234e-05,
+     "median_s": 0.0,
+     "ratio": null,
+     "ratio_files": 0,
+     "ergodis_ratio_geomean_s": null,
+     "ratio_geomean_s": null,
+     "below_resolution": 1,
+     "process_wall_ratio": 2.956052094191024,
+     "process_wall_files": 1,
+     "ranked_process_wall_ratio": null,
+     "ranked_process_wall_files": 0,
+     "ergodis_par2_s": 1.8234e-05,
+     "par2_s": 0.0,
+     "ergodis_faster": 0,
+     "baseline_faster": 0,
+     "tied": 0,
+     "below_resolution_note": "below the baseline's clock resolution: it reads 0.00 s, under 5 ms, so the file gives no ratio and is ranked only as a baseline win when Ergodis's fastest round exceeds the baseline's upper bound (5 ms when every round reads 0.00 s); it enters the PAR-2 as 0",
+     "resolved": {
+      "files": 1,
+      "missing": 0,
+      "ergodis_median_us": 18.233999999999998,
+      "cpu_median_us": 2813,
+      "floor_median_us": 995,
+      "above_floor_median_us": 1811
+     }
+    }
+   }
+  },
+  {
+   "family": "shortcut-tier1-php",
+   "files": 5,
+   "findings": 0,
+   "ergodis": {
+    "decided": 5,
+    "median_s": 3.7891e-05
+   },
+   "baselines": {
+    "kissat": {
+     "decided": 5,
+     "timeouts": 0,
+     "excluded": 0,
+     "both": 5,
+     "ergodis_median_s": 3.7891e-05,
+     "median_s": 0.21,
+     "ratio": 13630.52683132029,
+     "ratio_files": 5,
+     "ergodis_ratio_geomean_s": 3.9559606450243124e-05,
+     "ratio_geomean_s": 0.5392182771565109,
+     "below_resolution": 0,
+     "process_wall_ratio": 191.00727652967237,
+     "process_wall_files": 5,
+     "ranked_process_wall_ratio": 191.00727652967237,
+     "ranked_process_wall_files": 5,
+     "ergodis_par2_s": 4.06658e-05,
+     "par2_s": 54.322,
+     "ergodis_faster": 5,
+     "baseline_faster": 0,
+     "tied": 0,
+     "below_resolution_note": "below the baseline's clock resolution: it reads 0.00 s, under 5 ms, so the file gives no ratio and is ranked only as a baseline win when Ergodis's fastest round exceeds the baseline's upper bound (5 ms when every round reads 0.00 s); it enters the PAR-2 as 0",
+     "proofs": {
+      "verified": 4,
+      "unchecked": 1
+     },
+     "resolved": {
+      "files": 0,
+      "missing": 0,
+      "ergodis_median_us": null,
+      "cpu_median_us": null,
+      "floor_median_us": null,
+      "above_floor_median_us": null
+     }
+    },
+    "cadical": {
+     "decided": 5,
+     "timeouts": 0,
+     "excluded": 0,
+     "both": 5,
+     "ergodis_median_s": 3.7891e-05,
+     "median_s": 0.02,
+     "ratio": 1191.0685322103027,
+     "ratio_files": 4,
+     "ergodis_ratio_geomean_s": 4.196231084708304e-05,
+     "ratio_geomean_s": 0.04997998798878768,
+     "below_resolution": 1,
+     "process_wall_ratio": 11.34523328731953,
+     "process_wall_files": 5,
+     "ranked_process_wall_ratio": 18.87546663683555,
+     "ranked_process_wall_files": 4,
+     "ergodis_par2_s": 4.06658e-05,
+     "par2_s": 0.122,
+     "ergodis_faster": 4,
+     "baseline_faster": 0,
+     "tied": 0,
+     "below_resolution_note": "below the baseline's clock resolution: it reads 0.00 s, under 5 ms, so the file gives no ratio and is ranked only as a baseline win when Ergodis's fastest round exceeds the baseline's upper bound (5 ms when every round reads 0.00 s); it enters the PAR-2 as 0",
+     "proofs": {
+      "verified": 5
+     },
+     "resolved": {
+      "files": 1,
+      "missing": 0,
+      "ergodis_median_us": 31.248000000000005,
+      "cpu_median_us": 4525,
+      "floor_median_us": 716,
+      "above_floor_median_us": 3804
+     }
+    },
+    "cryptominisat": {
+     "decided": 4,
+     "timeouts": 1,
+     "excluded": 0,
+     "both": 4,
+     "ergodis_median_s": 3.45695e-05,
+     "median_s": 7.785,
+     "ratio": 54799.32271767967,
+     "ratio_files": 4,
+     "ergodis_ratio_geomean_s": 3.752147759656644e-05,
+     "ratio_geomean_s": 2.056151559658435,
+     "below_resolution": 0,
+     "process_wall_ratio": 680.0357194312757,
+     "process_wall_files": 4,
+     "ranked_process_wall_ratio": 680.0357194312757,
+     "ranked_process_wall_files": 4,
+     "ergodis_par2_s": 4.06658e-05,
+     "par2_s": 134.254,
+     "ergodis_faster": 5,
+     "baseline_faster": 0,
+     "tied": 0,
+     "below_resolution_note": "below the baseline's clock resolution: it reads 0.00 s, under 5 ms, so the file gives no ratio and is ranked only as a baseline win when Ergodis's fastest round exceeds the baseline's upper bound (5 ms when every round reads 0.00 s); it enters the PAR-2 as 0",
+     "resolved": {
+      "files": 0,
+      "missing": 0,
+      "ergodis_median_us": null,
+      "cpu_median_us": null,
+      "floor_median_us": null,
+      "above_floor_median_us": null
+     }
+    }
+   }
+  },
+  {
+   "family": "shortcut-tier1-tseitin",
+   "files": 9,
+   "findings": 0,
+   "ergodis": {
+    "decided": 9,
+    "median_s": 4.4874e-05
+   },
+   "baselines": {
+    "kissat": {
+     "decided": 8,
+     "timeouts": 1,
+     "excluded": 0,
+     "both": 8,
+     "ergodis_median_s": 4.4844e-05,
+     "median_s": 0.0,
+     "ratio": 6549.961318277343,
+     "ratio_files": 3,
+     "ergodis_ratio_geomean_s": 5.4693828707901075e-05,
+     "ratio_geomean_s": 0.3582424623852389,
+     "below_resolution": 5,
+     "process_wall_ratio": 7.346692175888567,
+     "process_wall_files": 8,
+     "ranked_process_wall_ratio": 128.46113331035252,
+     "ranked_process_wall_files": 3,
+     "ergodis_par2_s": 6.062166666666666e-05,
+     "par2_s": 68.50888888888889,
+     "ergodis_faster": 4,
+     "baseline_faster": 0,
+     "tied": 0,
+     "below_resolution_note": "below the baseline's clock resolution: it reads 0.00 s, under 5 ms, so the file gives no ratio and is ranked only as a baseline win when Ergodis's fastest round exceeds the baseline's upper bound (5 ms when every round reads 0.00 s); it enters the PAR-2 as 0",
+     "proofs": {
+      "verified": 5
+     },
+     "resolved": {
+      "files": 5,
+      "missing": 0,
+      "ergodis_median_us": 43.541000000000004,
+      "cpu_median_us": 535,
+      "floor_median_us": 447,
+      "above_floor_median_us": 99
+     }
+    },
+    "cadical": {
+     "decided": 8,
+     "timeouts": 1,
+     "excluded": 0,
+     "both": 8,
+     "ergodis_median_s": 4.4844e-05,
+     "median_s": 0.0,
+     "ratio": 15411.417200283493,
+     "ratio_files": 3,
+     "ergodis_ratio_geomean_s": 5.4693828707901075e-05,
+     "ratio_geomean_s": 0.8429094124983071,
+     "below_resolution": 5,
+     "process_wall_ratio": 12.128595482303217,
+     "process_wall_files": 8,
+     "ranked_process_wall_ratio": 300.35574326755415,
+     "ranked_process_wall_files": 3,
+     "ergodis_par2_s": 6.062166666666666e-05,
+     "par2_s": 96.92777777777778,
+     "ergodis_faster": 4,
+     "baseline_faster": 0,
+     "tied": 0,
+     "below_resolution_note": "below the baseline's clock resolution: it reads 0.00 s, under 5 ms, so the file gives no ratio and is ranked only as a baseline win when Ergodis's fastest round exceeds the baseline's upper bound (5 ms when every round reads 0.00 s); it enters the PAR-2 as 0",
+     "proofs": {
+      "unchecked": 1,
+      "verified": 4
+     },
+     "resolved": {
+      "files": 5,
+      "missing": 0,
+      "ergodis_median_us": 43.541000000000004,
+      "cpu_median_us": 824,
+      "floor_median_us": 662,
+      "above_floor_median_us": 167
+     }
+    },
+    "cryptominisat": {
+     "decided": 9,
+     "timeouts": 0,
+     "excluded": 0,
+     "both": 9,
+     "ergodis_median_s": 4.4874e-05,
+     "median_s": 0.0,
+     "ratio": 2581.0108105808067,
+     "ratio_files": 4,
+     "ergodis_ratio_geomean_s": 6.858780320625265e-05,
+     "ratio_geomean_s": 0.17702586154932684,
+     "below_resolution": 5,
+     "process_wall_ratio": 8.611547654148714,
+     "process_wall_files": 9,
+     "ranked_process_wall_ratio": 65.79774229800397,
+     "ranked_process_wall_files": 4,
+     "ergodis_par2_s": 6.062166666666666e-05,
+     "par2_s": 0.15333333333333335,
+     "ergodis_faster": 4,
+     "baseline_faster": 0,
+     "tied": 0,
+     "below_resolution_note": "below the baseline's clock resolution: it reads 0.00 s, under 5 ms, so the file gives no ratio and is ranked only as a baseline win when Ergodis's fastest round exceeds the baseline's upper bound (5 ms when every round reads 0.00 s); it enters the PAR-2 as 0",
+     "resolved": {
+      "files": 5,
+      "missing": 0,
+      "ergodis_median_us": 43.541000000000004,
+      "cpu_median_us": 1104,
+      "floor_median_us": 962,
+      "above_floor_median_us": 151
+     }
+    }
+   }
+  },
+  {
+   "family": "tseitin-expanders",
+   "files": 4,
+   "findings": 0,
+   "ergodis": {
+    "decided": 4,
+    "median_s": 0.000148166
+   },
+   "baselines": {
+    "kissat": {
+     "decided": 2,
+     "timeouts": 2,
+     "excluded": 0,
+     "both": 2,
+     "ergodis_median_s": 0.00017454,
+     "median_s": 0.030000000000000002,
+     "ratio": 163.38877895055015,
+     "ratio_files": 2,
+     "ergodis_ratio_geomean_s": 0.00013685566364239363,
+     "ratio_geomean_s": 0.022360679774997897,
+     "below_resolution": 0,
+     "process_wall_ratio": 7.092174680200115,
+     "process_wall_files": 2,
+     "ranked_process_wall_ratio": 7.092174680200115,
+     "ranked_process_wall_files": 2,
+     "ergodis_par2_s": 0.000161353,
+     "par2_s": 300.015,
+     "ergodis_faster": 4,
+     "baseline_faster": 0,
+     "tied": 0,
+     "below_resolution_note": "below the baseline's clock resolution: it reads 0.00 s, under 5 ms, so the file gives no ratio and is ranked only as a baseline win when Ergodis's fastest round exceeds the baseline's upper bound (5 ms when every round reads 0.00 s); it enters the PAR-2 as 0",
+     "proofs": {
+      "verified": 2
+     },
+     "resolved": {
+      "files": 0,
+      "missing": 0,
+      "ergodis_median_us": null,
+      "cpu_median_us": null,
+      "floor_median_us": null,
+      "above_floor_median_us": null
+     }
+    },
+    "cadical": {
+     "decided": 2,
+     "timeouts": 2,
+     "excluded": 0,
+     "both": 2,
+     "ergodis_median_s": 0.00017454,
+     "median_s": 0.34500000000000003,
+     "ratio": 1028.1815823303232,
+     "ratio_files": 2,
+     "ergodis_ratio_geomean_s": 0.00013685566364239363,
+     "ratio_geomean_s": 0.1407124727947029,
+     "below_resolution": 0,
+     "process_wall_ratio": 41.26971966686034,
+     "process_wall_files": 2,
+     "ranked_process_wall_ratio": 41.26971966686034,
+     "ranked_process_wall_files": 2,
+     "ergodis_par2_s": 0.000161353,
+     "par2_s": 300.1725,
+     "ergodis_faster": 4,
+     "baseline_faster": 0,
+     "tied": 0,
+     "below_resolution_note": "below the baseline's clock resolution: it reads 0.00 s, under 5 ms, so the file gives no ratio and is ranked only as a baseline win when Ergodis's fastest round exceeds the baseline's upper bound (5 ms when every round reads 0.00 s); it enters the PAR-2 as 0",
+     "proofs": {
+      "verified": 2
+     },
+     "resolved": {
+      "files": 0,
+      "missing": 0,
+      "ergodis_median_us": null,
+      "cpu_median_us": null,
+      "floor_median_us": null,
+      "above_floor_median_us": null
+     }
+    },
+    "cryptominisat": {
+     "decided": 4,
+     "timeouts": 0,
+     "excluded": 0,
+     "both": 4,
+     "ergodis_median_s": 0.000148166,
+     "median_s": 0.425,
+     "ratio": 2458.4018537459337,
+     "ratio_files": 4,
+     "ergodis_ratio_geomean_s": 0.0001386880643356484,
+     "ratio_geomean_s": 0.3409509944551935,
+     "below_resolution": 0,
+     "process_wall_ratio": 95.79562339221245,
+     "process_wall_files": 4,
+     "ranked_process_wall_ratio": 95.79562339221245,
+     "ranked_process_wall_files": 4,
+     "ergodis_par2_s": 0.000161353,
+     "par2_s": 0.4125,
+     "ergodis_faster": 4,
+     "baseline_faster": 0,
+     "tied": 0,
+     "below_resolution_note": "below the baseline's clock resolution: it reads 0.00 s, under 5 ms, so the file gives no ratio and is ranked only as a baseline win when Ergodis's fastest round exceeds the baseline's upper bound (5 ms when every round reads 0.00 s); it enters the PAR-2 as 0",
+     "resolved": {
+      "files": 0,
+      "missing": 0,
+      "ergodis_median_us": null,
+      "cpu_median_us": null,
+      "floor_median_us": null,
+      "above_floor_median_us": null
+     }
+    }
+   }
+  },
+  {
+   "family": "vlsat-2",
+   "files": 9,
+   "findings": 0,
+   "ergodis": {
+    "decided": 9,
+    "median_s": 0.000283357
+   },
+   "baselines": {
+    "kissat": {
+     "decided": 7,
+     "timeouts": 2,
+     "excluded": 0,
+     "both": 7,
+     "ergodis_median_s": 0.000331016,
+     "median_s": 2.26,
+     "ratio": 10040.344173317631,
+     "ratio_files": 7,
+     "ergodis_ratio_geomean_s": 0.00035304278225353644,
+     "ratio_geomean_s": 3.544671041731139,
+     "below_resolution": 0,
+     "process_wall_ratio": 1120.8529606018385,
+     "process_wall_files": 7,
+     "ranked_process_wall_ratio": 1120.8529606018385,
+     "ranked_process_wall_files": 7,
+     "ergodis_par2_s": 0.00034086266666666663,
+     "par2_s": 145.11333333333334,
+     "ergodis_faster": 9,
+     "baseline_faster": 0,
+     "tied": 0,
+     "below_resolution_note": "below the baseline's clock resolution: it reads 0.00 s, under 5 ms, so the file gives no ratio and is ranked only as a baseline win when Ergodis's fastest round exceeds the baseline's upper bound (5 ms when every round reads 0.00 s); it enters the PAR-2 as 0",
+     "proofs": {
+      "verified": 7
+     },
+     "resolved": {
+      "files": 0,
+      "missing": 0,
+      "ergodis_median_us": null,
+      "cpu_median_us": null,
+      "floor_median_us": null,
+      "above_floor_median_us": null
+     }
+    },
+    "cadical": {
+     "decided": 6,
+     "timeouts": 3,
+     "excluded": 0,
+     "both": 6,
+     "ergodis_median_s": 0.0002759685,
+     "median_s": 10.855,
+     "ratio": 38654.81883305,
+     "ratio_files": 6,
+     "ergodis_ratio_geomean_s": 0.00029676705389743835,
+     "ratio_geomean_s": 11.471476704023454,
+     "below_resolution": 0,
+     "process_wall_ratio": 3867.2352877411963,
+     "process_wall_files": 6,
+     "ranked_process_wall_ratio": 3867.2352877411963,
+     "ranked_process_wall_files": 6,
+     "ergodis_par2_s": 0.00034086266666666663,
+     "par2_s": 224.58444444444444,
+     "ergodis_faster": 9,
+     "baseline_faster": 0,
+     "tied": 0,
+     "below_resolution_note": "below the baseline's clock resolution: it reads 0.00 s, under 5 ms, so the file gives no ratio and is ranked only as a baseline win when Ergodis's fastest round exceeds the baseline's upper bound (5 ms when every round reads 0.00 s); it enters the PAR-2 as 0",
+     "proofs": {
+      "verified": 6
+     },
+     "resolved": {
+      "files": 0,
+      "missing": 0,
+      "ergodis_median_us": null,
+      "cpu_median_us": null,
+      "floor_median_us": null,
+      "above_floor_median_us": null
+     }
+    },
+    "cryptominisat": {
+     "decided": 0,
+     "timeouts": 9,
+     "excluded": 0,
+     "both": 0,
+     "ergodis_median_s": null,
+     "median_s": null,
+     "ratio": null,
+     "ratio_files": 0,
+     "ergodis_ratio_geomean_s": null,
+     "ratio_geomean_s": null,
+     "below_resolution": 0,
+     "process_wall_ratio": null,
+     "process_wall_files": 0,
+     "ranked_process_wall_ratio": null,
+     "ranked_process_wall_files": 0,
+     "ergodis_par2_s": 0.00034086266666666663,
+     "par2_s": 600.0,
+     "ergodis_faster": 9,
+     "baseline_faster": 0,
+     "tied": 0,
+     "below_resolution_note": "below the baseline's clock resolution: it reads 0.00 s, under 5 ms, so the file gives no ratio and is ranked only as a baseline win when Ergodis's fastest round exceeds the baseline's upper bound (5 ms when every round reads 0.00 s); it enters the PAR-2 as 0",
+     "resolved": {
+      "files": 0,
+      "missing": 0,
+      "ergodis_median_us": null,
+      "cpu_median_us": null,
+      "floor_median_us": null,
+      "above_floor_median_us": null
+     }
+    }
+   }
+  },
+  {
+   "family": "Total",
+   "files": 71,
+   "findings": 0,
+   "ergodis": {
+    "decided": 71,
+    "median_s": 6.0643e-05
+   },
+   "baselines": {
+    "kissat": {
+     "decided": 60,
+     "timeouts": 11,
+     "excluded": 0,
+     "both": 60,
+     "ergodis_median_s": 5.39805e-05,
+     "median_s": 0.015,
+     "ratio": 6161.00275900192,
+     "ratio_files": 36,
+     "ergodis_ratio_geomean_s": 0.00011919977856261041,
+     "ratio_geomean_s": 0.7343901645966597,
+     "below_resolution": 24,
+     "process_wall_ratio": 30.642013095591313,
+     "process_wall_files": 60,
+     "ranked_process_wall_ratio": 242.3308882843831,
+     "ranked_process_wall_files": 36,
+     "ergodis_par2_s": 0.0002643684084507042,
+     "par2_s": 104.78042253521127,
+     "ergodis_faster": 47,
+     "baseline_faster": 0,
+     "tied": 0,
+     "below_resolution_note": "below the baseline's clock resolution: it reads 0.00 s, under 5 ms, so the file gives no ratio and is ranked only as a baseline win when Ergodis's fastest round exceeds the baseline's upper bound (5 ms when every round reads 0.00 s); it enters the PAR-2 as 0",
+     "proofs": {
+      "verified": 51,
+      "unchecked": 1
+     },
+     "resolved": {
+      "files": 24,
+      "missing": 0,
+      "ergodis_median_us": 36.8835,
+      "cpu_median_us": 533.0,
+      "floor_median_us": 441.0,
+      "above_floor_median_us": 93.5
+     }
+    },
+    "cadical": {
+     "decided": 56,
+     "timeouts": 15,
+     "excluded": 0,
+     "both": 56,
+     "ergodis_median_s": 5.2156999999999995e-05,
+     "median_s": 0.02,
+     "ratio": 5161.627982156428,
+     "ratio_files": 31,
+     "ergodis_ratio_geomean_s": 0.00011165637848955277,
+     "ratio_geomean_s": 0.5763286875979254,
+     "below_resolution": 25,
+     "process_wall_ratio": 23.080040740956708,
+     "process_wall_files": 56,
+     "ranked_process_wall_ratio": 195.21932164434835,
+     "ranked_process_wall_files": 31,
+     "ergodis_par2_s": 0.0002643684084507042,
+     "par2_s": 137.45070422535213,
+     "ergodis_faster": 46,
+     "baseline_faster": 0,
+     "tied": 0,
+     "below_resolution_note": "below the baseline's clock resolution: it reads 0.00 s, under 5 ms, so the file gives no ratio and is ranked only as a baseline win when Ergodis's fastest round exceeds the baseline's upper bound (5 ms when every round reads 0.00 s); it enters the PAR-2 as 0",
+     "proofs": {
+      "verified": 47,
+      "unchecked": 1
+     },
+     "resolved": {
+      "files": 25,
+      "missing": 0,
+      "ergodis_median_us": 33.863,
+      "cpu_median_us": 850,
+      "floor_median_us": 664,
+      "above_floor_median_us": 183
+     }
+    },
+    "cryptominisat": {
+     "decided": 57,
+     "timeouts": 14,
+     "excluded": 0,
+     "both": 57,
+     "ergodis_median_s": 5.3249e-05,
+     "median_s": 0.02,
+     "ratio": 13948.138122853095,
+     "ratio_files": 29,
+     "ergodis_ratio_geomean_s": 0.00010526344542791212,
+     "ratio_geomean_s": 1.4682290761159282,
+     "below_resolution": 28,
+     "process_wall_ratio": 31.24870563481817,
+     "process_wall_files": 57,
+     "ranked_process_wall_ratio": 485.26696080542473,
+     "ranked_process_wall_files": 29,
+     "ergodis_par2_s": 0.0002643684084507042,
+     "par2_s": 126.67633802816901,
+     "ergodis_faster": 43,
+     "baseline_faster": 0,
+     "tied": 0,
+     "below_resolution_note": "below the baseline's clock resolution: it reads 0.00 s, under 5 ms, so the file gives no ratio and is ranked only as a baseline win when Ergodis's fastest round exceeds the baseline's upper bound (5 ms when every round reads 0.00 s); it enters the PAR-2 as 0",
+     "resolved": {
+      "files": 28,
+      "missing": 0,
+      "ergodis_median_us": 41.4675,
+      "cpu_median_us": 1393.0,
+      "floor_median_us": 976.0,
+      "above_floor_median_us": 416.5
+     }
+    }
+   }
+  }
+ ],
+ "findings": [],
+ "notes": [],
+ "proofs_missing": [],
+ "resolve_clock": {
+  "solver": "process CPU time (user plus system) of the solver process from the kernel's resource record, microsecond resolution; the solver is launched directly on the measured CPU, so the time covers program loading, dynamic linking, parsing, solving and exit",
+  "floor": "the same measurement on a one-clause satisfiable input (p cnf 1 1, clause 1), alternated with the file each round: the startup floor",
+  "above_floor": "per file, the median over rounds of the file run minus the floor run of the same round",
+  "note": "Most of each solver time here is process startup, shown by the startup floor column, rather than solving, so treat these times with caution. The Ergodis column is its in-process wall-clock interval and the solver columns are process CPU time from launch: they measure different intervals, so no ratio is given and these files stay out of the ranking and the family ratios"
+ },
+ "tally": {
+  "rules": {
+   "count": "Each distinct formula counts once, against the fastest baseline that decided it: win, level, loss, or only when no baseline decided it.",
+   "self_reported": "When the fastest baseline's own reading is above 0.00 s, the formula is ranked on the comparison's clocks by the shared rule: a tie when the round ranges overlap, the baseline's range widened by half its 10 ms print resolution.",
+   "process_wall": "When the fastest baseline's own reading is 0.00 s, below its clock resolution, the formula is ranked by process wall time from launch to exit against the decided baseline whose process finished first, by the same round-range overlap rule. The rule also applies when another baseline reads 0.01 s or more. The baseline is chosen by its median process wall time while the rule compares round ranges, so another decided baseline could rank a formula better for the baselines; on this data, no formula ranks better for the baselines against another decided baseline. The Ergodis process also checks its certificate and writes JSON output, so this ranking can only favour the baselines.",
+   "refused": "Every other distinct formula in the collections the inputs come from counts as refused, whatever the baselines would take. Both examples explicitly refuse every one they run on, with no timeout or crash. Gate-family inputs count here because the two public examples do not decide them, even where an Ergodis route that is not yet public does. Files over the examples' input limit would count here too."
+  },
+  "counts": {
+   "win": 59,
+   "only": 3,
+   "level": 9,
+   "loss": 0,
+   "refused": 86
+  },
+  "clocks": {
+   "self-reported": 39,
+   "process wall": 29
+  },
+  "collections": [
+   {
+    "source": "SAT-benchmarks",
+    "collection": "benchmarks/algebraic/f2-frobenius-circulants",
+    "win": 6,
+    "only": 0,
+    "level": 0,
+    "loss": 0,
+    "refused": 0
+   },
+   {
+    "source": "SAT-benchmarks",
+    "collection": "benchmarks/algebraic/pretolani-pret",
+    "win": 8,
+    "only": 0,
+    "level": 0,
+    "loss": 0,
+    "refused": 0
+   },
+   {
+    "source": "SAT-benchmarks",
+    "collection": "benchmarks/algebraic/tseitin-expanders",
+    "win": 4,
+    "only": 0,
+    "level": 0,
+    "loss": 0,
+    "refused": 0
+   },
+   {
+    "source": "SAT-benchmarks",
+    "collection": "benchmarks/circuits-hardware/vlsat-2",
+    "win": 8,
+    "only": 1,
+    "level": 0,
+    "loss": 0,
+    "refused": 1
+   },
+   {
+    "source": "SAT-benchmarks",
+    "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+    "win": 13,
+    "only": 0,
+    "level": 0,
+    "loss": 0,
+    "refused": 14
+   },
+   {
+    "source": "SAT-benchmarks",
+    "collection": "benchmarks/combinatorial/dense-solver-synthetic-php",
+    "win": 0,
+    "only": 2,
+    "level": 0,
+    "loss": 0,
+    "refused": 14
+   },
+   {
+    "source": "SAT-benchmarks",
+    "collection": "benchmarks/combinatorial/satlib-dimacs-phole",
+    "win": 1,
+    "only": 0,
+    "level": 0,
+    "loss": 0,
+    "refused": 0
+   },
+   {
+    "source": "SAT-benchmarks",
+    "collection": "benchmarks/competition-suites/dense-solver-public",
+    "win": 1,
+    "only": 0,
+    "level": 0,
+    "loss": 0,
+    "refused": 24
+   },
+   {
+    "source": "SAT-benchmarks",
+    "collection": "benchmarks/competition-suites/sat-shortcut-challenge-tier1",
+    "win": 0,
+    "only": 0,
+    "level": 0,
+    "loss": 0,
+    "refused": 0
+   },
+   {
+    "source": "SAT-benchmarks",
+    "collection": "benchmarks/random-phase-transition/satlib-dimacs-dubois",
+    "win": 7,
+    "only": 0,
+    "level": 6,
+    "loss": 0,
+    "refused": 0
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "collection": "instances/tier1",
+    "win": 11,
+    "only": 0,
+    "level": 3,
+    "loss": 0,
+    "refused": 33
+   }
+  ],
+  "formulas": [
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/php_10_9.cnf",
+    "collection": "instances/tier1",
+    "family": "shortcut-tier1-php",
+    "outcome": "win",
+    "baseline": "cadical",
+    "clock": "self-reported",
+    "ergodis_s": 5.4712e-05,
+    "baseline_s": 0.02
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/php_11_10.cnf",
+    "collection": "instances/tier1",
+    "family": "shortcut-tier1-php",
+    "outcome": "win",
+    "baseline": "cadical",
+    "clock": "self-reported",
+    "ergodis_s": 3.7891e-05,
+    "baseline_s": 0.06
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/php_13_12.cnf",
+    "collection": "instances/tier1",
+    "family": "shortcut-tier1-php",
+    "outcome": "win",
+    "baseline": "cadical",
+    "clock": "self-reported",
+    "ergodis_s": 4.8881e-05,
+    "baseline_s": 0.52
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/php_8_7.cnf",
+    "collection": "instances/tier1",
+    "family": "shortcut-tier1-php",
+    "outcome": "level",
+    "baseline": "cadical",
+    "clock": "process wall",
+    "ergodis_s": 0.004691636,
+    "baseline_s": 0.006947054,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/php_9_8.cnf",
+    "collection": "instances/tier1",
+    "family": "shortcut-tier1-php",
+    "outcome": "win",
+    "baseline": "cadical",
+    "clock": "self-reported",
+    "ergodis_s": 3.0597e-05,
+    "baseline_s": 0.01
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/tseitin_n100_sat.cnf",
+    "collection": "instances/tier1",
+    "family": "shortcut-tier1-tseitin",
+    "outcome": "level",
+    "baseline": "kissat",
+    "clock": "process wall",
+    "ergodis_s": 0.001626207,
+    "baseline_s": 0.001640755,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/tseitin_n100_unsat.cnf",
+    "collection": "instances/tier1",
+    "family": "shortcut-tier1-tseitin",
+    "outcome": "win",
+    "baseline": "cryptominisat",
+    "clock": "self-reported",
+    "ergodis_s": 7.012e-05,
+    "baseline_s": 0.66
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/tseitin_n200_sat.cnf",
+    "collection": "instances/tier1",
+    "family": "shortcut-tier1-tseitin",
+    "outcome": "win",
+    "baseline": "kissat",
+    "clock": "process wall",
+    "ergodis_s": 0.00203528,
+    "baseline_s": 0.002739856,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/tseitin_n200_unsat.cnf",
+    "collection": "instances/tier1",
+    "family": "shortcut-tier1-tseitin",
+    "outcome": "win",
+    "baseline": "cryptominisat",
+    "clock": "self-reported",
+    "ergodis_s": 0.000135261,
+    "baseline_s": 0.62
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/tseitin_n20_unsat.cnf",
+    "collection": "instances/tier1",
+    "family": "shortcut-tier1-tseitin",
+    "outcome": "win",
+    "baseline": "kissat",
+    "clock": "process wall",
+    "ergodis_s": 0.002635635,
+    "baseline_s": 0.003286053,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/tseitin_n30_unsat.cnf",
+    "collection": "instances/tier1",
+    "family": "shortcut-tier1-tseitin",
+    "outcome": "win",
+    "baseline": "cryptominisat",
+    "clock": "process wall",
+    "ergodis_s": 0.002534758,
+    "baseline_s": 0.005179641,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/tseitin_n40_sat.cnf",
+    "collection": "instances/tier1",
+    "family": "shortcut-tier1-tseitin",
+    "outcome": "level",
+    "baseline": "kissat",
+    "clock": "process wall",
+    "ergodis_s": 0.002565034,
+    "baseline_s": 0.002789752,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/tseitin_n40_unsat.cnf",
+    "collection": "instances/tier1",
+    "family": "shortcut-tier1-tseitin",
+    "outcome": "win",
+    "baseline": "kissat",
+    "clock": "self-reported",
+    "ergodis_s": 4.4874e-05,
+    "baseline_s": 0.02
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/tseitin_n60_unsat.cnf",
+    "collection": "instances/tier1",
+    "family": "shortcut-tier1-tseitin",
+    "outcome": "win",
+    "baseline": "cryptominisat",
+    "clock": "self-reported",
+    "ergodis_s": 5.1997e-05,
+    "baseline_s": 0.06
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/algebraic/f2-frobenius-circulants/cnf-converted/f2_frobenius_n1024.cnf.xz",
+    "collection": "benchmarks/algebraic/f2-frobenius-circulants",
+    "family": "f2-frobenius-circulants",
+    "outcome": "win",
+    "baseline": "kissat",
+    "clock": "self-reported",
+    "ergodis_s": 0.000723314,
+    "baseline_s": 2.69
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/algebraic/f2-frobenius-circulants/cnf-converted/f2_frobenius_n1024_unsat.cnf.xz",
+    "collection": "benchmarks/algebraic/f2-frobenius-circulants",
+    "family": "f2-frobenius-circulants",
+    "outcome": "win",
+    "baseline": "kissat",
+    "clock": "self-reported",
+    "ergodis_s": 0.002006322,
+    "baseline_s": 0.79
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/algebraic/f2-frobenius-circulants/cnf-converted/f2_frobenius_n256.cnf.xz",
+    "collection": "benchmarks/algebraic/f2-frobenius-circulants",
+    "family": "f2-frobenius-circulants",
+    "outcome": "win",
+    "baseline": "cadical",
+    "clock": "self-reported",
+    "ergodis_s": 0.000163955,
+    "baseline_s": 0.05
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/algebraic/f2-frobenius-circulants/cnf-converted/f2_frobenius_n256_unsat.cnf.xz",
+    "collection": "benchmarks/algebraic/f2-frobenius-circulants",
+    "family": "f2-frobenius-circulants",
+    "outcome": "win",
+    "baseline": "kissat",
+    "clock": "self-reported",
+    "ergodis_s": 0.000264934,
+    "baseline_s": 0.08
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/algebraic/f2-frobenius-circulants/cnf-converted/f2_frobenius_n4096.cnf.xz",
+    "collection": "benchmarks/algebraic/f2-frobenius-circulants",
+    "family": "f2-frobenius-circulants",
+    "outcome": "win",
+    "baseline": "kissat",
+    "clock": "self-reported",
+    "ergodis_s": 0.005619951,
+    "baseline_s": 123.08
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/algebraic/f2-frobenius-circulants/cnf-converted/f2_frobenius_n64.cnf.xz",
+    "collection": "benchmarks/algebraic/f2-frobenius-circulants",
+    "family": "f2-frobenius-circulants",
+    "outcome": "win",
+    "baseline": "kissat",
+    "clock": "process wall",
+    "ergodis_s": 0.002888749,
+    "baseline_s": 0.004250769,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/algebraic/pretolani-pret/cnf-orig/pret150_25.cnf.xz",
+    "collection": "benchmarks/algebraic/pretolani-pret",
+    "family": "pretolani-pret",
+    "outcome": "win",
+    "baseline": "cryptominisat",
+    "clock": "process wall",
+    "ergodis_s": 0.00302295,
+    "baseline_s": 0.006643179,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/algebraic/pretolani-pret/cnf-orig/pret150_40.cnf.xz",
+    "collection": "benchmarks/algebraic/pretolani-pret",
+    "family": "pretolani-pret",
+    "outcome": "win",
+    "baseline": "cryptominisat",
+    "clock": "process wall",
+    "ergodis_s": 0.002918915,
+    "baseline_s": 0.006234213,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/algebraic/pretolani-pret/cnf-orig/pret150_60.cnf.xz",
+    "collection": "benchmarks/algebraic/pretolani-pret",
+    "family": "pretolani-pret",
+    "outcome": "win",
+    "baseline": "cryptominisat",
+    "clock": "process wall",
+    "ergodis_s": 0.002897806,
+    "baseline_s": 0.006033668,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/algebraic/pretolani-pret/cnf-orig/pret150_75.cnf.xz",
+    "collection": "benchmarks/algebraic/pretolani-pret",
+    "family": "pretolani-pret",
+    "outcome": "win",
+    "baseline": "cryptominisat",
+    "clock": "process wall",
+    "ergodis_s": 0.002471428,
+    "baseline_s": 0.005587853,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/algebraic/pretolani-pret/cnf-orig/pret60_25.cnf.xz",
+    "collection": "benchmarks/algebraic/pretolani-pret",
+    "family": "pretolani-pret",
+    "outcome": "win",
+    "baseline": "cryptominisat",
+    "clock": "process wall",
+    "ergodis_s": 0.002274699,
+    "baseline_s": 0.004901648,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/algebraic/pretolani-pret/cnf-orig/pret60_40.cnf.xz",
+    "collection": "benchmarks/algebraic/pretolani-pret",
+    "family": "pretolani-pret",
+    "outcome": "win",
+    "baseline": "cryptominisat",
+    "clock": "process wall",
+    "ergodis_s": 0.002472319,
+    "baseline_s": 0.005203593,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/algebraic/pretolani-pret/cnf-orig/pret60_60.cnf.xz",
+    "collection": "benchmarks/algebraic/pretolani-pret",
+    "family": "pretolani-pret",
+    "outcome": "win",
+    "baseline": "cryptominisat",
+    "clock": "process wall",
+    "ergodis_s": 0.002529857,
+    "baseline_s": 0.00535655,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/algebraic/pretolani-pret/cnf-orig/pret60_75.cnf.xz",
+    "collection": "benchmarks/algebraic/pretolani-pret",
+    "family": "pretolani-pret",
+    "outcome": "win",
+    "baseline": "cryptominisat",
+    "clock": "process wall",
+    "ergodis_s": 0.002558672,
+    "baseline_s": 0.005286879,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/algebraic/tseitin-expanders/cnf-converted/tseitin_exp_n120.cnf.xz",
+    "collection": "benchmarks/algebraic/tseitin-expanders",
+    "family": "tseitin-expanders",
+    "outcome": "win",
+    "baseline": "cryptominisat",
+    "clock": "self-reported",
+    "ergodis_s": 0.000101259,
+    "baseline_s": 0.63
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/algebraic/tseitin-expanders/cnf-converted/tseitin_exp_n300.cnf.xz",
+    "collection": "benchmarks/algebraic/tseitin-expanders",
+    "family": "tseitin-expanders",
+    "outcome": "win",
+    "baseline": "cryptominisat",
+    "clock": "self-reported",
+    "ergodis_s": 0.000195073,
+    "baseline_s": 0.65
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/algebraic/tseitin-expanders/cnf-converted/tseitin_exp_n60.cnf.xz",
+    "collection": "benchmarks/algebraic/tseitin-expanders",
+    "family": "tseitin-expanders",
+    "outcome": "win",
+    "baseline": "kissat",
+    "clock": "self-reported",
+    "ergodis_s": 6.6213e-05,
+    "baseline_s": 0.05
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/algebraic/tseitin-expanders/cnf-converted/tseitin_prism_n400.cnf.xz",
+    "collection": "benchmarks/algebraic/tseitin-expanders",
+    "family": "tseitin-expanders",
+    "outcome": "win",
+    "baseline": "kissat",
+    "clock": "self-reported",
+    "ergodis_s": 0.000282867,
+    "baseline_s": 0.01
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/circuits-hardware/vlsat-2/cnf-orig/vlsat2_1022_14955.cnf.xz",
+    "collection": "benchmarks/circuits-hardware/vlsat-2",
+    "family": "vlsat-2",
+    "outcome": "win",
+    "baseline": "kissat",
+    "clock": "self-reported",
+    "ergodis_s": 0.000662194,
+    "baseline_s": 2.26
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/circuits-hardware/vlsat-2/cnf-orig/vlsat2_1125_15795.cnf.xz",
+    "collection": "benchmarks/circuits-hardware/vlsat-2",
+    "family": "vlsat-2",
+    "outcome": "win",
+    "baseline": "kissat",
+    "clock": "self-reported",
+    "ergodis_s": 0.000371653,
+    "baseline_s": 17.23
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/circuits-hardware/vlsat-2/cnf-orig/vlsat2_544_8738.cnf.xz",
+    "collection": "benchmarks/circuits-hardware/vlsat-2",
+    "family": "vlsat-2",
+    "outcome": "only",
+    "baseline": null,
+    "clock": null,
+    "ergodis_s": 0.000208739,
+    "baseline_s": null
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/circuits-hardware/vlsat-2/cnf-orig/vlsat2_600_11440.cnf.xz",
+    "collection": "benchmarks/circuits-hardware/vlsat-2",
+    "family": "vlsat-2",
+    "outcome": "win",
+    "baseline": "cadical",
+    "clock": "self-reported",
+    "ergodis_s": 0.000283357,
+    "baseline_s": 26.49
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/circuits-hardware/vlsat-2/cnf-orig/vlsat2_684_13953.cnf.xz",
+    "collection": "benchmarks/circuits-hardware/vlsat-2",
+    "family": "vlsat-2",
+    "outcome": "win",
+    "baseline": "kissat",
+    "clock": "self-reported",
+    "ergodis_s": 0.000331016,
+    "baseline_s": 0.76
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/circuits-hardware/vlsat-2/cnf-orig/vlsat2_684_9417.cnf.xz",
+    "collection": "benchmarks/circuits-hardware/vlsat-2",
+    "family": "vlsat-2",
+    "outcome": "win",
+    "baseline": "kissat",
+    "clock": "self-reported",
+    "ergodis_s": 0.00026858,
+    "baseline_s": 0.65
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/circuits-hardware/vlsat-2/cnf-orig/vlsat2_708_10259.cnf.xz",
+    "collection": "benchmarks/circuits-hardware/vlsat-2",
+    "family": "vlsat-2",
+    "outcome": "win",
+    "baseline": "kissat",
+    "clock": "self-reported",
+    "ergodis_s": 0.000243523,
+    "baseline_s": 0.54
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/circuits-hardware/vlsat-2/cnf-orig/vlsat2_736_11022.cnf.xz",
+    "collection": "benchmarks/circuits-hardware/vlsat-2",
+    "family": "vlsat-2",
+    "outcome": "win",
+    "baseline": "cadical",
+    "clock": "self-reported",
+    "ergodis_s": 0.000245938,
+    "baseline_s": 166.17
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/circuits-hardware/vlsat-2/cnf-orig/vlsat2_798_17543.cnf.xz",
+    "collection": "benchmarks/circuits-hardware/vlsat-2",
+    "family": "vlsat-2",
+    "outcome": "win",
+    "baseline": "kissat",
+    "clock": "self-reported",
+    "ergodis_s": 0.000452764,
+    "baseline_s": 8.95
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/Urq3_5.cnf.xz",
+    "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+    "family": "aloul-dac02-bench",
+    "outcome": "win",
+    "baseline": "cryptominisat",
+    "clock": "self-reported",
+    "ergodis_s": 7.7705e-05,
+    "baseline_s": 0.47
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/Urq4_5.cnf.xz",
+    "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+    "family": "aloul-dac02-bench",
+    "outcome": "win",
+    "baseline": "cryptominisat",
+    "clock": "self-reported",
+    "ergodis_s": 9.8683e-05,
+    "baseline_s": 0.48
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/Urq5_5.cnf.xz",
+    "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+    "family": "aloul-dac02-bench",
+    "outcome": "win",
+    "baseline": "cryptominisat",
+    "clock": "self-reported",
+    "ergodis_s": 0.000141043,
+    "baseline_s": 0.44
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/Urq6_5.cnf.xz",
+    "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+    "family": "aloul-dac02-bench",
+    "outcome": "win",
+    "baseline": "cryptominisat",
+    "clock": "self-reported",
+    "ergodis_s": 0.000205593,
+    "baseline_s": 0.44
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/Urq7_5.cnf.xz",
+    "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+    "family": "aloul-dac02-bench",
+    "outcome": "win",
+    "baseline": "cryptominisat",
+    "clock": "self-reported",
+    "ergodis_s": 0.000222735,
+    "baseline_s": 0.42
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/Urq8_5.cnf.xz",
+    "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+    "family": "aloul-dac02-bench",
+    "outcome": "win",
+    "baseline": "cryptominisat",
+    "clock": "self-reported",
+    "ergodis_s": 0.000326188,
+    "baseline_s": 0.44
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/chnl10_11.cnf.xz",
+    "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+    "family": "aloul-dac02-bench",
+    "outcome": "win",
+    "baseline": "cadical",
+    "clock": "self-reported",
+    "ergodis_s": 5.2317e-05,
+    "baseline_s": 0.11
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/chnl10_12.cnf.xz",
+    "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+    "family": "aloul-dac02-bench",
+    "outcome": "win",
+    "baseline": "cadical",
+    "clock": "self-reported",
+    "ergodis_s": 5.3249e-05,
+    "baseline_s": 0.13
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/chnl10_13.cnf.xz",
+    "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+    "family": "aloul-dac02-bench",
+    "outcome": "win",
+    "baseline": "cadical",
+    "clock": "self-reported",
+    "ergodis_s": 6.0643e-05,
+    "baseline_s": 0.12
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/chnl11_12.cnf.xz",
+    "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+    "family": "aloul-dac02-bench",
+    "outcome": "win",
+    "baseline": "cadical",
+    "clock": "self-reported",
+    "ergodis_s": 5.6475e-05,
+    "baseline_s": 0.3
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/chnl11_13.cnf.xz",
+    "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+    "family": "aloul-dac02-bench",
+    "outcome": "win",
+    "baseline": "cadical",
+    "clock": "self-reported",
+    "ergodis_s": 5.9331e-05,
+    "baseline_s": 0.34
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/chnl11_20.cnf.xz",
+    "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+    "family": "aloul-dac02-bench",
+    "outcome": "win",
+    "baseline": "kissat",
+    "clock": "self-reported",
+    "ergodis_s": 0.00010709,
+    "baseline_s": 0.2
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/hole11.cnf.xz",
+    "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+    "family": "aloul-dac02-bench",
+    "outcome": "win",
+    "baseline": "cadical",
+    "clock": "self-reported",
+    "ergodis_s": 4.2369e-05,
+    "baseline_s": 0.18
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/dense-solver-synthetic-php/cnf-orig/php31x30-pairwise.cnf.xz",
+    "collection": "benchmarks/combinatorial/dense-solver-synthetic-php",
+    "family": "dense-solver-synthetic-php",
+    "outcome": "only",
+    "baseline": null,
+    "clock": null,
+    "ergodis_s": 0.000300599,
+    "baseline_s": null
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/dense-solver-synthetic-php/cnf-orig/php65x64-pairwise.cnf.xz",
+    "collection": "benchmarks/combinatorial/dense-solver-synthetic-php",
+    "family": "dense-solver-synthetic-php",
+    "outcome": "only",
+    "baseline": null,
+    "clock": null,
+    "ergodis_s": 0.002666084,
+    "baseline_s": null
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/satlib-dimacs-phole/cnf-orig/hole6.cnf.xz",
+    "collection": "benchmarks/combinatorial/satlib-dimacs-phole",
+    "family": "satlib-dimacs-phole",
+    "outcome": "win",
+    "baseline": "cadical",
+    "clock": "process wall",
+    "ergodis_s": 0.001408372,
+    "baseline_s": 0.003364854,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/sc25-tseitin-formulas.cnf.xz",
+    "collection": "benchmarks/competition-suites/dense-solver-public",
+    "family": "dense-solver-public",
+    "outcome": "win",
+    "baseline": "cryptominisat",
+    "clock": "self-reported",
+    "ergodis_s": 0.000111678,
+    "baseline_s": 0.64
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois100.cnf.xz",
+    "collection": "benchmarks/random-phase-transition/satlib-dimacs-dubois",
+    "family": "satlib-dimacs-dubois",
+    "outcome": "level",
+    "baseline": "kissat",
+    "clock": "process wall",
+    "ergodis_s": 0.002196462,
+    "baseline_s": 0.002056111,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois20.cnf.xz",
+    "collection": "benchmarks/random-phase-transition/satlib-dimacs-dubois",
+    "family": "satlib-dimacs-dubois",
+    "outcome": "level",
+    "baseline": "kissat",
+    "clock": "process wall",
+    "ergodis_s": 0.001810764,
+    "baseline_s": 0.001963849,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois21.cnf.xz",
+    "collection": "benchmarks/random-phase-transition/satlib-dimacs-dubois",
+    "family": "satlib-dimacs-dubois",
+    "outcome": "win",
+    "baseline": "kissat",
+    "clock": "process wall",
+    "ergodis_s": 0.001618826,
+    "baseline_s": 0.002125099,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois22.cnf.xz",
+    "collection": "benchmarks/random-phase-transition/satlib-dimacs-dubois",
+    "family": "satlib-dimacs-dubois",
+    "outcome": "level",
+    "baseline": "kissat",
+    "clock": "process wall",
+    "ergodis_s": 0.001588941,
+    "baseline_s": 0.001707582,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois23.cnf.xz",
+    "collection": "benchmarks/random-phase-transition/satlib-dimacs-dubois",
+    "family": "satlib-dimacs-dubois",
+    "outcome": "win",
+    "baseline": "kissat",
+    "clock": "process wall",
+    "ergodis_s": 0.001887387,
+    "baseline_s": 0.002010035,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois24.cnf.xz",
+    "collection": "benchmarks/random-phase-transition/satlib-dimacs-dubois",
+    "family": "satlib-dimacs-dubois",
+    "outcome": "win",
+    "baseline": "kissat",
+    "clock": "process wall",
+    "ergodis_s": 0.001801286,
+    "baseline_s": 0.002044319,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois25.cnf.xz",
+    "collection": "benchmarks/random-phase-transition/satlib-dimacs-dubois",
+    "family": "satlib-dimacs-dubois",
+    "outcome": "win",
+    "baseline": "kissat",
+    "clock": "process wall",
+    "ergodis_s": 0.00185147,
+    "baseline_s": 0.002026776,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois26.cnf.xz",
+    "collection": "benchmarks/random-phase-transition/satlib-dimacs-dubois",
+    "family": "satlib-dimacs-dubois",
+    "outcome": "level",
+    "baseline": "cadical",
+    "clock": "process wall",
+    "ergodis_s": 0.002091387,
+    "baseline_s": 0.002250793,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois27.cnf.xz",
+    "collection": "benchmarks/random-phase-transition/satlib-dimacs-dubois",
+    "family": "satlib-dimacs-dubois",
+    "outcome": "win",
+    "baseline": "kissat",
+    "clock": "process wall",
+    "ergodis_s": 0.00205007,
+    "baseline_s": 0.002314742,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois28.cnf.xz",
+    "collection": "benchmarks/random-phase-transition/satlib-dimacs-dubois",
+    "family": "satlib-dimacs-dubois",
+    "outcome": "win",
+    "baseline": "kissat",
+    "clock": "process wall",
+    "ergodis_s": 0.001816585,
+    "baseline_s": 0.002060529,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois29.cnf.xz",
+    "collection": "benchmarks/random-phase-transition/satlib-dimacs-dubois",
+    "family": "satlib-dimacs-dubois",
+    "outcome": "win",
+    "baseline": "kissat",
+    "clock": "process wall",
+    "ergodis_s": 0.001789173,
+    "baseline_s": 0.002078713,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois30.cnf.xz",
+    "collection": "benchmarks/random-phase-transition/satlib-dimacs-dubois",
+    "family": "satlib-dimacs-dubois",
+    "outcome": "level",
+    "baseline": "kissat",
+    "clock": "process wall",
+    "ergodis_s": 0.001819199,
+    "baseline_s": 0.002146779,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/random-phase-transition/satlib-dimacs-dubois/cnf-orig/dubois50.cnf.xz",
+    "collection": "benchmarks/random-phase-transition/satlib-dimacs-dubois",
+    "family": "satlib-dimacs-dubois",
+    "outcome": "level",
+    "baseline": "kissat",
+    "clock": "process wall",
+    "ergodis_s": 0.00178708,
+    "baseline_s": 0.002072522,
+    "other_baseline_ranks_higher": false
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/cec_adder_16b_rc_vs_ks.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "gate-family",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/cec_adder_32b_rc_vs_ks.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "gate-family",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/cec_adder_64b_rc_vs_ks.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "gate-family",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/cec_adder_8b_rc_vs_ks.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "gate-family",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/cec_mult_10x10_arr_vs_wal.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "gate-family",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/cec_mult_5x5_arr_vs_wal.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "gate-family",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/cec_mult_6x6_arr_vs_wal.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "gate-family",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/cec_mult_8x8_arr_vs_wal.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "gate-family",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/chessboard_10x10_unsat.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "gate-family",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/chessboard_14x14_sat.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "gate-family",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/chessboard_14x14_unsat.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "gate-family",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/chessboard_6x6_unsat.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "gate-family",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/chessboard_8x8_unsat.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "gate-family",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/ham_bipartite_10_11.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/ham_bipartite_14_15.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/ham_bipartite_7_8.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/ham_cutvertex_15.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/ham_cutvertex_23.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/ham_planted_n20.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/ham_planted_n30.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/ham_planted_n40.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/mult_target_28b_sat.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/mult_target_28b_unsat.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/mult_target_32b_sat.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/mult_target_36b_sat.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/random3sat_n150_s1.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/random3sat_n200_s1.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/random3sat_n200_s2.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/random3sat_n250_s1.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/xor_plus_clauses_n100_free14_s1.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/xor_plus_clauses_n160_free16_s2.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/xor_plus_clauses_n240_free18_s3.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "sat-shortcut-challenge",
+    "path": "instances/tier1/xor_plus_clauses_n240_free18_s4.cnf",
+    "collection": "instances/tier1",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/circuits-hardware/vlsat-2/cnf-orig/vlsat2_1000_22250.cnf.xz",
+    "collection": "benchmarks/circuits-hardware/vlsat-2",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/fpga10_8_sat.cnf.xz",
+    "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/fpga10_9_sat.cnf.xz",
+    "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/fpga12_11_sat.cnf.xz",
+    "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/fpga12_12_sat.cnf.xz",
+    "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/fpga12_8_sat.cnf.xz",
+    "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/fpga12_9_sat.cnf.xz",
+    "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/fpga13_10_sat.cnf.xz",
+    "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/fpga13_12_sat.cnf.xz",
+    "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/fpga13_9_sat.cnf.xz",
+    "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/s3-3-3-1.cnf.xz",
+    "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/s3-3-3-10.cnf.xz",
+    "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/s3-3-3-3.cnf.xz",
+    "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/s3-3-3-4.cnf.xz",
+    "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/aloul-dac02-bench/cnf-orig/s3-3-3-8.cnf.xz",
+    "collection": "benchmarks/combinatorial/aloul-dac02-bench",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/dense-solver-synthetic-php/cnf-orig/php31x30-sequential.cnf.xz",
+    "collection": "benchmarks/combinatorial/dense-solver-synthetic-php",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/dense-solver-synthetic-php/cnf-orig/php65x64-sequential.cnf.xz",
+    "collection": "benchmarks/combinatorial/dense-solver-synthetic-php",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/dense-solver-synthetic-php/cnf-orig/php8x8-pairwise.cnf.xz",
+    "collection": "benchmarks/combinatorial/dense-solver-synthetic-php",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/dense-solver-synthetic-php/cnf-orig/php8x8-sequential.cnf.xz",
+    "collection": "benchmarks/combinatorial/dense-solver-synthetic-php",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/dense-solver-synthetic-php/cnf-orig/php9x8-bitwise.cnf.xz",
+    "collection": "benchmarks/combinatorial/dense-solver-synthetic-php",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/dense-solver-synthetic-php/cnf-orig/php9x8-cardnetwrk.cnf.xz",
+    "collection": "benchmarks/combinatorial/dense-solver-synthetic-php",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/dense-solver-synthetic-php/cnf-orig/php9x8-kmtotalizer.cnf.xz",
+    "collection": "benchmarks/combinatorial/dense-solver-synthetic-php",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/dense-solver-synthetic-php/cnf-orig/php9x8-ladder.cnf.xz",
+    "collection": "benchmarks/combinatorial/dense-solver-synthetic-php",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/dense-solver-synthetic-php/cnf-orig/php9x8-mtotalizer.cnf.xz",
+    "collection": "benchmarks/combinatorial/dense-solver-synthetic-php",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/dense-solver-synthetic-php/cnf-orig/php9x8-pairwise-functional.cnf.xz",
+    "collection": "benchmarks/combinatorial/dense-solver-synthetic-php",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/dense-solver-synthetic-php/cnf-orig/php9x8-sequential-renamed.cnf.xz",
+    "collection": "benchmarks/combinatorial/dense-solver-synthetic-php",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/dense-solver-synthetic-php/cnf-orig/php9x8-sequential.cnf.xz",
+    "collection": "benchmarks/combinatorial/dense-solver-synthetic-php",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/dense-solver-synthetic-php/cnf-orig/php9x8-sortnetwrk.cnf.xz",
+    "collection": "benchmarks/combinatorial/dense-solver-synthetic-php",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/combinatorial/dense-solver-synthetic-php/cnf-orig/php9x8-totalizer.cnf.xz",
+    "collection": "benchmarks/combinatorial/dense-solver-synthetic-php",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/anomaly.cnf.xz",
+    "collection": "benchmarks/competition-suites/dense-solver-public",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/bw_large.a.cnf.xz",
+    "collection": "benchmarks/competition-suites/dense-solver-public",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/flat30-1.cnf.xz",
+    "collection": "benchmarks/competition-suites/dense-solver-public",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/flat30-2.cnf.xz",
+    "collection": "benchmarks/competition-suites/dense-solver-public",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/flat30-3.cnf.xz",
+    "collection": "benchmarks/competition-suites/dense-solver-public",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/medium.cnf.xz",
+    "collection": "benchmarks/competition-suites/dense-solver-public",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/par8-1-c.cnf.xz",
+    "collection": "benchmarks/competition-suites/dense-solver-public",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/par8-2-c.cnf.xz",
+    "collection": "benchmarks/competition-suites/dense-solver-public",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/par8-3-c.cnf.xz",
+    "collection": "benchmarks/competition-suites/dense-solver-public",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/sc25-fpga-routing.cnf.xz",
+    "collection": "benchmarks/competition-suites/dense-solver-public",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/sc25-hamiltonian.cnf.xz",
+    "collection": "benchmarks/competition-suites/dense-solver-public",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/sc25-hgen.cnf.xz",
+    "collection": "benchmarks/competition-suites/dense-solver-public",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/sc25-mutilated-chessboard.cnf.xz",
+    "collection": "benchmarks/competition-suites/dense-solver-public",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/sc25-pigeon-hole.cnf.xz",
+    "collection": "benchmarks/competition-suites/dense-solver-public",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/sc25-scheduling.cnf.xz",
+    "collection": "benchmarks/competition-suites/dense-solver-public",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/sc25-subset-cardinality.cnf.xz",
+    "collection": "benchmarks/competition-suites/dense-solver-public",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/uf50-01.cnf.xz",
+    "collection": "benchmarks/competition-suites/dense-solver-public",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/uf50-02.cnf.xz",
+    "collection": "benchmarks/competition-suites/dense-solver-public",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/uf50-03.cnf.xz",
+    "collection": "benchmarks/competition-suites/dense-solver-public",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/uf50-04.cnf.xz",
+    "collection": "benchmarks/competition-suites/dense-solver-public",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/uuf50-01.cnf.xz",
+    "collection": "benchmarks/competition-suites/dense-solver-public",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/uuf50-02.cnf.xz",
+    "collection": "benchmarks/competition-suites/dense-solver-public",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/uuf50-03.cnf.xz",
+    "collection": "benchmarks/competition-suites/dense-solver-public",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   },
+   {
+    "source": "SAT-benchmarks",
+    "path": "benchmarks/competition-suites/dense-solver-public/cnf-orig/uuf50-04.cnf.xz",
+    "collection": "benchmarks/competition-suites/dense-solver-public",
+    "outcome": "refused",
+    "reason": "refused",
+    "examples": {
+     "parity": "refused",
+     "clique": "refused"
+    }
+   }
+  ]
+ },
+ "raw": {
+  "file": "sat-structured-2026-12-09.raw.jsonl",
+  "sha256": "069af76e1d81aba3618bb073afa78880c42c75e5d08e678d7b1e13944c2c6e70"
+ },
+ "interim": {
+  "file": "sat-structured-ergodis-interim-2026-12-09.raw.jsonl",
+  "sha256": "614d46458f4ead73d4f687f1ab9ff5a31797b3fd0fbee78687fef88bd9ddd9b2",
+  "ergodis_revision": "53dc0968",
+  "executables": {
+   "parity": "33e21c2e104babd22d92e9221269236b9ff4e8c1653846dfb5eb2e8a307b9427",
+   "clique": "5d2c5383a9d7869e9e2545f7a7db485dad94f5e59b16a734f08661dd2e926082"
+  },
+  "started": "2026-12-09T15:33:10-0700",
+  "host": "CPU 1 (AMD Ryzen AI 9 HX 370 w/ Radeon 890M, max 5157895 kHz, governor performance)",
+  "cpu": 1,
+  "load_1m": {
+   "median": 6.85302734375,
+   "min": 6.85302734375,
+   "max": 6.85302734375
+  },
+  "families": [
+   "f2-frobenius-circulants"
+  ],
+  "files": [
+   "benchmarks/algebraic/f2-frobenius-circulants/cnf-converted/f2_frobenius_n1024_unsat.cnf.xz",
+   "benchmarks/algebraic/f2-frobenius-circulants/cnf-converted/f2_frobenius_n256_unsat.cnf.xz",
+   "benchmarks/algebraic/f2-frobenius-circulants/cnf-converted/f2_frobenius_n4096.cnf.xz"
+  ],
+  "reused": {
+   "file": "sat-structured-2026-12-09.raw.jsonl",
+   "raw_sha256": "069af76e1d81aba3618bb073afa78880c42c75e5d08e678d7b1e13944c2c6e70",
+   "ergodis_revision": "f2ff4164",
+   "started": "2026-12-08T19:18:05-0700"
+  }
+ },
+ "proofs_raw": {
+  "file": "sat-structured-2026-12-09.proofs.jsonl",
+  "sha256": "69326011d1c45baee774363fb51c54cc616caccab7041de709355cd07504e962"
+ },
+ "resolve": {
+  "file": "sat-structured-2026-12-09.resolve.jsonl",
+  "sha256": "5e82a849e00be42d5d0cdafacf7e6420e421023381584adf5f55da711c8a842e",
+  "host": "CPU 3 (AMD Ryzen AI 9 HX 370 w/ Radeon 890M, max 5157895 kHz, governor performance)",
+  "rounds": 21,
+  "started": "2026-12-09T08:20:33-0700",
+  "load_1m": 0.888671875
+ },
+ "refusals": {
+  "file": "sat-structured-2026-12-09.refusals.json",
+  "sha256": "a9a3dfa398a20d771710c08161675268848f603c703f572782f7e52e9fdb2001"
+ }
+}
