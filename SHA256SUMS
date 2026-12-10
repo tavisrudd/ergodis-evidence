@@ -167,9 +167,11 @@ bae609f5a2eb7050444874ca58427116e80e77a68fdcdd292d15509b3cb1fd0c  evidence/separ
 febbd2a8d610cef37d5bca402a54df91a8dbe944edf5eff050773c63bd995a81  evidence/shuffle-product-control.tsv
 9ae8bb35cbba32d7d7036b6b734f8761d5e73dff996c80f62d0cd7bd3e91abcd  evidence/smt-qf-uflia-manifest.json
 9b48a777f6c49e5d432339ee7fdcfae65101522728acb521e264f856c6932315  evidence/smtlib-qf-uflia-ergodis-interim-2026-12-09.raw.jsonl
+467adb51688f6efc0dbc1408983005a9d04182335b8b585fe9abc007578d7f91  evidence/smtlib-qf-uflia-ergodis-interim-2026-12-10.raw.jsonl
 b988d899667653a7bf11e769b0927b5cd5b8e30fd9808998d09b0fe748f97046  evidence/smtlib-qf-uflia-z3-2026-12-07.json
 17f9fc8521557a659e47b151af472ac70163e2ea971fa61c0628854e5cbe637b  evidence/smtlib-qf-uflia-z3-2026-12-07.raw.jsonl
 b49a1902effcc97f2528e0d34f86bc1a10f94d0fd577750fe820780995860c82  evidence/smtlib-qf-uflia-z3-interim-2026-12-09.json
+2288adadcd0910f71eab9d2012523649276e96bcc59beec7fc26220076384edb  evidence/smtlib-qf-uflia-z3-interim-2026-12-10.json
 27d55f7c7a4d7f427cd2a977ad2321a9a57078a3bf902a17db66dbf3e1e63de5  evidence/solver-operation-grid.json
 129dba19b6648251f2ff298ab2c74365f19b2f4c1957842187628ff44979460e  evidence/solver-operation-grid.raw.jsonl
 500a0c8d508393f0d84ee16c5562ea19fc0f598d92e9aa8f63ebca413c639f25  evidence/solver-operation-load-fd.json
