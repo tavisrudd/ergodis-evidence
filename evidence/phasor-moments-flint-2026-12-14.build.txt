@@ -1,0 +1,83 @@
+Ergodis harness: examples/phasor_timing.rs at core main 036ae397 (timing example from 058e0353 and 036ae397) plus the digest output added on this branch at 13dc0167; release build, production features (no optional features), baseline x86-64
+Ergodis binary_sha256 92b405a97125f5009848f7cacdc2c3e3d63cf381a700e59cf62d5af008d8a981
+
+variant base
+flint /nix/store/9m46gglfi8iz07dsq2k8wr1ch7cxzlhv-flint-base-3.5.0
+gmp /nix/store/60kvf58afb6iwx9vbrrz5gv2mzag1y7b-gmp-generic-6.3.0
+gmp_configure_flags ["--with-pic","CFLAGS=-std=c99","--enable-cxx","--build=x86_64-unknown-linux-gnu"]
+compiler gcc (GCC) 15.3.0
+flags -std=c11 -O2 -Wall -Wextra -Werror
+/* #undef FLINT_HAVE_FFT_SMALL */
+#define FLINT_VERSION "3.5.0"
+binary_sha256 01c39ce6dcaf623ddb21e409de25f43aedbac5f45fb4051a6948996f146021e9
+source_sha256 01d097f24801cf9c97214e07ff293b3a81f9f59ae1cbd3b0bfc058fcdc89a65e
+flake_lock_sha256 04d3d7dec2dad66baad81b4bbce1c87706fa6845969237139c0d81f46d1f0ba5
+flint_control_nix_sha256 52972e963b887c7ed1a339a686e7f771428a2f16eb84f0569e4d2b9f24d99862
+linked libraries (sha256, resolved path):
+  3229a31b1f26283f7e81e2567155e532fbebef55237bff771f0d73a8cf9fe5d1 /nix/store/0ba5kj6r0zhfwd84l5vzccqvx7amlq2c-gcc-15.3.0-lib/lib/libgcc_s.so.1
+  e56f9ae3763b2ca5df9d1b374cd2a499475925596155b4a90707a54de7ceea8e /nix/store/0ba5kj6r0zhfwd84l5vzccqvx7amlq2c-gcc-15.3.0-lib/lib/libgomp.so.1
+  27175075b296d25c39ce20d005e628c108014d4093f754ad96c85dcc791162bf /nix/store/60kvf58afb6iwx9vbrrz5gv2mzag1y7b-gmp-generic-6.3.0/lib/libgmp.so.10
+  af095adcb37b603d9750187063d45da32fc8949b08da0986e776db8ddd574d48 /nix/store/9m46gglfi8iz07dsq2k8wr1ch7cxzlhv-flint-base-3.5.0/lib/libflint.so.23
+  859ff076a9425628f6dce14868764ac6a314a5601afecc50a59e85751f0200cc /nix/store/bxqbchsajzj21psdyh0qg5ahh76sg9hn-gfortran-15.3.0-lib/lib/libgfortran.so.5
+  037520380e7b105e2c6030673b48f900c9f3f176979b340f571284847716b369 /nix/store/d204kmvcdkf6w1xgp02npvci01131926-mpfr-4.2.2/lib/libmpfr.so.6
+  9199653ccd8669d42e9ac388f8349029ad27858ceae77e8841ec0ddd31aea88e /nix/store/dphsh3jff8w6n9p3xbfmkia5krqwv52f-glibc-2.42-103/lib64/ld-linux-x86-64.so.2
+  e839a02d6727334929b261961e696a73c49a58dc1415f92f17e95da636c01570 /nix/store/dphsh3jff8w6n9p3xbfmkia5krqwv52f-glibc-2.42-103/lib/libc.so.6
+  057a385f157978f79634fb4b48e8c8298f21c95ac1b9f77834eff8f8f1191706 /nix/store/dphsh3jff8w6n9p3xbfmkia5krqwv52f-glibc-2.42-103/lib/libdl.so.2
+  41dc31cc65d1460e10bcf6ecfb2c158ed2e31157cf66aead6586c4da9c36e88f /nix/store/dphsh3jff8w6n9p3xbfmkia5krqwv52f-glibc-2.42-103/lib/libm.so.6
+  f107064ca1d08bc9ab97ee007679ec2613f1ac6d2c62e31375b7516f2df8f6b5 /nix/store/dphsh3jff8w6n9p3xbfmkia5krqwv52f-glibc-2.42-103/lib/libpthread.so.0
+  1bc2bc4a332533d1a54702d8c87ebb5d17456dac07b946674db122acebc5b266 /nix/store/gjqb8hb3l9j3bkj10pyax34bhzza65c4-openblas-0.3.33/lib/libopenblas.so.0
+
+variant avx2
+flint /nix/store/sy8ikf9z5d5f0snjfhy16ha173494pxl-flint-avx2-3.5.0
+gmp /nix/store/60kvf58afb6iwx9vbrrz5gv2mzag1y7b-gmp-generic-6.3.0
+gmp_configure_flags ["--with-pic","CFLAGS=-std=c99","--enable-cxx","--build=x86_64-unknown-linux-gnu"]
+compiler gcc (GCC) 15.3.0
+flags -std=c11 -O2 -Wall -Wextra -Werror
+#define FLINT_HAVE_FFT_SMALL 1
+#define FLINT_VERSION "3.5.0"
+binary_sha256 bf4d7f51464bba539465be41cc178b0b06f5aee7fb4a9e3b89cee7b2b67e01e4
+source_sha256 01d097f24801cf9c97214e07ff293b3a81f9f59ae1cbd3b0bfc058fcdc89a65e
+flake_lock_sha256 04d3d7dec2dad66baad81b4bbce1c87706fa6845969237139c0d81f46d1f0ba5
+flint_control_nix_sha256 52972e963b887c7ed1a339a686e7f771428a2f16eb84f0569e4d2b9f24d99862
+linked libraries (sha256, resolved path):
+  3229a31b1f26283f7e81e2567155e532fbebef55237bff771f0d73a8cf9fe5d1 /nix/store/0ba5kj6r0zhfwd84l5vzccqvx7amlq2c-gcc-15.3.0-lib/lib/libgcc_s.so.1
+  e56f9ae3763b2ca5df9d1b374cd2a499475925596155b4a90707a54de7ceea8e /nix/store/0ba5kj6r0zhfwd84l5vzccqvx7amlq2c-gcc-15.3.0-lib/lib/libgomp.so.1
+  27175075b296d25c39ce20d005e628c108014d4093f754ad96c85dcc791162bf /nix/store/60kvf58afb6iwx9vbrrz5gv2mzag1y7b-gmp-generic-6.3.0/lib/libgmp.so.10
+  859ff076a9425628f6dce14868764ac6a314a5601afecc50a59e85751f0200cc /nix/store/bxqbchsajzj21psdyh0qg5ahh76sg9hn-gfortran-15.3.0-lib/lib/libgfortran.so.5
+  037520380e7b105e2c6030673b48f900c9f3f176979b340f571284847716b369 /nix/store/d204kmvcdkf6w1xgp02npvci01131926-mpfr-4.2.2/lib/libmpfr.so.6
+  9199653ccd8669d42e9ac388f8349029ad27858ceae77e8841ec0ddd31aea88e /nix/store/dphsh3jff8w6n9p3xbfmkia5krqwv52f-glibc-2.42-103/lib64/ld-linux-x86-64.so.2
+  e839a02d6727334929b261961e696a73c49a58dc1415f92f17e95da636c01570 /nix/store/dphsh3jff8w6n9p3xbfmkia5krqwv52f-glibc-2.42-103/lib/libc.so.6
+  057a385f157978f79634fb4b48e8c8298f21c95ac1b9f77834eff8f8f1191706 /nix/store/dphsh3jff8w6n9p3xbfmkia5krqwv52f-glibc-2.42-103/lib/libdl.so.2
+  41dc31cc65d1460e10bcf6ecfb2c158ed2e31157cf66aead6586c4da9c36e88f /nix/store/dphsh3jff8w6n9p3xbfmkia5krqwv52f-glibc-2.42-103/lib/libm.so.6
+  f107064ca1d08bc9ab97ee007679ec2613f1ac6d2c62e31375b7516f2df8f6b5 /nix/store/dphsh3jff8w6n9p3xbfmkia5krqwv52f-glibc-2.42-103/lib/libpthread.so.0
+  1bc2bc4a332533d1a54702d8c87ebb5d17456dac07b946674db122acebc5b266 /nix/store/gjqb8hb3l9j3bkj10pyax34bhzza65c4-openblas-0.3.33/lib/libopenblas.so.0
+  f50aa36a413a23a1e1d3642e9d31a6f76b0cb28e3f4bb6dc2f698381fe8ac446 /nix/store/sy8ikf9z5d5f0snjfhy16ha173494pxl-flint-avx2-3.5.0/lib/libflint.so.23
+
+variant fatgmp
+flint /nix/store/53xn7nbsdahaq79n1w4k77r1rg8a9dqj-flint-3.5.0
+gmp /nix/store/iw7ljvmirxgjxpii7zhkxikiaq5vbqz9-gmp-with-cxx-6.3.0
+gmp_configure_flags ["--with-pic","CFLAGS=-std=c99","--enable-cxx","--enable-fat","--build=x86_64-unknown-linux-gnu"]
+compiler gcc (GCC) 15.3.0
+flags -std=c11 -O2 -Wall -Wextra -Werror
+/* #undef FLINT_HAVE_FFT_SMALL */
+#define FLINT_VERSION "3.5.0"
+binary_sha256 1edc675d66a96fcadc13e92d801a54df0066ad95579fa08e3434c55b20020d16
+source_sha256 01d097f24801cf9c97214e07ff293b3a81f9f59ae1cbd3b0bfc058fcdc89a65e
+flake_lock_sha256 04d3d7dec2dad66baad81b4bbce1c87706fa6845969237139c0d81f46d1f0ba5
+flint_control_nix_sha256 52972e963b887c7ed1a339a686e7f771428a2f16eb84f0569e4d2b9f24d99862
+linked libraries (sha256, resolved path):
+  3229a31b1f26283f7e81e2567155e532fbebef55237bff771f0d73a8cf9fe5d1 /nix/store/0ba5kj6r0zhfwd84l5vzccqvx7amlq2c-gcc-15.3.0-lib/lib/libgcc_s.so.1
+  e56f9ae3763b2ca5df9d1b374cd2a499475925596155b4a90707a54de7ceea8e /nix/store/0ba5kj6r0zhfwd84l5vzccqvx7amlq2c-gcc-15.3.0-lib/lib/libgomp.so.1
+  349913f05229f9eeabda1496419219d7479a420ccba7187d0ee26e1f588253e7 /nix/store/0ba5kj6r0zhfwd84l5vzccqvx7amlq2c-gcc-15.3.0-lib/lib/libstdc++.so.6
+  f0b948659c4ea2d436e00dacd0a3d449192314ba2da4360dd054bd1e264db848 /nix/store/2q11r01q5q6n2zs45jdiv7gf387x3kmz-mpfr-4.2.2/lib/libmpfr.so.6
+  e36094ab9dd3d4a660c23403e619ea9fb5de7d5983a716d83d588cd9de7238b0 /nix/store/53xn7nbsdahaq79n1w4k77r1rg8a9dqj-flint-3.5.0/lib/libflint.so.23
+  c4aba1a146b3dfbdb7b87157ab8741598b0b46f82bc79b530af3bcc3b53740b5 /nix/store/6qc8jadh9lq8ppdy42r386c40aki1x6r-gf2x-1.3.0/lib/libgf2x.so.3
+  859ff076a9425628f6dce14868764ac6a314a5601afecc50a59e85751f0200cc /nix/store/bxqbchsajzj21psdyh0qg5ahh76sg9hn-gfortran-15.3.0-lib/lib/libgfortran.so.5
+  9199653ccd8669d42e9ac388f8349029ad27858ceae77e8841ec0ddd31aea88e /nix/store/dphsh3jff8w6n9p3xbfmkia5krqwv52f-glibc-2.42-103/lib64/ld-linux-x86-64.so.2
+  e839a02d6727334929b261961e696a73c49a58dc1415f92f17e95da636c01570 /nix/store/dphsh3jff8w6n9p3xbfmkia5krqwv52f-glibc-2.42-103/lib/libc.so.6
+  057a385f157978f79634fb4b48e8c8298f21c95ac1b9f77834eff8f8f1191706 /nix/store/dphsh3jff8w6n9p3xbfmkia5krqwv52f-glibc-2.42-103/lib/libdl.so.2
+  41dc31cc65d1460e10bcf6ecfb2c158ed2e31157cf66aead6586c4da9c36e88f /nix/store/dphsh3jff8w6n9p3xbfmkia5krqwv52f-glibc-2.42-103/lib/libm.so.6
+  f107064ca1d08bc9ab97ee007679ec2613f1ac6d2c62e31375b7516f2df8f6b5 /nix/store/dphsh3jff8w6n9p3xbfmkia5krqwv52f-glibc-2.42-103/lib/libpthread.so.0
+  1bc2bc4a332533d1a54702d8c87ebb5d17456dac07b946674db122acebc5b266 /nix/store/gjqb8hb3l9j3bkj10pyax34bhzza65c4-openblas-0.3.33/lib/libopenblas.so.0
+  9944eeb98bed9aa52b3437fc0121d36c96ff7f0f978dc4c6710751f392ddd05d /nix/store/iw7ljvmirxgjxpii7zhkxikiaq5vbqz9-gmp-with-cxx-6.3.0/lib/libgmp.so.10
+  fbfbe570a8e820d5cd04c37906fbd20d93b78cfe39794f1043c638755f3cef2e /nix/store/mhy0ipy3c011n71rrv6y34x2zxpaxz8g-ntl-11.6.0/lib/libntl.so.45
