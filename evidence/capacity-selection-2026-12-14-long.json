@@ -1,0 +1,102 @@
+{
+ "host": {
+  "date": "2026-12-14",
+  "cpu": 11,
+  "memory": "4G",
+  "limit_s": 300.0,
+  "long_limit_s": 300.0,
+  "host": {
+   "host_id": "f461a508-9aa5-42b4-b445-770aa2f14576",
+   "system": "Linux",
+   "release": "7.2.14",
+   "version": "#1-NixOS SMP PREEMPT_DYNAMIC Fri Oct 30 12:08:34 UTC 2026",
+   "machine": "x86_64",
+   "processor": "",
+   "cpu_model": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+   "logical_cpus": 24,
+   "physical_cores": 12,
+   "total_memory_bytes": 28871585792,
+   "measured_cpu": {
+    "cpu": 11,
+    "governor": "performance",
+    "max_khz": "3289474",
+    "boost": "1",
+    "no_turbo": null,
+    "thread_siblings": [
+     11,
+     23
+    ]
+   },
+   "perf": "perf version 7.3.4",
+   "python_control": "3.12.12 9.14.6206 Cbc 2.10.12",
+   "ergodis_sha256": "3b8ee25c0dc93f7d7a54b6a9cdbce1a6a4aba99c1d5b669693d0312be7a470cb"
+  }
+ },
+ "load_1m": [
+  5.45263671875,
+  11.99755859375
+ ],
+ "rows": {
+  "mc-4096-divisor1": {
+   "instance": "mc-4096-divisor1",
+   "families": 4096,
+   "capacity": 100000,
+   "k": 1,
+   "shape": "correlated",
+   "unit": 1,
+   "ergodis": {
+    "refused": [
+     "WorkspaceLimit"
+    ]
+   },
+   "cbc": {
+    "limit_s": 300.0,
+    "runs": 3,
+    "optimal_runs": 0,
+    "statuses": [
+     "FEASIBLE"
+    ],
+    "model_build_ms": 106.013082,
+    "model_build_instructions": 1083214071,
+    "solve_ms": 308910.875,
+    "solve_instructions": 2274663010637,
+    "peak_rss_kib": 329120,
+    "last_tier_incumbent": [
+     24388943888,
+     24388943888,
+     24388943888
+    ],
+    "last_tier_bound": [
+     24388972459.714336,
+     24388972459.714336,
+     24388972459.714336
+    ]
+   },
+   "cp-sat": {
+    "limit_s": 300.0,
+    "runs": 3,
+    "optimal_runs": 0,
+    "statuses": [
+     "FEASIBLE"
+    ],
+    "model_build_ms": 145.349156,
+    "model_build_instructions": 970806626,
+    "solve_ms": 300102.462426,
+    "solve_instructions": 2370470424922,
+    "peak_rss_kib": 500636,
+    "last_tier_incumbent": [
+     24235442353,
+     24235442353,
+     24235442353
+    ],
+    "last_tier_bound": [
+     24684387658.0,
+     24684387658.0,
+     24684387658.0
+    ]
+   },
+   "answer": null,
+   "agreeing_arms": []
+  }
+ }
+}
