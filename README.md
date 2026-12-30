@@ -9,3 +9,6 @@ commit; `SHA256SUMS` lists the SHA-256 of every file here, and
 The core's `BENCHMARKS.md` names the evidence file behind each benchmark row
 and the script or Cargo target that replays it. Raw samples are the
 `*.raw.jsonl` and `*.tsv` files next to the summaries they support.
+
+The files are under the GNU Affero General Public License, version 3, like the core
+([LICENSE](LICENSE)).
